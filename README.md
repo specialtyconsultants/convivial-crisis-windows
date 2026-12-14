@@ -1,0 +1,58 @@
+# Convivial crisis windows
+
+Ivan Illich's idea of **conviviality** (*Tools for Conviviality*, 1973) applied to crisis preparation. The project asks:
+
+- Which crises open a window for convivial, rights-protecting institutions?
+- What has to be built before the crisis?
+- Who holds the common assets afterwards, including in a post-technofeudal digital economy?
+
+It includes two-stage country studies of **Israel, Iran and Saudi Arabia**, current to December 2026.
+
+| | |
+|---|---|
+| English | Which crises open a window for convivial institutions, and who holds the gains afterwards. |
+| Español | Qué crisis abren una ventana para instituciones convivenciales y quién conserva los beneficios después. |
+| Français | Quelles crises ouvrent une fenêtre pour des institutions conviviales, et qui en garde les acquis ensuite. |
+| Русский | Какие кризисы открывают окно для конвивиальных институтов и кому достаются плоды потом. |
+| 中文 | 哪些危机为共生性制度打开窗口，事后由谁掌握成果。 |
+| 日本語 | どの危機がコンヴィヴィアルな制度への窓を開き、その成果を後で誰が保持するのか。 |
+| العربية | أيّ الأزمات تفتح نافذة لمؤسسات قائمة على التآنس، ومن يحتفظ بالمكاسب بعدها. |
+| עברית | אילו משברים פותחים חלון למוסדות של חיים משותפים, ומי מחזיק ברווחים אחר כך. |
+
+The translations of the summary and glossary are working translations. Please open an issue or pull request if you can improve one.
+
+## Contents
+
+| File | What it is |
+|---|---|
+| [`CLAUDE.md`](CLAUDE.md) | Definitions from Illich, a test for whether a given AI deployment is a convivial tool, pre-crisis legal and bureaucratic preparation, and the country-analysis template. It also serves as the context file for AI agents working on this research. |
+| [`convivial.html`](convivial.html) | All eight whiteboard pages as one self-contained page. Open it on the first page; its country buttons and AI row lead to the others. Includes a page on the eight requirements for AI to count as a convivial tool, a glossary in which each term is defined with a short quoted passage from Illich or another theorist (names in eight languages), references, and a footnote on the AI model used. |
+| `index.html` | A copy of `convivial.html`, so GitHub Pages serves it at the site root. |
+| `data/board.json` | The whiteboard data the page was rendered from. |
+| `scripts/build_html.py` | Rebuilds the page: `python3 scripts/build_html.py data/board.json convivial.html` |
+
+## Pages
+
+1. Crisis windows: six general cases (Puerto Rico, Victory Gardens, school closures, Cochabamba, Guifi.net, AI displacement)
+2. After technofeudalism: who holds digital assets, who gains, risks and upkeep
+   - AI as a convivial tool: eight requirements, where today's AI sits, and a test for any deployment
+3. Israel: crisis windows
+4. Israel: common assets
+5. Iran: crisis windows
+6. Iran: common assets
+7. Saudi Arabia: crisis windows
+8. Saudi Arabia: common assets
+
+**Colour key:** green = gains held, orange = gains faded, hollow = unknown or proposal, gray = fact.
+
+## Viewing
+
+Open `convivial.html` in any browser. To publish it, turn on GitHub Pages for this repository (Settings → Pages → deploy from the `main` branch, root folder).
+
+## Caveats
+
+The figures describe wars, currencies and budgets that change monthly, and each one is dated. Hollow boxes are proposals or open questions, not findings. All three countries are treated with the same template and the same standard of evidence.
+
+## Credits
+
+Drafted with Claude (Anthropic). No license has been chosen yet, so all rights are reserved until one is added.
