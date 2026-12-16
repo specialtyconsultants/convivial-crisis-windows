@@ -2,11 +2,36 @@ import json, html, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(HERE, "g20_data.json")))
 E = html.escape
+# Liquidity data, Trading Economics country lists, read 16 Dec 2026.
+# Policy rate: (latest, previous) in %. Euro-area members use the ECB rate.
+RATE = {"United States":(4.25,4.0),"China":(3,3),"Japan":(1.25,1.25),"United Kingdom":(4,3.75),"India":(6,5.5),"Russia":(14,14),"Brazil":(13.75,13.75),
+ "Canada":(2.75,2.5),"South Korea":(3.25,3),"Mexico":(6.25,6.5),"Australia":(4.85,4.85),"Türkiye":(36,36),"Indonesia":(6.25,6),"Saudi Arabia":(4.75,4.5),
+ "Argentina":(29,29),"Poland":(3.75,3.75),"Singapore":(1.79,1.84),"UAE":(4.15,3.9),"Norway":(4.5,4.5),"Vietnam":(4.5,4.5),"Egypt":(20,20),
+ "Kazakhstan":(15.75,15.75),"Nigeria":(23,23),"Qatar":(4.85,4.6),"Uzbekistan":(14,14),"Kenya":(8.75,8.75),"Azerbaijan":(6.5,6.5),"Armenia":(7.25,7),"South Africa":(7.25,7.25)}
+EURO = ["Germany","France","Italy","Spain","Netherlands","Ireland","Finland"]
+for k in EURO: RATE[k] = (2.65, 2.65)
+# Foreign-exchange reserves as reported (amount, currency, millions or billions); converted at Trading Economics rates of 16 Dec 2026.
+USD_PER = {"USD":1, "EUR":1.06664, "AUD":0.63887, "SAR":1/3.7525, "SGD":1/1.30445, "AED":1/3.6725, "NOK":1/10.1499, "QAR":1/3.6591}
+RES = {"United States":(37852,"USD",1e-3),"China":(3384000,"USD",1e-3),"Japan":(1168500,"USD",1e-3),"United Kingdom":(220033,"USD",1e-3),"India":(698590,"USD",1e-3),
+ "Russia":(687134,"USD",1e-3),"Brazil":(359797,"USD",1e-3),"Canada":(123510,"USD",1e-3),"South Korea":(449260,"USD",1e-3),"Mexico":(256247,"USD",1e-3),
+ "Australia":(105252,"AUD",1e-3),"Türkiye":(54453,"USD",1e-3),"Indonesia":(147900,"USD",1e-3),"Saudi Arabia":(1677828,"SAR",1e-3),"Argentina":(47434,"USD",1e-3),
+ "Poland":(285200,"USD",1e-3),"Singapore":(547769,"SGD",1e-3),"UAE":(943,"AED",1),"Norway":(799292,"NOK",1e-3),"Vietnam":(82653,"USD",1e-3),
+ "Egypt":(57600,"USD",1e-3),"Kazakhstan":(64293,"USD",1e-3),"Nigeria":(53885,"USD",1e-3),"Qatar":(262420,"QAR",1e-3),"Uzbekistan":(58740,"USD",1e-3),
+ "Kenya":(21684,"USD",1e-3),"Azerbaijan":(15430,"USD",1e-3),"Armenia":(7040,"USD",1e-3),"South Africa":(72645,"USD",1e-3)}
+for c in D["countries"]:
+    r, p = RATE[c["label"]]
+    c["rate"], c["move"], c["real"] = r, round(r - p, 2), round(r - c["cpi"], 2)
+    if c["label"] in RES:
+        a, cur, sc = RES[c["label"]]; usd_bn = a * sc * USD_PER[cur]
+        c["res"] = round(usd_bn / c["gdp"] * 100, 1)
+    else:
+        c["res"] = None
 rows = sorted(D["countries"], key=lambda c: -c["gdp"])
 GROUP = {"g20": "G20 member", "guest": "Invited guest", "excluded": "G20 member, not invited"}
 table = "".join(
     f'<tr><td><i class="sw {c["group"]}"></i>{E(c["label"])}</td><td>{GROUP[c["group"]]}</td>'
-    f'<td class="n">{c["gdp"]/1000:,.2f}</td><td class="n">{c["growth"]:+.1f}</td><td class="n">{c["cpi"]:.1f}</td></tr>' for c in rows)
+    f'<td class="n">{c["gdp"]/1000:,.2f}</td><td class="n">{c["growth"]:+.1f}</td><td class="n">{c["cpi"]:.1f}</td>'
+    f'<td class="n">{c["rate"]:g}</td><td class="n">{c["real"]:+.1f}</td><td class="n">{(f"{c[chr(114)+chr(101)+chr(115)]:.1f}" if c["res"] is not None else "shared euro")}</td><td class="n">{c["move"]:+.2f}</td></tr>' for c in rows)
 total = sum(c["gdp"] for c in D["countries"] if c["group"] != "excluded") / 1000
 
 doc = f'''<!DOCTYPE html>
@@ -44,6 +69,8 @@ a{{color:var(--link)}}
 #tip{{position:absolute;z-index:4;left:10px;bottom:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:14px;min-width:200px;box-shadow:0 2px 8px rgba(0,0,0,.08)}}
 .ctrls{{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0;font-size:14px}}
 .ctrls button{{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}}
+.liqkey{{max-width:560px;margin:4px 0 10px}} .ramp{{height:12px;border-radius:6px;background:linear-gradient(90deg,#2f5d9a,#9db8d6,#efece4,#f2b36b,#e07b14)}} .rampl{{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}}
+.views #presets{{display:contents}} .views button{{font-size:13px}} .lens label{{display:flex;align-items:center;gap:6px}} .lens input{{width:150px}} .lens output{{min-width:44px;font-variant-numeric:tabular-nums;font-weight:600}} .hint{{color:var(--muted);font-size:13px}}
 .ctrls button[aria-pressed="true"]{{background:var(--link);color:#fff;border-color:var(--link)}}
 .note{{font-size:14px;color:var(--muted);max-width:900px}}
 table{{border-collapse:collapse;font-size:14px;margin-top:8px;min-width:560px}}
@@ -65,20 +92,30 @@ footer{{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margi
 <p class="note">The EU and the African Union also attend as blocs. They are not drawn, so that their members are not counted twice. Russia was represented by its foreign minister, with President Putin joining by video.</p>
 
 <h2>2. The same shapes in 3D: GDP, inflation and growth</h2>
-<p class="lede">Each country's GDP-sized outline from map 1 now stands in a 3D space. <strong>X is GDP</strong>, <strong>Y is inflation</strong> and <strong>Z is real growth</strong>. Growth above zero rises from the floor; growth below zero hangs beneath it, so Qatar, the UAE, Saudi Arabia and Ireland drop through. Because each footprint keeps its map-1 area, the US covers far more ground than it would on an ordinary map, where Russia, Canada and China all outsize it. Drag to turn the view, pinch or scroll to zoom, and tap a country for its figures. The compass turns with the view: each arrow points the way its axis increases, a faint arrow points away from you, and the compass moves to whichever corner is clear of the bars.</p>
+<p class="lede">Each country's GDP-sized outline from map 1 now stands in a 3D space. <strong>X is GDP</strong>, <strong>Y is inflation</strong> and <strong>Z is real growth</strong>. Growth above zero rises from the floor; growth below zero hangs beneath it, so Qatar, the UAE, Saudi Arabia and Ireland drop through. Because each footprint keeps its map-1 area, the US covers far more ground than it would on an ordinary map, where Russia, Canada and China all outsize it. Drag to turn the view, pinch or scroll to zoom, and tap a country for its figures. Eight preset viewpoints each use a different lens angle and magnification for comparison: long lenses (10–20°) flatten depth so a side view reads like a chart, wide lenses (60–90°) exaggerate depth up close. The lens slider changes the angle while holding the magnification; the magnification slider moves the camera nearer or farther. Magnification is measured against the overview. The compass turns with the view: each arrow points the way its axis increases, a faint arrow points away from you, and the compass moves to whichever corner is clear of the bars.</p>
 <div class="ctrls">
  <span>GDP axis:</span><button id="xLin" aria-pressed="true">Linear</button><button id="xLog" aria-pressed="false">Log (spreads out smaller economies)</button>
  <span>Footprints:</span><button id="fpGdp" aria-pressed="true">Sized by GDP</button><button id="fpEq" aria-pressed="false">Same size</button>
- <button id="lbl" aria-pressed="false">Label every country</button><button id="reset">Reset view</button>
+ <button id="lbl" aria-pressed="false">Label every country</button>
+</div>
+<div class="legend"><span><i class="sw" style="background:#1f1f1f"></i>Growth above zero</span><span><i class="sw" style="background:#c62828"></i>Growth below zero</span><span><i class="sw excluded"></i>South Africa, not invited (pale, dashed)</span></div>
+<div class="ctrls" role="group" aria-label="Liquidity heat map on the floor"><span>Liquidity on the floor:</span>
+ <button data-liq="all" aria-pressed="true">All three, side by side</button><button data-liq="real" aria-pressed="false">Real interest rate</button><button data-liq="res" aria-pressed="false">Reserves</button><button data-liq="move" aria-pressed="false">Latest rate change</button><button data-liq="off" aria-pressed="false">Off</button></div>
+<div class="liqkey"><div class="ramp"></div><div class="rampl"><span>Less liquidity</span><span>Neutral</span><span>More liquidity</span></div><p id="liqNote" class="hint"></p></div>
+<div class="ctrls views" role="group" aria-label="Preset viewpoints"><span>Viewpoints:</span><span id="presets"></span></div>
+<div class="ctrls lens">
+ <label>Lens angle <input id="fov" type="range" min="10" max="90" step="1" value="40"> <output id="fovOut">40°</output></label>
+ <label>Magnification <input id="mag" type="range" min="-2" max="2.6" step="0.01" value="0"> <output id="magOut">1.0×</output></label>
+ <span class="hint" id="presetNote"></span>
 </div>
 <div id="stage"><svg id="compass" width="190" height="190" viewBox="-95 -95 190 190" aria-label="Compass showing the directions of the X, Y and Z axes"></svg><div id="tip">Tap or hover over a country.</div></div>
 <p class="note">GDP appears twice here, as each shape's position along X and as the size of its footprint; growth is shown only by height. On the linear GDP axis most countries crowd together below US$3 tn; the log setting spreads them out, with each step on the axis three times the one before. The floor is drawn at zero growth.</p>
 
 <h2>The figures</h2>
-<div class="tw"><table><thead><tr><th>Country</th><th>Status in Miami</th><th class="n">GDP 2026, US$ tn</th><th class="n">Real growth 2026, %</th><th class="n">Inflation 2026, %</th></tr></thead><tbody>{table}</tbody></table></div>
+<div class="tw"><table><thead><tr><th>Country</th><th>Status in Miami</th><th class="n">GDP 2026, US$ tn</th><th class="n">Real growth 2026, %</th><th class="n">Inflation 2026, %</th><th class="n">Policy rate, %</th><th class="n">Real policy rate, %</th><th class="n">Reserves, % of GDP</th><th class="n">Latest rate change, points</th></tr></thead><tbody>{table}</tbody></table></div>
 
 <footer>
-<p><strong>Sources.</strong> GDP: IMF World Economic Outlook, Oct 2026, nominal GDP 2026 in current US dollars, as tabulated by <a href="https://ceoworld.biz/2026/11/05/global-gdp-2026-every-major-economy-ranked-by-the-imf/">CEOWORLD, 5 Nov 2026</a>. Growth and inflation: <a href="https://www.imf.org/-/media/files/publications/weo/2026/october/english/tablea.pdf">IMF WEO Oct 2026, Online Statistical Appendix, Tables A2, A4, A6, A7</a> (2026 projections; inflation is the annual average of consumer prices). Attendance: <a href="https://en.wikipedia.org/wiki/2026_G20_Miami_summit">2026 G20 Miami summit</a>; <a href="https://aa.com.tr/en/world/world-leaders-arrive-in-miami-for-21st-g20-summit-in-us/4157692">Anadolu, 13 Dec 2026</a>. Outlines: Natural Earth via <a href="https://github.com/topojson/world-atlas">world-atlas</a>; each outline drawn in a local equal-area projection; small islands and distant territories (Alaska, Hawaii, overseas departments) left out.</p>
+<p><strong>Sources.</strong> GDP: IMF World Economic Outlook, Oct 2026, nominal GDP 2026 in current US dollars, as tabulated by <a href="https://ceoworld.biz/2026/11/05/global-gdp-2026-every-major-economy-ranked-by-the-imf/">CEOWORLD, 5 Nov 2026</a>. Growth and inflation: <a href="https://www.imf.org/-/media/files/publications/weo/2026/october/english/tablea.pdf">IMF WEO Oct 2026, Online Statistical Appendix, Tables A2, A4, A6, A7</a> (2026 projections; inflation is the annual average of consumer prices). Liquidity: central-bank policy rates (latest and previous decision), foreign-exchange reserves and exchange rates from Trading Economics country lists, read 16 Dec 2026 (<a href="https://tradingeconomics.com/country-list/interest-rate">interest rates</a>, <a href="https://tradingeconomics.com/country-list/foreign-exchange-reserves?continent=world">reserves</a>, <a href="https://tradingeconomics.com/currencies">currencies</a>); real rate = policy rate minus IMF 2026 inflation; reserves divided by IMF 2026 GDP. Singapore's figure is its overnight rate (SORA), as its central bank steers the exchange rate instead. Reserves are as each source reports them, mostly foreign currency only, and some exclude gold. Attendance: <a href="https://en.wikipedia.org/wiki/2026_G20_Miami_summit">2026 G20 Miami summit</a>; <a href="https://aa.com.tr/en/world/world-leaders-arrive-in-miami-for-21st-g20-summit-in-us/4157692">Anadolu, 13 Dec 2026</a>. Outlines: Natural Earth via <a href="https://github.com/topojson/world-atlas">world-atlas</a>; each outline drawn in a local equal-area projection; small islands and distant territories (Alaska, Hawaii, overseas departments) left out.</p>
 <p>Prepared with Claude Opus 5.5 (Anthropic), 15 Dec 2026. The figures were read from the IMF tables by an automated tool; check any number against the IMF source before citing it. The 3D view loads the three.js library from jsDelivr and needs a connection.</p>
 </footer>
 </main>
@@ -96,8 +133,7 @@ const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 500); cam.up.set(0, 0, 1);
 const ren = new THREE.WebGLRenderer({{ antialias: true }}); ren.setPixelRatio(Math.min(2, devicePixelRatio)); stage.appendChild(ren.domElement);
 const lab = new CSS2DRenderer(); lab.domElement.style.cssText = "position:absolute;top:0;left:0;pointer-events:none"; stage.appendChild(lab.domElement);
 const ctl = new OrbitControls(cam, ren.domElement); ctl.enableDamping = true;
-const HOME = {{ pos: new THREE.Vector3(-9, -30, 21), tgt: new THREE.Vector3(13, 12, -2) }};
-function home() {{ const a = (stage.clientWidth || 1) / (stage.clientHeight || 1); const f = a < 1.2 ? Math.min(2.1, 1.15 / a) : 1; cam.position.copy(HOME.tgt).add(HOME.pos.clone().sub(HOME.tgt).multiplyScalar(f)); ctl.target.copy(HOME.tgt); ctl.update(); }}
+/* camera presets are defined after the countries are built */
 scene.add(new THREE.AmbientLight(0xffffff, 0.75)); const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(-20, -30, 40); scene.add(sun);
 const sun2 = new THREE.DirectionalLight(0xffffff, 0.35); sun2.position.set(10, 20, -30); scene.add(sun2);
 function txt(s, cls, v) {{ const d = document.createElement("div"); d.className = cls; d.textContent = s; const o = new CSS2DObject(d); o.position.copy(v); scene.add(o); return o; }}
@@ -115,20 +151,20 @@ function axes() {{
   add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({{ color: 0xd6d2c8 }})));
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(X1 - X0, (Y1 - Y0) * SY), new THREE.MeshBasicMaterial({{ color: 0x9fb4c7, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false }}));
   floor.position.set((X0 + X1) / 2, (Y0 + Y1) / 2 * SY, 0); add(floor);
-  const zr = []; for (let z = -15; z <= 10; z += 5) zr.push(V(X0, Y1, z), V(X0 + 0.6, Y1, z)); zr.push(V(X0, Y1, Z0), V(X0, Y1, Z1));
+  const zr = []; for (let z = -15; z <= 10; z += 5) zr.push(V(X1, Y1, z), V(X1 - 0.6, Y1, z)); zr.push(V(X1, Y1, Z0), V(X1, Y1, Z1));   // growth ruler in the empty corner (large GDP, high inflation)
   add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(zr), new THREE.LineBasicMaterial({{ color: 0x8c897f }})));
   xt.forEach((g, i) => add(txt(xMode === "lin" ? "$" + g / 1000 + " tn" : (g >= 1000 ? "$" + g / 1000 + " tn" : "$" + g + " bn"), "tk", V(xs[i], -2.2))));
   for (let y = 0; y <= 35; y += 5) add(txt(y + "%", "tk", V(X1 + 1.4, y)));
-  for (let z = -15; z <= 10; z += 5) add(txt((z > 0 ? "+" : "") + z + "%", "tk", V(X0 - 1.6, Y1, z)));
+  for (let z = -15; z <= 10; z += 5) add(txt((z > 0 ? "+" : "") + z + "%", "tk", V(X1 + 1.6, Y1, z)));
 }}
 // countries
-const COL = {{ g20: 0x3e6fa3, guest: 0xd9822b, excluded: 0xffffff }};
+const UP = 0x1f1f1f, DOWN = 0xc62828;   // positive growth black, negative growth red
 const meshes = [], labels = [];
 const KEY = new Set(["United States","China","Germany","India","Japan","Türkiye","Argentina","Qatar","Saudi Arabia","UAE","Vietnam","Nigeria","Egypt","Ireland","Russia","Brazil"]);
 function shapeFrom(rings, s) {{
   return rings.map(r => {{ const sh = new THREE.Shape(); r.forEach(([x, y], i) => i ? sh.lineTo(x * s, y * s) : sh.moveTo(x * s, y * s)); return sh; }});
 }}
-function build() {{
+let build = function () {{
   axes();
   meshes.forEach(m => {{ scene.remove(m); m.geometry.dispose(); }}); meshes.length = 0;
   labels.forEach(l => scene.remove(l)); labels.length = 0;
@@ -137,20 +173,62 @@ function build() {{
     const h = Math.max(0.06, Math.abs(c.growth) * SZ);
     const geo = new THREE.ExtrudeGeometry(shapeFrom(c.rings, Math.sqrt(area)), {{ depth: h, bevelEnabled: false }});
     const ex = c.group === "excluded";
-    const mat = new THREE.MeshLambertMaterial({{ color: COL[c.group], transparent: true, opacity: ex ? 0.25 : 0.9 }});
+    const mat = new THREE.MeshLambertMaterial({{ color: c.growth < 0 ? DOWN : UP, transparent: true, opacity: ex ? 0.25 : 0.92 }});
     const m = new THREE.Mesh(geo, mat); m.position.copy(V(GX(c.gdp), c.cpi, c.growth < 0 ? c.growth : 0)); m.userData.i = i; scene.add(m); meshes.push(m);
     if (ex) {{ const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineDashedMaterial({{ color: 0x3a3a38, dashSize: 0.15, gapSize: 0.1 }})); e.computeLineDistances(); m.add(e); }}
     if (allLabels || KEY.has(c.label)) {{ const l = txt(c.label, "lab", V(GX(c.gdp), c.cpi, c.growth < 0 ? c.growth - 0.9 : c.growth + 0.7)); labels.push(l); }}
   }});
+}};
+// ---- liquidity heat map on the floor: warm = more liquidity, cool = less ----
+let liqMode = "all"; const liqObjs = [];
+const RAMP = [[0, 0x2f5d9a], [0.25, 0x9db8d6], [0.5, 0xefece4], [0.75, 0xf2b36b], [1, 0xe07b14]];
+function rampCol(t) {{ t = Math.max(0, Math.min(1, t)); for (let k = 1; k < RAMP.length; k++) if (t <= RAMP[k][0]) {{ const [a, ca] = RAMP[k - 1], [b, cb] = RAMP[k]; return new THREE.Color(ca).lerp(new THREE.Color(cb), (t - a) / (b - a)); }} return new THREE.Color(RAMP[RAMP.length - 1][1]); }}
+// each measure turned into a 0..1 "liquidity" score: 0.5 is neutral
+const SCORE = {{
+  real: c => 0.5 - c.real / 16,                                     // real rate −8 → 1 (cheap money), +8 → 0 (tight)
+  res: c => c.res == null ? null : Math.min(1, Math.log(1 + c.res) / Math.log(1 + 15) * 0.5 + (c.res > 15 ? (c.res - 15) / 100 : 0)),   // 15% of GDP is neutral
+  move: c => 0.5 - c.move / 1.0,                                    // a 0.5-point cut → 1, a 0.5-point hike → 0
+}};
+const LIQ_NOTE = {{
+  all: "Three squares in front of each country, left to right: real interest rate, reserves, latest rate change. Grey = no comparable figure.",
+  real: "Real interest rate = central-bank policy rate minus 2026 inflation. Below zero, money is cheap (warm); well above zero, it is tight (cool).",
+  res: "Foreign-currency reserves as % of GDP: the buffer a country can draw on to pay for imports and defend its currency. Euro-area members share the euro and are shown grey. The US issues the main reserve currency, so its low figure means little.",
+  move: "Latest central-bank decision: a cut adds liquidity (warm), a rise takes it away (cool), no change is neutral.",
+  off: "",
+}};
+const glowTex = (() => {{ const cv = document.createElement("canvas"); cv.width = cv.height = 128; const g = cv.getContext("2d"); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.6, "rgba(255,255,255,.95)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); }})();
+function footR(c) {{ const area = fpMode === "eq" ? 0.7 : (c.gdp / 1000) * 0.33; return Math.sqrt(area / Math.PI) * 1.25; }}
+function liquidity() {{
+  liqObjs.forEach(o => {{ scene.remove(o); o.geometry.dispose(); o.material.dispose(); }}); liqObjs.length = 0;
+  document.getElementById("liqNote").textContent = LIQ_NOTE[liqMode];
+  document.querySelector(".liqkey").style.display = liqMode === "off" ? "none" : "";
+  if (liqMode === "off") return;
+  C.forEach(c => {{
+    const x = GX(c.gdp), y = c.cpi * SY;
+    if (liqMode === "all") {{
+      const s = 0.8, y0 = y - footR(c) - s * 0.7;
+      ["real", "res", "move"].forEach((k, j) => {{
+        const v = SCORE[k](c);
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({{ color: v == null ? 0xc9c6bd : rampCol(v), transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false }}));
+        m.position.set(x + (j - 1) * (s + 0.06), y0, 0.02); scene.add(m); liqObjs.push(m);
+      }});
+    }} else {{
+      const v = SCORE[liqMode](c); const r = footR(c) + 2.2;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2), new THREE.MeshBasicMaterial({{ map: glowTex, color: v == null ? 0xc9c6bd : rampCol(v), transparent: true, opacity: 1, depthWrite: false, side: THREE.DoubleSide }}));
+      m.position.set(x, y, 0.015); scene.add(m); liqObjs.push(m);
+    }}
+  }});
 }}
+const _build = build; build = function () {{ _build(); liquidity(); }};
+document.querySelectorAll("[data-liq]").forEach(b => b.onclick = () => {{ liqMode = b.dataset.liq; document.querySelectorAll("[data-liq]").forEach(x => x.setAttribute("aria-pressed", x === b)); liquidity(); }});
 build();
 function press(on, off) {{ document.getElementById(on).setAttribute("aria-pressed", "true"); document.getElementById(off).setAttribute("aria-pressed", "false"); }}
 document.getElementById("fpEq").onclick = () => {{ fpMode = "eq"; press("fpEq", "fpGdp"); build(); }};
 document.getElementById("fpGdp").onclick = () => {{ fpMode = "gdp"; press("fpGdp", "fpEq"); build(); }};
-document.getElementById("xLin").onclick = () => {{ xMode = "lin"; press("xLin", "xLog"); build(); }};
-document.getElementById("xLog").onclick = () => {{ xMode = "log"; press("xLog", "xLin"); build(); }};
+document.getElementById("xLin").onclick = () => {{ xMode = "lin"; press("xLin", "xLog"); build(); goPreset(cur, true); }};
+document.getElementById("xLog").onclick = () => {{ xMode = "log"; press("xLog", "xLin"); build(); goPreset(cur, true); }};
 document.getElementById("lbl").onclick = e => {{ allLabels = !allLabels; e.target.setAttribute("aria-pressed", allLabels); build(); }};
-document.getElementById("reset").onclick = home;
 // picking
 const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let hot = null;
 const fmt = g => g >= 1000 ? "US$" + (g / 1000).toFixed(2) + " tn" : "US$" + Math.round(g) + " bn";
@@ -160,11 +238,73 @@ function pick(ev) {{
   ray.setFromCamera(mp, cam); const h = ray.intersectObjects(meshes, false)[0];
   if (hot) hot.material.emissive.setHex(0); hot = null;
   if (h) {{ hot = h.object; hot.material.emissive.setHex(0x333333); const c = C[hot.userData.i];
-    tip.innerHTML = `<strong>${{c.label}}</strong> · ${{GRP[c.group]}}<br>GDP ${{fmt(c.gdp)}}<br>Growth ${{c.growth > 0 ? "+" : ""}}${{c.growth.toFixed(1)}}% · Inflation ${{c.cpi.toFixed(1)}}%`; }}
+    tip.innerHTML = `<strong>${{c.label}}</strong> · ${{GRP[c.group]}}<br>GDP ${{fmt(c.gdp)}}<br>Growth ${{c.growth > 0 ? "+" : ""}}${{c.growth.toFixed(1)}}% · Inflation ${{c.cpi.toFixed(1)}}%<br>Policy rate ${{c.rate}}% (real ${{c.real > 0 ? "+" : ""}}${{c.real.toFixed(1)}}%) · last change ${{c.move > 0 ? "+" : ""}}${{c.move.toFixed(2)}}<br>Reserves ${{c.res == null ? "shared euro" : c.res.toFixed(1) + "% of GDP"}}`; }}
 }}
 ren.domElement.addEventListener("pointermove", pick); ren.domElement.addEventListener("pointerdown", pick);
 function size() {{ const w = stage.clientWidth, h = stage.clientHeight; ren.setSize(w, h); lab.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }}
-addEventListener("resize", size); size(); home();
+addEventListener("resize", size); size();
+// ---- eight preset viewpoints, each with its own lens angle and magnification ----
+const pt = c => V(GX(c.gdp), c.cpi, c.growth / 2);
+function boxOf(list) {{ const bb = new THREE.Box3(); list.forEach(c => {{ bb.expandByPoint(V(GX(c.gdp), c.cpi, 0)); bb.expandByPoint(V(GX(c.gdp), c.cpi, c.growth)); }}); return bb; }}
+const asp = () => (stage.clientWidth || 1) / (stage.clientHeight || 1);
+// distance at which a box of width w and height h fills the frame for a given lens angle
+function fit(w, h, fov) {{ const t = Math.tan(fov * Math.PI / 360); return 1.1 * Math.max(h / 2 / t, w / 2 / (t * asp())); }}
+function dirTo(az, el) {{ const a = az * Math.PI / 180, e = el * Math.PI / 180; return new THREE.Vector3(Math.cos(e) * Math.sin(a), -Math.cos(e) * Math.cos(a), Math.sin(e)); }}
+function aim(list, az, el, fov, extra = 1) {{
+  const bb = boxOf(list), tgt = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+  const d = dirTo(az, el), span = Math.max(sz.x, sz.y, sz.z);
+  const w = Math.abs(d.y) > 0.7 ? sz.x : Math.abs(d.x) > 0.7 ? sz.y : span, h = d.z > 0.9 ? sz.y : Math.max(sz.z, span * 0.45);
+  const dep = Math.abs(d.x) * sz.x + Math.abs(d.y) * sz.y + Math.abs(d.z) * sz.z;   // pull back by half the depth so the nearest shapes also fit
+  return {{ tgt, pos: tgt.clone().add(d.multiplyScalar((fit(Math.max(w, 2) + 3, Math.max(h, 2) + 2, fov) + dep / 2) * extra)), fov }};
+}}
+const ALL = () => C, by = names => C.filter(c => names.includes(c.label));
+const PRESETS = [
+  {{ name: "Overview", note: "Standard 40° lens from above the front corner.", f: () => aim(ALL(), -32, 30, 40) }},
+  {{ name: "Front: GDP and growth", note: "Long 15° lens from far away, looking along the inflation axis, so depth flattens and the view reads like a chart of GDP against growth.", f: () => aim(ALL(), 0, 0.5, 15) }},
+  {{ name: "Side: inflation and growth", note: "Long 10° lens looking along the GDP axis from the small-economy end: inflation against growth.", f: () => aim(ALL(), -90, 0.5, 10) }},
+  {{ name: "Top: GDP and inflation", note: "30° lens looking straight down: the footprints laid out by GDP and inflation, like a map.", f: () => aim(ALL(), 0, 89, 30) }},
+  {{ name: "Below the floor: economies that shrank", note: "Wide 70° lens from under the floor, looking up at the countries with negative growth.", f: () => {{ const neg = C.filter(c => c.growth < 0); const v = aim(neg, -25, -28, 70, 0.75); return v; }} }},
+  {{ name: "Close-up: US$1–5 trillion economies", note: "Long 18° lens, high magnification, on the crowded middle of the GDP range.", f: () => aim(C.filter(c => c.gdp >= 1000 && c.gdp <= 5500), -20, 22, 18) }},
+  {{ name: "Close-up: United States and China", note: "35° lens close to the two largest economies.", f: () => aim(by(["United States", "China"]), -40, 24, 35) }},
+  {{ name: "Close-up: high inflation", note: "25° lens on Argentina and Türkiye, the two countries with inflation above 30%.", f: () => aim(by(["Argentina", "Türkiye"]), -8, 38, 25, 1.9) }},
+];
+let cur = 0, refD = 1, tween = null;
+const holder = document.getElementById("presets");
+PRESETS.forEach((p, i) => {{ const b = document.createElement("button"); b.textContent = (i + 1) + ". " + p.name; b.title = p.note; b.onclick = () => goPreset(i); holder.appendChild(b); }});
+function markPreset() {{ [...holder.children].forEach((b, i) => b.setAttribute("aria-pressed", i === cur)); document.getElementById("presetNote").textContent = PRESETS[cur].note; }}
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function goPreset(i, instant) {{
+  cur = i; markPreset();
+  const ov = PRESETS[0].f(); refD = ov.pos.distanceTo(ov.tgt) * Math.tan(ov.fov * Math.PI / 360);   // reference for 1.0× magnification
+  const v = PRESETS[i].f();
+  if (instant) {{ cam.position.copy(v.pos); ctl.target.copy(v.tgt); cam.fov = v.fov; cam.updateProjectionMatrix(); ctl.update(); readout(); return; }}
+  tween = {{ t0: performance.now(), p0: cam.position.clone(), q0: ctl.target.clone(), f0: cam.fov, v }};
+}}
+function stepTween(now) {{
+  if (!tween) return; const k = Math.min(1, (now - tween.t0) / 900), e = ease(k);
+  cam.position.lerpVectors(tween.p0, tween.v.pos, e); ctl.target.lerpVectors(tween.q0, tween.v.tgt, e);
+  cam.fov = tween.f0 + (tween.v.fov - tween.f0) * e; cam.updateProjectionMatrix(); readout();
+  if (k === 1) tween = null;
+}}
+// magnification = how much larger things look than in the overview: depends on lens angle and distance
+const magNow = () => refD / (cam.position.distanceTo(ctl.target) * Math.tan(cam.fov * Math.PI / 360));
+const fovEl = document.getElementById("fov"), magEl = document.getElementById("mag");
+function readout() {{
+  const m = magNow();
+  document.getElementById("fovOut").textContent = Math.round(cam.fov) + "°";
+  document.getElementById("magOut").textContent = (m < 10 ? m.toFixed(1) : Math.round(m)) + "×";
+  fovEl.value = Math.round(cam.fov); magEl.value = Math.log2(Math.max(0.25, Math.min(6, m)));
+}}
+// lens slider: change the angle but keep the same magnification by moving the camera (a "dolly zoom")
+fovEl.oninput = () => {{ tween = null; const m = magNow(); cam.fov = +fovEl.value; cam.updateProjectionMatrix();
+  const d = refD / (m * Math.tan(cam.fov * Math.PI / 360)); const dir = cam.position.clone().sub(ctl.target).normalize(); cam.position.copy(ctl.target).add(dir.multiplyScalar(d)); ctl.update(); readout(); }};
+// magnification slider: move closer or farther along the line of sight, lens unchanged
+magEl.oninput = () => {{ tween = null; const m = Math.pow(2, +magEl.value); const d = refD / (m * Math.tan(cam.fov * Math.PI / 360));
+  const dir = cam.position.clone().sub(ctl.target).normalize(); cam.position.copy(ctl.target).add(dir.multiplyScalar(d)); ctl.update(); readout(); }};
+ctl.addEventListener("change", () => {{ if (!tween) readout(); }});
+ctl.addEventListener("start", () => {{ tween = null; }});
+let lastW = stage.clientWidth; addEventListener("resize", () => {{ if (Math.abs(stage.clientWidth - lastW) > 40) {{ lastW = stage.clientWidth; goPreset(cur, true); }} }});
+goPreset(0, true);
 // ---- compass: X, Y, Z arrows that turn with the view, parked in the emptiest corner ----
 const cmp = document.getElementById("compass");
 const AX = [
@@ -226,7 +366,7 @@ function parkCompass(t) {{
   }}
   if (best && (!spot || best[0] !== spot[0] || best[1] !== spot[1])) {{ spot = best; cmp.style.transform = `translate(${{best[0]}}px, ${{best[1]}}px)`; }}
 }}
-(function loop(t) {{ ctl.update(); ren.render(scene, cam); lab.render(scene, cam); drawCompass(); parkCompass(t || 0); requestAnimationFrame(loop); }})();
+(function loop(t) {{ stepTween(performance.now()); ctl.update(); ren.render(scene, cam); lab.render(scene, cam); drawCompass(); parkCompass(t || 0); requestAnimationFrame(loop); }})();
 </script>
 </body>
 </html>'''
