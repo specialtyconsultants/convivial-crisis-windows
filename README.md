@@ -28,6 +28,9 @@ The translations of the summary and glossary are working translations. Please op
 | [`CLAUDE.md`](CLAUDE.md) | Definitions from Illich, a test for whether a given AI deployment is a convivial tool, pre-crisis legal and bureaucratic preparation, and the country-analysis template. It also serves as the context file for AI agents working on this research. |
 | [`convivial.html`](convivial.html) | All eight whiteboard pages as one self-contained page. Open it on the first page; its country buttons and AI row lead to the others. Includes a page on the eight requirements for AI to count as a convivial tool, a glossary in which each term is defined with a short quoted passage from Illich or another theorist (names in eight languages), references, and a footnote on the AI model used. |
 | `index.html` | A copy of `convivial.html`, so GitHub Pages serves it at the site root. |
+| [`diplomatic.html`](diplomatic.html) | The sequel at the scale of states: tools, assets and benefits defined for countries, and five sectors (payments, medicines, data and AI, energy, food) in Brazil, India and South Africa, each read by crisis window, pre-stack, outcome and post-technofeudal objective. Adds a diplomatic-tier board (US trade pressure, IBSA, BRICS, G20, WTO, WHO, climate finance), three country maps and five sector maps. |
+| `scripts/build_diplomatic.py`, `scripts/dip_content.py` | Rebuild `diplomatic.html`: `python3 scripts/build_diplomatic.py diplomatic.html` |
+| `scripts/maps/` | Map specs and renderer. To redraw the maps: `cd scripts/maps && npm install && python3 maps_spec.py && node render.js` |
 | `data/board.json` | The whiteboard data the page was rendered from. |
 | `scripts/build_html.py` | Rebuilds the page: `python3 scripts/build_html.py data/board.json convivial.html` |
 
