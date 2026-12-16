@@ -30,7 +30,8 @@ The translations of the summary and glossary are working translations. Please op
 | `index.html` | A copy of `convivial.html`, so GitHub Pages serves it at the site root. |
 | [`diplomatic.html`](diplomatic.html) | The sequel at the scale of states: tools, assets and benefits defined for countries, and five sectors (payments, medicines, data and AI, energy, food) in Brazil, India and South Africa, each read by crisis window, pre-stack, outcome and post-technofeudal objective. Adds a diplomatic-tier board (US trade pressure, IBSA, BRICS, G20, WTO, WHO, climate finance), three country maps and five sector maps. |
 | `scripts/build_diplomatic.py`, `scripts/dip_content.py` | Rebuild `diplomatic.html`: `python3 scripts/build_diplomatic.py diplomatic.html` |
-| `scripts/maps/` | Map specs and renderer. To redraw the maps: `cd scripts/maps && npm install && python3 maps_spec.py && node render.js` |
+| [`g20-gdp-maps.html`](g20-gdp-maps.html) | The Miami G20 (Dec 2026) by GDP: a map in which each attending country's area equals its 2026 GDP, and an interactive 3D view with X = GDP, Y = inflation, Z = real growth (negative growth hangs below the floor) and a compass that turns with the view. IMF October 2026 projections. The 3D view loads three.js from jsDelivr. |
+| `scripts/maps/` | Map specs and renderer. To redraw the maps: `cd scripts/maps && npm install && python3 maps_spec.py && node render.js`. To rebuild the G20 page: `node g20.js && python3 g20page.py` (same folder). |
 | `data/board.json` | The whiteboard data the page was rendered from. |
 | `scripts/build_html.py` | Rebuilds the page: `python3 scripts/build_html.py data/board.json convivial.html` |
 

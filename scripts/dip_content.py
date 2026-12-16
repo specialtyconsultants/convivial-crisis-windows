@@ -1,86 +1,86 @@
 # Content for diplomatic.html. Colours: green = gains held, orange = gains faded or did not hold,
 # hollow = unknown / proposal, gray = fact.
 COLS = ["Crisis window", "Pre-stack", "Outcome", "Post-technofeudal objective"]
-COL_NOTE = ["What opened the window, with dates", "What was already built: law, institution, rail, people, money",
-            "Held, faded or unknown", "What a convivial end state looks like (proposal)"]
+COL_NOTE = ["The shock that made change possible, with dates", "What was already in place before the shock: laws, institutions, systems, trained people, funding",
+            "Did the gains last? Held, faded or unknown", "Proposal: the sector with no outside firm or state able to charge for access or cut it off"]
 
 BRAZIL = [
  ("Money & payments", [
-  ("gray", "A US Section 301 probe opened 15 Jul 2025 covered Brazil's digital trade and payment practices, Pix included. A 25% duty on most Brazilian goods took effect 22 Jul 2026. New jet and sugar duties were proposed in Dec 2026, with a hearing set for 14 Jan 2027."),
-  ("gray", "**Pix**, built and run by the Banco Central since Nov 2020 and free for individuals. In 2025 it carried ~80 bn payments worth R$35.4 tn. It passed 1 bn registered keys in 2026."),
-  ("green", "**Held.** Pix carried 55.2% of all Brazilian payments in H1 2026 and set a one-day record of 330.5 m payments on 4 Dec 2026."),
-  ("hollow", "Keep Pix a public rail, not a new chokepoint: free person-to-person payments and cash written into law, an offline mode, and links to UPI and PayShap on shared standards rather than through one country's switch.")]),
+  ("gray", "A US 'unfair trade' investigation (under Section 301 of US trade law) opened 15 Jul 2025 and covered Brazil's digital trade and payment practices, Pix included. A 25% duty on most Brazilian goods took effect 22 Jul 2026. New jet and sugar duties were proposed in Dec 2026, with a hearing set for 14 Jan 2027."),
+  ("gray", "**Pix**, the instant payment system built and run by Brazil's central bank since Nov 2020, free for individuals. In 2025 it carried ~80 bn payments worth R$35.4 tn. By 2026 more than 1 bn Pix 'keys' (a phone number, email or ID linked to an account) were registered."),
+  ("green", "**Held.** Pix carried 55.2% of all Brazilian payments in the first half of 2026 and set a one-day record of 330.5 m payments on 4 Dec 2026."),
+  ("hollow", "Keep Pix a public payment system that no single party can switch off: free payments between people and the right to use cash written into law, a mode that works offline, and links to India's UPI and South Africa's PayShap built on shared technical standards rather than routed through one country's system.")]),
  ("Medicines", [
-  ("gray", "2007: efavirenz, the most-used drug in the free national AIDS programme, was priced out of reach. Decree 6.108 (4 May 2007) issued Brazil's first compulsory licence, paying the patent holder 1.5%."),
-  ("gray", "Free antiretrovirals by law (Law 9.313, 1996); public labs (Farmanguinhos and Bio-Manguinhos at Fiocruz, and Butantan); a patent law allowing public-interest licences. Generics came from India until Farmanguinhos made its own."),
-  ("green", "**Held as capacity.** Patients on efavirenz rose from 75,000 (2007) to 105,000 (2011), and public labs later made COVID-19 vaccines at home. But no second compulsory licence followed. Law 15.471 (20 Jul 2026) put the health-industry strategy into statute; the target is 70% of SUS needs made locally by 2033."),
-  ("hollow", "Automatic licensing triggers written into statute, public-lab output priced in doses rather than dollars, and technology pooled with India and South Africa. Brazil is already one of the Cape Town mRNA hub's partners.")]),
+  ("gray", "2007: efavirenz, the most-used drug in the free national AIDS programme, was priced out of reach. Decree 6.108 (4 May 2007) issued Brazil's first compulsory licence (permission to make or import a patented drug without the patent holder's consent), paying the holder a 1.5% royalty."),
+  ("gray", "Free HIV drugs by law (Law 9.313, 1996); public labs (Farmanguinhos and Bio-Manguinhos at Fiocruz, and Butantan); a patent law allowing public-interest licences. Generics came from India until Farmanguinhos made its own."),
+  ("green", "**Held as capacity.** Patients on efavirenz rose from 75,000 (2007) to 105,000 (2011), and public labs later made COVID-19 vaccines at home. But no second compulsory licence followed. Law 15.471 (20 Jul 2026) put the health-industry strategy into statute; the target is for 70% of what the public health system (SUS) needs to be made in Brazil by 2033."),
+  ("hollow", "A law that licenses a patented medicine automatically when set conditions are met; public labs paid in doses delivered rather than in dollars; and technology shared with India and South Africa. Brazil is already a partner of the Cape Town mRNA vaccine hub.")]),
  ("Data, compute & AI", [
   ("gray", "US tariffs and the digital-trade case (2025–26) showed how much Brazil depends on foreign platforms. The government said its answer was to depend on no single company, technology or country."),
-  ("gray", "**Brazilian AI Plan (PBIA) 2024–28**, R$23 bn. Federal data processors Serpro and Dataprev, with a 'sovereign cloud' plan to move confidential public data onto them."),
+  ("gray", "**Brazilian AI Plan (PBIA) 2024–28**, R$23 bn. Serpro and Dataprev, the federal government's own data-processing companies, and a 'sovereign cloud' plan to move confidential public data onto their servers instead of foreign ones."),
   ("hollow", "**Unknown.** On 20 Aug 2026 Lula announced R$2.3 bn (~US$443 m) for a public AI supercomputer and a 'Brazilian Cloud' public-private partnership. Nvidia's local executive said data-centre incentives (Redata) were stalled."),
-  ("hollow", "Public compute run by universities and the SUS as a commons, open Portuguese-language models, and a human path for every benefit decision. A Serpro monopoly would be state-held, not publicly held.")]),
+  ("hollow", "Computing power run by universities and the public health system for shared use, openly released Portuguese-language AI models, and a person to appeal to for every benefits decision made with AI. Handing it all to Serpro would make it state-owned, which is not the same as owned and governed by the public.")]),
  ("Energy, climate & forests", [
-  ("gray", "COP30 in Belém, 10–22 Nov 2025, with Brazil as host. Parties approved the Belém package but reached no consensus on a roadmap away from fossil fuels."),
-  ("gray", "Brazil designed the **Tropical Forest Forever Facility (TFFF)**: long-term, results-based payments for standing forest, with at least 20% going directly to Indigenous Peoples and local communities."),
+  ("gray", "COP30, the UN climate summit, in Belém, 10–22 Nov 2025, with Brazil as host. Parties approved the Belém package but reached no consensus on a roadmap away from fossil fuels."),
+  ("gray", "Brazil designed the **Tropical Forest Forever Facility (TFFF)**: payments to forest countries for keeping their forest standing, with at least 20% going directly to Indigenous Peoples and local communities."),
   ("hollow", "**Launched, underfunded.** US$5.5–6.7 bn pledged (sources differ) against a planned US$125 bn. A separate intergovernmental pledge covers Indigenous land tenure over 160 m ha."),
-  ("hollow", "Forest held as a commons under Indigenous tenure and paid for without carbon brokers in between, with the fund governed by forest countries and forest peoples, not by its largest investors.")]),
+  ("hollow", "Forest held collectively under Indigenous land rights, with payments going straight to the people who keep it standing rather than through carbon-credit brokers, and the fund run by forest countries and forest peoples, not by its largest investors.")]),
  ("Food & fertiliser", [
   ("gray", "From 28 Feb 2026 the Iran war largely closed the Strait of Hormuz, the route for roughly a third of seaborne fertiliser. Brazil was buying for its 2026/27 soy crop."),
   ("gray", "**National Fertiliser Plan (2022)**: cut import dependence from ~85% to 45–50% by 2050. Brazil still imports ~95% of the nitrogen its crops use."),
   ("orange", "**Did not hold.** Purdue and farmdoc (Apr 2026) found Brazil more exposed than the US because import dependence is high for all three main nutrients. Reports in May 2026 said the plan was still hard to put into effect."),
-  ("hollow", "Bio-inputs and rock-dust remineralisers from public research hubs, held in common by farmer co-ops, with fertiliser contracts priced in tonnes from suppliers outside the Gulf.")]),
+  ("hollow", "Biological fertilisers and crushed-rock soil additives developed by public research centres and owned jointly by farmer co-operatives, plus supply contracts fixed in tonnes, not currency, with suppliers outside the Gulf.")]),
 ]
 
 INDIA = [
  ("Money & payments", [
-  ("gray", "8 Nov 2016: demonetisation withdrew 87% of the currency by value. UPI value grew from ₹90 crore to ₹700 crore in the two months after."),
-  ("gray", "**UPI**, launched by NPCI in 2016 on top of Aadhaar ID and bank accounts (the 'India Stack'). The cash crunch did the rest: steps that would have taken years took weeks."),
+  ("gray", "8 Nov 2016: demonetisation withdrew 87% of the currency by value. Payments by UPI grew from ₹90 crore to ₹700 crore (₹1 crore = 10 million rupees) in the two months after."),
+  ("gray", "**UPI** (Unified Payments Interface), the instant phone-payment system launched in 2016 by NPCI, India's national payments body. It was built on Aadhaar, the national biometric ID, and on bank accounts; together these are called the 'India Stack'. The cash crunch did the rest: steps that would have taken years took weeks."),
   ("green", "**Held.** 24.5 bn UPI payments worth ~US$315 bn in Aug 2026, ~80% of India's digital payments, live in 11 countries by Oct 2026. Exclusion and privacy concerns led the Supreme Court (2018) to bar private firms from requiring Aadhaar authentication."),
-  ("hollow", "UPI exported as an open standard that partners run themselves (NIPL has talked with 20+ countries in Africa and South America about building their own), not a switch they rent. Aadhaar stays optional and cash stays lawful.")]),
+  ("hollow", "UPI shared as an open design that other countries build and run themselves (NIPL, NPCI's international arm, has talked with 20+ countries in Africa and South America about this), not a service they pay India to use. Aadhaar stays optional and cash stays lawful.")]),
  ("Medicines", [
   ("gray", "COVID-19: on 2 Oct 2020 India and South Africa asked the WTO to waive IP on COVID-19 tools. The June 2022 Ministerial Decision covered only vaccine patents."),
-  ("gray", "A generics industry supplying 200+ countries (~US$30.5 bn a year in exports), built on chemical inputs bought from China. The 2020 PLI scheme for bulk drugs set aside ₹6,940 crore."),
-  ("orange", "**Faded.** Figures given to Parliament (Mar 2026) showed China supplying 70% or more of imports for a wide range of critical APIs in FY24–25. Critics say the PLI mostly helped large firms. 18,000+ Jan Aushadhi generic pharmacies were open by Mar 2026."),
-  ("hollow", "Plants for key starting materials (fermentation, antibiotic intermediates) owned by public or co-op bodies, and procurement pooled across IBSA so that no single supplier is a chokepoint.")]),
+  ("gray", "A generics industry supplying 200+ countries (~US$30.5 bn a year in exports), built on active pharmaceutical ingredients (APIs) bought largely from China. A 2020 subsidy scheme for making these ingredients at home (PLI, production-linked incentives) set aside ₹6,940 crore."),
+  ("orange", "**Faded.** Figures given to Parliament (Mar 2026) showed China supplying 70% or more of imports for a wide range of critical drug ingredients in the two financial years to Mar 2025. Critics say the subsidy mostly helped large firms. 18,000+ government-backed Jan Aushadhi pharmacies selling cheap generics were open by Mar 2026."),
+  ("hollow", "Factories for the basic chemicals that drug ingredients are made from (for example antibiotic precursors), owned by public or co-operative bodies, and joint buying with Brazil and South Africa so that no single supplier can cut all three off.")]),
  ("Data, compute & AI", [
   ("gray", "Global competition for GPUs (2024–26) left compute scarce and costly. India hosted the AI Impact Summit in New Delhi, 16–20 Feb 2026."),
-  ("gray", "Digital public infrastructure (the India Stack). **IndiaAI Mission**, launched Mar 2024 with ₹10,372 crore."),
-  ("green", "**Held so far.** 38,000+ GPUs from 14 private providers offered at a subsidised ₹65 an hour; sovereign models from Sarvam, BharatGen and Gnani launched in Feb 2026; an AIKosha dataset platform. Users point to budget volatility."),
-  ("hollow", "Move from renting private GPUs to compute owned in common, public or co-op, with open weights by default and a rule that no welfare right is reachable only through AI.")]),
+  ("gray", "India's 'digital public infrastructure': ID, payment and data-sharing systems built by the state for anyone to plug into. **IndiaAI Mission**, launched Mar 2024 with ₹10,372 crore."),
+  ("green", "**Held so far.** 38,000+ GPUs (the chips used to train and run AI) from 14 private providers, rented out at a subsidised ₹65 an hour; sovereign models from Sarvam, BharatGen and Gnani launched in Feb 2026; an AIKosha dataset platform. Users point to budget volatility."),
+  ("hollow", "Move from renting AI chips from private firms to computing power owned by public or co-operative bodies, AI models released openly by default, and a rule that no welfare benefit can be reached only through an AI system.")]),
  ("Energy", [
-  ("gray", "The Iran war, which began with US and Israeli strikes on 28 Feb 2026, choked Hormuz. Close to half of India's crude and over 90% of its imported LPG pass through it."),
-  ("gray", "Strategic crude reserves at Visakhapatnam, Mangaluru and Padur (~39 m barrels, about 9–15 days of demand). No strategic reserve for LPG, the main household cooking fuel."),
+  ("gray", "The Iran war, which began with US and Israeli strikes on 28 Feb 2026, choked Hormuz. Close to half of India's crude and over 90% of its imported LPG (bottled cooking gas) pass through it."),
+  ("gray", "Strategic crude reserves at Visakhapatnam, Mangaluru and Padur (~39 m barrels, about 9–15 days of demand). No emergency reserve of LPG, the main household cooking fuel."),
   ("orange", "**Crude buffer held; LPG gap exposed.** Cylinder shortages hit kitchens from March. Bulk restrictions were lifted on 25 Jun 2026."),
-  ("hollow", "A strategic LPG reserve, plus household energy no strait can close: piped gas, electric and biogas cooking, and rooftop solar owned by households and villages.")]),
+  ("hollow", "An emergency LPG reserve, plus household energy that no blocked sea route can cut off: piped gas, electric and biogas cooking, and rooftop solar owned by households and villages.")]),
  ("Food", [
   ("gray", "Heatwaves and erratic monsoons led India to ban or restrict rice and wheat exports (2022–23). Importing countries said the bans worsened their food insecurity."),
-  ("gray", "**Public stockholding**: grain bought at minimum support prices and distributed through the PDS to 810 m+ people, shielded at the WTO by the 2013 Bali 'peace clause'."),
+  ("gray", "**Public grain stocks**: grain bought from farmers at guaranteed prices and handed out through ration shops (the Public Distribution System) to 810 m+ people. A 2013 WTO 'peace clause' protects this from trade challenges for now."),
   ("green", "**Held at home.** In May 2026 India notified the WTO that rice support exceeded the limit and invoked the peace clause. In Jun 2026 the US hinted at a dispute."),
-  ("hollow", "A permanent WTO solution for public stocks, plus export rules agreed with importing states, so that one country's buffer is not another country's shock.")]),
+  ("hollow", "A permanent WTO rule allowing public food stocks, plus export rules agreed with importing states, so that one country's buffer is not another country's shock.")]),
 ]
 
 SAFRICA = [
  ("Money & payments", [
-  ("gray", "**Reform, not crisis.** Cash is still ~56% of consumer transactions by volume, at an economic cost of ~R88.5 bn a year (SARB, Oct 2026)."),
-  ("gray", "**PayShap**, launched Mar 2023 under the SARB's Vision 2025. In late 2025 the SARB took 50% of the operator PayInc (formerly BankservAfrica); the 2026 budget named PayInc the shared public payments infrastructure."),
+  ("gray", "**A reform, not a crisis.** Cash is still ~56% of consumer transactions by volume, at an economic cost of ~R88.5 bn a year (SARB, Oct 2026)."),
+  ("gray", "**PayShap**, an instant payment system launched Mar 2023 under the South African Reserve Bank's (SARB) payments modernisation plan. In late 2025 the SARB took 50% of the operator PayInc (formerly BankservAfrica); the 2026 budget named PayInc the shared public payments infrastructure."),
   ("hollow", "**Unproven.** 507 m PayShap payments in 2025 against 8.47 bn card payments. PayInc concedes that banks' pricing has held it back."),
-  ("hollow", "Free person-to-person payments as with Pix, cash protected by law, and a SARB-held rail that links to Pix and UPI on shared standards.")]),
+  ("hollow", "Free payments between people, as with Pix; cash protected by law; and a payment system owned by the Reserve Bank that connects to Pix and UPI through shared technical standards.")]),
  ("Medicines & vaccines", [
   ("gray", "COVID-19 vaccine shortages, 2020–21. South Africa co-led the TRIPS waiver bid, and on 21 Jun 2021 the WHO chose Cape Town's Afrigen as its mRNA technology-transfer hub."),
-  ("gray", "**Biovac**, set up by government to rebuild vaccine manufacturing; the South African Medical Research Council; Medicines Patent Pool agreements."),
-  ("green", "**Held.** Afrigen built an end-to-end mRNA platform and transferred it to 15 partners, Brazil and India among them. GMP certification came in May 2026, and Phase 2.0 runs 2026–30."),
-  ("hollow", "Open licences as the default for hub technology, pooled African procurement of African-made doses, and pathogen benefit-sharing (PABS) settled before the next pandemic.")]),
+  ("gray", "**Biovac**, set up by government to rebuild vaccine manufacturing; the South African Medical Research Council; agreements through the Medicines Patent Pool, which licenses patents for use in poorer countries."),
+  ("green", "**Held.** Afrigen built an end-to-end mRNA platform and transferred it to 15 partners, Brazil and India among them. It was certified to international manufacturing-quality standards (GMP) in May 2026; a second phase runs 2026–30."),
+  ("hollow", "Hub technology licensed openly by default; African countries buying African-made doses together; and a binding deal on sharing the benefits of virus samples (the WHO's PABS annex) agreed before the next pandemic.")]),
  ("Data & AI", [
-  ("gray", "**Reform, not crisis.** A draft National AI Policy (approved by Cabinet Mar 2026, gazetted 10 Apr) proposed cross-border data protocols. Cabinet approved its withdrawal for rework in Jun 2026."),
-  ("gray", "National AI Policy Framework (Oct 2024). Sector regulators (SARB, FSCA) instead of a new super-regulator. Little national compute."),
+  ("gray", "**A reform, not a crisis.** A draft National AI Policy (approved by Cabinet Mar 2026, gazetted 10 Apr) proposed cross-border data protocols. Cabinet approved its withdrawal for rework in Jun 2026."),
+  ("gray", "National AI Policy Framework (Oct 2024). AI to be overseen by existing regulators (the Reserve Bank and the financial-markets regulator, FSCA) rather than a new agency. Little national computing power."),
   ("hollow", "**Unknown.** The policy team was working to a 30 Nov 2026 deadline; one option reported was to use a Finnish supercomputer to close the compute gap."),
-  ("hollow", "Data in African languages held in community data trusts, compute shared with African and IBSA partners, and a human path for every grant and appeal.")]),
+  ("hollow", "Data in African languages held in community-run data trusts, computing power shared with African, Brazilian and Indian partners, and a person to deal with for every social grant and appeal.")]),
  ("Energy", [
-  ("gray", "Years of load-shedding (rolling blackouts). The US left the Just Energy Transition Partnership on 28 Feb 2025, cancelling US$56 m in grants and up to US$1 bn in investment."),
-  ("gray", "Eskom's generation recovery plan, the National Electricity Crisis Committee, a licensed transmission market operator (Nov 2025), and the remaining JETP partners."),
+  ("gray", "Years of load-shedding (rolling blackouts). The US left the Just Energy Transition Partnership (JETP, rich-country finance to help move off coal) on 28 Feb 2025, cancelling US$56 m in grants and up to US$1 bn in investment."),
+  ("gray", "Eskom's generation recovery plan, the National Electricity Crisis Committee, a newly licensed operator for an open electricity market (Nov 2025), and the remaining JETP partners."),
   ("green", "**Held.** No load-shedding since 16 May 2025 (441 days by 4 Aug 2026). But campaigners say approved tariff rises for 2026–28 leave poor households unable to afford power."),
-  ("hollow", "An unbundled grid with municipal and community generation, free basic electricity protected, and no private toll-gate on transmission.")]),
+  ("hollow", "A grid in which towns and communities can generate and sell their own power, free basic electricity for poor households protected, and no private owner charging rent on the power lines.")]),
  ("Food & fertiliser", [
   ("gray", "The Hormuz closure (late Feb 2026) pushed fertiliser prices up as much as 59% in a month. About 80% of South Africa's fertiliser is imported."),
   ("gray", "A record 2025–26 summer grain and oilseed crop (21.1 m t). Analysts call for a state-led food-affordability strategy, which does not yet exist."),
@@ -90,69 +90,69 @@ SAFRICA = [
 
 TIER = [
  ("US trade pressure (2025–26)", [
-  ("gray", "**Brazil**: 25% Section 301 duty from Jul 2026, citing Pix among other grievances. **India**: 50% tariff cut to 18% in Feb 2026 after India agreed to stop buying Russian oil; up to 25% proposed again on 25 Nov 2026. **South Africa**: 30% from Aug 2025, then notice (2 Nov 2026) of removal from AGOA on 1 Jan 2027."),
-  ("gray", "National rails (Pix, UPI, PayShap), Mercosur, India's trade deal with the EU (Jan 2026), AGOA. Washington's stated reasons: unfair trade and payment practices, Russian oil, alleged mistreatment of Afrikaners, barriers to US business."),
-  ("orange", "**Market access worked as a chokepoint.** The US Supreme Court struck down the emergency-powers tariffs in Feb 2026, but other tariff authorities took their place. India's deal was still unsigned in Dec 2026; Lula, who campaigned against foreign pressure, won a fourth term on 25 Oct 2026."),
-  ("hollow", "Payment and trade links spread across many partners, so no single market can switch a state off: the state-scale version of 'the task can still be done without it'.")]),
+  ("gray", "**Brazil**: 25% duty from Jul 2026 under Section 301 (US 'unfair trade' law), citing Pix among other grievances. **India**: 50% tariff cut to 18% in Feb 2026 after India agreed to stop buying Russian oil; up to 25% proposed again on 25 Nov 2026. **South Africa**: 30% from Aug 2025, then notice (2 Nov 2026) of removal from AGOA, the US scheme of duty-free access for African exports, on 1 Jan 2027."),
+  ("gray", "Their own payment systems (Pix, UPI, PayShap), Brazil's South American trade bloc Mercosur, India's trade deal with the EU (Jan 2026), AGOA. Washington's stated reasons: unfair trade and payment practices, Russian oil, alleged mistreatment of Afrikaners, barriers to US business."),
+  ("orange", "**Washington used access to the US market to pressure all three.** The US Supreme Court struck down the emergency-powers tariffs in Feb 2026, but other tariff authorities took their place. India's deal was still unsigned in Dec 2026; Lula, who campaigned against foreign pressure, won a fourth term on 25 Oct 2026."),
+  ("hollow", "Payment and trade links spread across many partners, so no single market can cut a country off. This is Illich's test for a tool, at the scale of states: the task can still be done without it.")]),
  ("IBSA (India–Brazil–South Africa)", [
   ("gray", "Leaders met at the Johannesburg G20 (23 Nov 2025) and refreshed IBSA's priorities. South Africa chairs IBSA for 2026–27."),
-  ("gray", "Dialogue Forum founded by the Brasília Declaration (6 Jun 2003). **IBSA Fund** (2004, run with the UN's South-South office): US$55.74 m for 52 projects in 40 countries by Dec 2025. No secretariat."),
-  ("green", "**Small, but held for two decades.** In Nov 2025 India proposed a Digital Innovation Alliance to share UPI, CoWIN and cybersecurity frameworks, and a fund for climate-resilient farming."),
-  ("hollow", "IBSA as an exchange of convivial tools: rails, licences and seed shared on open terms, so the receiving state runs them itself.")]),
+  ("gray", "Dialogue Forum founded by the Brasília Declaration (6 Jun 2003). **IBSA Fund** (2004, run with the UN's South-South office): US$55.74 m for 52 projects in 40 countries by Dec 2025. It has no permanent office or staff."),
+  ("green", "**Small, but still running after two decades.** In Nov 2025 India proposed a Digital Innovation Alliance to share UPI, CoWIN (India's COVID-19 vaccination platform) and cybersecurity frameworks, and a fund for climate-resilient farming."),
+  ("hollow", "IBSA as a place to swap tools each country can run for itself: payment-system designs, medicine licences, seed varieties. They are shared on open terms, with no fees and no remote control kept by the country that gives them.")]),
  ("BRICS (India chair, 2026)", [
   ("gray", "The Iran war and unilateral tariffs. The 18th summit met in New Delhi, 12–13 Sep 2026."),
-  ("gray", "An 11-member bloc with ~40% of world GDP, the New Development Bank, and India's year-long chairship."),
+  ("gray", "An 11-member bloc with ~40% of world GDP, the New Development Bank (the bloc's own lender), and India's year-long chairship."),
   ("hollow", "**Modest.** The 140-point New Delhi Declaration condemned unilateral sanctions and tariffs but did not condemn the US-Israel war on Iran. A BRICS investment platform is still under development. China chairs in 2027."),
-  ("hollow", "National rails that interoperate, not one BRICS rail. A bloc system run from one capital, whichever capital, would be a new chokepoint.")]),
+  ("hollow", "Members' own payment systems connected to one another, not one shared BRICS system. A bloc system run from one capital, whichever capital, would give that capital the power to cut the others off.")]),
  ("G20: from troika to Miami", [
   ("gray", "India (2023), Brazil (2024) and South Africa (2025) held consecutive presidencies. The US boycotted Johannesburg (22–23 Nov 2025) and left South Africa out of the Miami summit (14–15 Dec 2026)."),
-  ("gray", "The G20's 2023 description of digital public infrastructure (shared, secure, interoperable systems on open standards), and the 2025 Johannesburg declaration on debt, climate and critical minerals."),
+  ("gray", "The G20's 2023 description of digital public infrastructure (shared, secure systems that can work with one another, built on open, published standards), and the 2025 Johannesburg declaration on debt, climate and critical minerals."),
   ("orange", "**Faded.** The Johannesburg declaration passed without the US. South Africa says it is still a member and was ready to 'take a break' during the US-hosted year."),
-  ("hollow", "Keep the DPI and debt agendas alive in forums the three can convene themselves: IBSA, the African Union, BRICS.")]),
+  ("hollow", "Keep the work on digital public infrastructure and debt relief alive in forums the three can convene themselves: IBSA, the African Union, BRICS.")]),
  ("WTO: medicines and food", [
   ("gray", "COVID-19 (2020–22) and food-price spikes after 2022."),
-  ("gray", "The India–South Africa TRIPS waiver proposal (2 Oct 2020), backed by over 100 countries; the 2013 Bali peace clause on public food stocks."),
+  ("gray", "The India–South Africa proposal (2 Oct 2020) to suspend WTO patent rules (TRIPS) for COVID-19 tools, backed by over 100 countries; the 2013 Bali peace clause on public food stocks."),
   ("orange", "**Faded.** The waiver was narrowed in Jun 2022 to vaccine patents. Public stockholding still has only an interim shield, and the US raised pressure on India's programme in Jun 2026."),
   ("hollow", "Standing waivers that switch on automatically when a pandemic is declared, and a permanent solution for public food stocks.")]),
  ("WHO Pandemic Agreement", [
   ("gray", "COVID-19. The World Health Assembly adopted the Pandemic Agreement in May 2025."),
-  ("gray", "The Afrigen mRNA hub and its partners; the Agreement's still-unwritten annex on pathogen access and benefit-sharing (PABS)."),
+  ("gray", "The Afrigen mRNA hub and its partners; the Agreement's still-unwritten annex on pathogen access and benefit-sharing (PABS): who gets virus samples, and what they owe in return."),
   ("hollow", "**Unknown.** In May 2026 the Assembly extended PABS talks to May 2027 or a special session. Developing countries say rich states resist binding contracts."),
   ("hollow", "Benefit-sharing written in doses and licences, legally binding, rather than voluntary payments: the near-empty first year of the Cali Fund for genetic data is the warning.")]),
  ("Climate and forest finance", [
   ("gray", "The US left the Paris Agreement and South Africa's JETP (2025). COP30 met in Belém in Nov 2025."),
-  ("gray", "South Africa's JETP (2021) and Brazil's TFFF."),
+  ("gray", "South Africa's coal-transition partnership (JETP, 2021) and Brazil's forest fund (TFFF)."),
   ("orange", "**Mixed.** JETP went on without the US; TFFF launched far short of its target."),
-  ("hollow", "Finance paid to whoever holds the commons, such as communities, municipalities and forest peoples, not to intermediaries.")]),
+  ("hollow", "Finance paid directly to whoever looks after the shared resource (communities, municipalities, forest peoples), not to intermediaries.")]),
 ]
 
 # Overview matrix: (sector, [(colour, short) for BR, IN, ZA])
 OVERVIEW = [
  ("Money & payments", [("green","Pix: 55% of payments"),("green","UPI: 24.5 bn a month"),("hollow","PayShap: slow")]),
- ("Medicines", [("green","Public labs; 1 licence only"),("orange","API dependence on China"),("green","mRNA hub to 15 partners")]),
- ("Data, compute & AI", [("hollow","Cloud plan just funded"),("green","38,000 subsidised GPUs"),("hollow","AI policy withdrawn")]),
- ("Energy & climate", [("hollow","TFFF underfunded"),("orange","LPG gap exposed"),("green","No load-shedding since May 2025")]),
- ("Food & fertiliser", [("orange","95% of nitrogen imported"),("green","Public stocks held"),("green","Record crop; 2027 risk")]),
+ ("Medicines", [("green","Public labs; one compulsory licence"),("orange","Drug ingredients from China"),("green","mRNA hub to 15 partners")]),
+ ("Data, compute & AI", [("hollow","Cloud plan just funded"),("green","38,000 subsidised AI chips"),("hollow","AI policy withdrawn")]),
+ ("Energy & climate", [("hollow","Forest fund underfunded"),("orange","Cooking-gas shortage"),("green","No load-shedding since May 2025")]),
+ ("Food & fertiliser", [("orange","95% of nitrogen imported"),("green","Public grain stocks held"),("green","Record crop; 2027 risk")]),
 ]
 
 SCALE = {
  "cols": ["Tool", "Asset", "Benefit"],
  "rows": [
   ("What it is at state scale", [
-   ("gray", "An institution, rail or rule a state uses to meet a need: a payment switch, a public lab, a licensing rule, a grain reserve, a grid, a compute pool."),
+   ("gray", "An institution, system or rule a state uses to meet a need: a payment switch, a public lab, a licensing rule, a grain reserve, a grid, a compute pool."),
    ("gray", "A stock a state holds or claims that gives resilience or earns rent: reserves, grain, genetic resources, forests, data, compute, manufacturing know-how."),
    ("gray", "Who gains when the asset is used, and how: lower prices, access, skills, room to act, or rent.")]),
-  ("Convivial pole", [
+  ("Convivial version: users stay in control", [
    ("hollow", "Other states, small ones included, can adopt it on open standards and run it themselves, and citizens can still act without it."),
-   ("hollow", "Held in trust or in common, with the people who generate it (patients, farmers, forest peoples) sharing control."),
+   ("hollow", "Held in trust or owned jointly, with the people who generate it (patients, farmers, forest peoples) sharing control."),
    ("hollow", "Gains reach citizens and other Global South states as capacity (licences, standards, skills), not only as cash.")]),
-  ("Enclosure pole", [
-   ("gray", "It becomes a chokepoint: whoever runs the switch can watch users or cut them off. This is Illich's radical monopoly at the scale of states."),
+  ("Enclosed version: someone else controls access", [
+   ("gray", "It becomes a chokepoint: whoever runs it can watch everyone who uses it, or cut them off. Illich called this 'radical monopoly': one kind of tool crowds out every other way of meeting the need."),
    ("gray", "Sold or licensed as a rent stream, or captured by a firm, a foreign cloud, or the state's own security apparatus."),
-   ("gray", "Gains leave as rent: card fees, cloud bills, royalties, brokers' margins.")]),
+   ("gray", "Gains leave as rent, meaning fees charged simply for access: card fees, cloud bills, royalties, brokers' margins.")]),
   ("Examples here", [
-   ("gray", "Pix, UPI, PayShap; Brazil's 2007 compulsory licence; India's crude reserves."),
-   ("gray", "Afrigen's mRNA know-how, India's grain stocks, Brazil's forests, SUS health data."),
+   ("gray", "The payment systems Pix, UPI and PayShap; Brazil's 2007 compulsory licence; India's crude-oil reserves."),
+   ("gray", "Afrigen's mRNA know-how, India's grain stocks, Brazil's forests, records held by Brazil's public health system (SUS)."),
    ("gray", "Pix is free to individuals; card schemes charge fees; TFFF sends at least 20% to Indigenous Peoples and local communities.")]),
   ("Test", [
    ("hollow", "Could a partner state leave tomorrow and still pay, treat, compute or eat?"),
@@ -173,6 +173,7 @@ T = {
  "tier": ["The diplomatic tier","O nível diplomático","कूटनीतिक स्तर","El nivel diplomático","Le niveau diplomatique","Дипломатический уровень","外交层面","外交の層","المستوى الدبلوماسي","הרובד הדיפלומטי"],
  "maps3": ["Three country maps","Três mapas nacionais","तीन देश-मानचित्र","Tres mapas nacionales","Trois cartes nationales","Три карты стран","三幅国家地图","三つの国別地図","ثلاث خرائط وطنية","שלוש מפות ארציות"],
  "maps5": ["Five sector maps","Cinco mapas setoriais","पाँच क्षेत्र-मानचित्र","Cinco mapas sectoriales","Cinq cartes sectorielles","Пять отраслевых карт","五幅行业地图","五つの部門別地図","خمس خرائط قطاعية","חמש מפות מגזריות"],
+ "glossary": ["Plain-language glossary","Glossário em linguagem simples","सरल भाषा में शब्दावली","Glosario en lenguaje sencillo","Glossaire en langage clair","Глоссарий простым языком","通俗术语表","やさしい用語集","مسرد بلغة مبسطة","מילון במילים פשוטות"],
  "references": ["References","Referências","संदर्भ","Referencias","Références","Источники","参考文献","参考文献","المراجع","מקורות"],
 }
 
@@ -289,4 +290,65 @@ REFS = [
  ("Maps", [
   ("en","Country outlines: Natural Earth (public domain) via the world-atlas package, drawn with d3-geo","https://github.com/topojson/world-atlas"),
  ]),
+]
+
+TERMS = [
+ ("Chokepoint", "A single point that something must pass through, so whoever controls it can watch what passes or block it: a sea strait like Hormuz, a payment network, a cloud service, access to a large market."),
+ ("Convivial (Illich)", "A tool is convivial when anyone can use it, as often or as seldom as they like, for their own purposes, and can still manage without it. On these pages the 'user' is often a whole country."),
+ ("Crisis window", "A short period after a shock (a war, a tariff, a shortage, a pandemic) when changes that ordinary politics would block become possible."),
+ ("Pre-stack", "Everything already in place before the shock: laws, institutions, working systems, trained people and steady funding. The term borrows from India's 'India Stack' of digital systems."),
+ ("Post-technofeudal objective", "A proposal for how a sector would work if no outside firm or state could charge rent for access to it or cut a country off from it."),
+ ("Technofeudalism (Varoufakis)", "The argument that big platform owners now earn mostly by charging rent for access to their networks, the way feudal lords charged for use of land, rather than by competing in open markets."),
+ ("Rent", "Money charged simply for access to something someone controls (a network, a patent, a platform) rather than for new work or value."),
+ ("Held in common / owned jointly", "Owned and governed by the people who use it, such as a co-operative, a community trust or the public, rather than by one firm or one government office."),
+ ("Payment system", "The network that moves money between bank accounts. Pix (Brazil), UPI (India) and PayShap (South Africa) are public instant-payment systems run by or for central banks."),
+ ("Open standard", "A published technical design that anyone may use to build compatible systems without asking permission or paying a fee."),
+ ("Interoperable", "Able to work with other systems, so a payment sent on one can arrive on another."),
+ ("Compulsory licence", "Government permission to make or import a patented product without the patent holder's consent, usually paying the holder a set royalty. Allowed under WTO rules."),
+ ("Generic medicine", "A copy of a brand-name drug, made once the patent has expired or under a licence, and usually far cheaper."),
+ ("Active pharmaceutical ingredient (API)", "The chemical in a medicine that does the work. Tablets made in India often use ingredients made in China."),
+ ("mRNA vaccine", "A vaccine that gives the body genetic instructions to make a harmless piece of a virus, so the immune system learns to recognise it. The type used for many COVID-19 vaccines."),
+ ("Technology-transfer hub", "A centre that develops a method of production and then teaches it to manufacturers elsewhere, so they can make the product themselves."),
+ ("Sovereign cloud", "Computer servers for government data run inside the country, under its own law, rather than by foreign providers."),
+ ("Compute / GPU", "Computing power for AI. GPUs are the specialised chips that do most of the work of training and running AI models."),
+ ("Open weights / openly released models", "AI models whose internal settings are published so that anyone can run, study and adapt them."),
+ ("Data trust", "A legal arrangement in which a body holds data on behalf of the people it came from and decides on their behalf who may use it."),
+ ("Load-shedding", "Planned rolling power cuts used when there is not enough electricity to meet demand. South Africa's name for them."),
+ ("Strategic reserve", "Emergency stocks of oil, gas or grain held by the state to cover a sudden loss of supply."),
+ ("Public grain stocks / peace clause", "India buys grain from farmers at guaranteed prices and distributes it cheaply. WTO rules cap such support; a 2013 'peace clause' stops other members from challenging India over it for now."),
+ ("Tariff / duty", "A tax on imported goods."),
+ ("Section 301", "Part of US trade law that lets the US Trade Representative put duties on a country whose practices it finds unfair."),
+ ("Weaponized interdependence (Farrell & Newman)", "The use by states at the centre of global networks (finance, data, trade) of their position to watch others or cut them off."),
+ ("Structural power (Strange)", "The power to set the rules and structures within which other states and firms have to operate."),
+ ("Benefit-sharing", "Rules that make those who profit from a resource (genetic data, virus samples, forests) return part of the gain to the people or countries it came from."),
+]
+ABBR = [
+ ("AGOA", "African Growth and Opportunity Act: US scheme of duty-free access for many African exports"),
+ ("BIS", "Bank for International Settlements: the central banks' own bank, in Basel"),
+ ("BRICS", "Brazil, Russia, India, China and South Africa, plus newer members (11 in 2026)"),
+ ("COP30", "The 30th UN climate summit, Belém, Brazil, Nov 2025"),
+ ("CoWIN", "India's online platform for booking and recording COVID-19 vaccinations"),
+ ("FSCA", "Financial Sector Conduct Authority: South Africa's financial-markets regulator"),
+ ("GDP", "Gross domestic product: the total value of what an economy produces in a year"),
+ ("G20", "Group of Twenty: forum of 19 large economies plus the EU and the African Union"),
+ ("GMP", "Good manufacturing practice: international quality standards for making medicines"),
+ ("IBSA", "India–Brazil–South Africa Dialogue Forum, founded 2003"),
+ ("JETP", "Just Energy Transition Partnership: finance from rich countries to help South Africa move off coal"),
+ ("LPG", "Liquefied petroleum gas: bottled gas most Indian households cook with"),
+ ("NIPL", "NPCI International Payments Ltd: the international arm of India's NPCI"),
+ ("NPCI", "National Payments Corporation of India: the body that runs UPI"),
+ ("PABS", "Pathogen access and benefit-sharing: the unfinished WHO annex on sharing virus samples and the benefits that come from them"),
+ ("PBIA", "Plano Brasileiro de Inteligência Artificial: Brazil's national AI plan, 2024–28"),
+ ("PLI", "Production-linked incentive: Indian subsidies paid per unit of output made at home"),
+ ("R$", "Brazilian real (currency)"),
+ ("₹ / crore", "Indian rupee; 1 crore = 10 million rupees"),
+ ("SARB", "South African Reserve Bank: the central bank"),
+ ("SUS", "Sistema Único de Saúde: Brazil's free, universal public health system"),
+ ("TFFF", "Tropical Forest Forever Facility: Brazil-designed fund paying countries to keep tropical forest standing"),
+ ("R", "South African rand (currency)"),
+ ("SWIFT", "The Belgium-based messaging network banks use to send international payments"),
+ ("TRIPS", "The WTO agreement on patents and other intellectual property (IP)"),
+ ("UPI", "Unified Payments Interface: India's instant phone-payment system"),
+ ("WHO / WHA", "World Health Organization / World Health Assembly, its governing meeting"),
+ ("WTO", "World Trade Organization"),
 ]

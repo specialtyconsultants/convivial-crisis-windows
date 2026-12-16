@@ -53,13 +53,16 @@ def overview():
     w = 200 + 3 * 300 + 48 + 40
     down = '<div class="downs" aria-hidden="true">' + "".join('<svg width="14" height="40" viewBox="0 0 14 40"><line x1="7" y1="2" x2="7" y2="31" stroke="#3a3a38" stroke-width="2"/><path d="M1,30 L7,39 L13,30 z" fill="#3a3a38"/></svg>' for _ in range(3)) + "</div>"
     tier = ('<a class="box tierbox hollow" href="#tier"><strong>The diplomatic tier →</strong> Where the three meet: US trade pressure, IBSA, BRICS, the G20, the WTO, the WHO and climate finance. '
-            'The question at this tier: can three states that each built a public tool at home share those tools without one of them becoming the new chokepoint?</a>')
+            'The question at this tier: can three states that each built a public tool at home share those tools without one of them gaining the power to cut the others off?</a>')
     scale = ('<a class="box tierbox top" href="#scale" style="background:#ECEAE4"><strong>Start here: tools, assets and benefits at state scale →</strong> '
              'How Illich’s tests for a single tool change when the user is a state.</a>')
-    return (f'<div class="frame" data-w="{w}"><button class="zoom" type="button">Zoom to read</button><div class="board" style="width:{w}px">{scale}'
+    maps = ('<div class="box tierbox top mapsbox" style="background:#E3EEF6"><strong>Maps \u2192</strong> '
+            '<a class="chip" href="#maps3">3 country maps</a> <a class="chip" href="#maps5">5 sector maps</a> '
+            '<span class="mapsnote">Where each country\u2019s capacity sits, and the flows and chokepoints behind each sector.</span></div>')
+    return (f'<div class="frame" data-w="{w}"><button class="zoom" type="button">Zoom to read</button><div class="board" style="width:{w}px">{scale}{maps}'
             f'<div class="grid ov" style="grid-template-columns:{tmpl}">{head}{body}</div>{down}{tier}</div></div>')
 
-SEQ = ["overview", "scale", "brazil", "india", "safrica", "tier", "maps3", "maps5", "references"]
+SEQ = ["overview", "scale", "brazil", "india", "safrica", "tier", "maps3", "maps5", "glossary", "references"]
 NAMES = {k: T[k][0] for k in SEQ}
 
 def pager(p):
@@ -74,16 +77,16 @@ def tags(key):
             "</ul></details>")
 
 LEGEND = ('<div class="legend"><span><i style="background:#CFE8C6"></i>Gains held</span><span><i style="background:#F7D3A6"></i>Faded or did not hold</span>'
-          '<span><i style="border:2px solid #3a3a38"></i>Unknown or proposal</span><span><i style="background:#ECEAE4"></i>Fact</span></div>')
+          '<span><i style="border:2px solid #3a3a38"></i>Unknown or proposal</span><span><i style="background:#ECEAE4"></i>Fact</span><a href="#glossary">Terms and abbreviations explained \u2192</a></div>')
 
 def section(pid, inner, back=True):
     b = '<a class="back" href="#overview">← Overview</a>' if back else ""
     return f'<section id="{pid}" class="page">{b}{inner}{pager(pid)}{tags(pid)}</section>'
 
 COUNTRY_LEDE = {
- "brazil": "Brazil's strongest pre-stack is public: a central-bank payment rail, public laboratories and a universal health system. Its weakest is physical: the fertiliser its farms import. Under US tariff pressure in 2026, the public rail held.",
- "india": "India built the template others now copy: digital public infrastructure at continental scale. Its gaps are upstream, in drug ingredients bought from China and cooking gas shipped through Hormuz, and in who can switch the rails off.",
- "safrica": "South Africa's windows in 2025–26 were mostly reforms rather than crises, apart from electricity and fertiliser. Its mRNA hub is the clearest case on these pages of a tool built to be handed on, and its diplomacy has been squeezed hardest by Washington.",
+ "brazil": "What Brazil had built in advance is mostly public: a central-bank payment system, public laboratories and a universal health system. Its weak spot is physical: the fertiliser its farms import. Under US tariff pressure in 2026, the public payment system held.",
+ "india": "India built the template others now copy: digital public infrastructure at continental scale. Its gaps are upstream, in drug ingredients bought from China and cooking gas shipped through Hormuz, and in the question of who could switch its digital systems off.",
+ "safrica": "South Africa\u2019s changes in payments and AI in 2025\u201326 were reforms rather than responses to a crisis; electricity and fertiliser were the real crises. Its mRNA vaccine hub is the only institution on these pages set up specifically to teach other countries to make a product themselves. Of the three countries, it faced the most US pressure: tariffs, removal from a trade scheme and exclusion from the G20.",
 }
 
 THEORY = [
@@ -92,10 +95,10 @@ THEORY = [
   "Illich's first argument at the scale of states: poor countries are sold industrial tools (schools, hospitals, cars) that make them dependent on the seller. The convivial alternative is to build tools that fit local needs and that people can run themselves."),
  ("Susan Strange", "States and Markets (1988)", "https://ora.ox.ac.uk/objects/uuid:34a4e706-a758-4a78-8d10-8a03cf4e6d63/files/md30a774793d5e7253acce82d37904379",
   "the power to shape and determine the structures of the global political economy",
-  "Strange called this structural power and located it in four structures: security, production, finance and knowledge. A payment rail, a patent rule or a cloud is structural power in small. Whoever designs it sets the terms for everyone who uses it."),
+  "Strange called this structural power and located it in four structures: security, production, finance and knowledge. Whoever designs a payment system, a patent rule or a cloud service sets the terms for everyone who uses it, so each is a small example of structural power. Whoever designs it sets the terms for everyone who uses it."),
  ("Henry Farrell & Abraham Newman", "Weaponized Interdependence (2019)", "https://cyberlaw.stanford.edu/publications/weaponized-interdependence-how-global-economic-networks-shape-state-coercion/",
   "deny network access to adversaries",
-  "States at the hubs of global networks can watch traffic through them (the panopticon effect) or cut others off (the chokepoint effect), as the US and Europe did through SWIFT against Iranian banks in 2012. This is radical monopoly at state scale: the task can no longer be done without the network."),
+  "States at the hubs of global networks can watch traffic through them (the panopticon effect) or cut others off (the chokepoint effect), as the US and Europe did through SWIFT against Iranian banks in 2012. Illich called this 'radical monopoly': one kind of tool crowds out every other way of meeting a need, so the task can no longer be done without it."),
  ("G20 digital ministers", "Bengaluru outcome document (19 Aug 2023)", "https://carnegieendowment.org/india/research/2023/09/decoding-the-g20-consensus-on-digital-public-infrastructure-a-key-outcome-of-indias-presidency",
   "a set of shared digital systems that should be secure and interoperable",
   "The first multilateral description of digital public infrastructure, drafted under India's presidency. It is close to a convivial standard on interoperability, and silent on the harder tests: whether use is optional, and who can switch the system off."),
@@ -114,7 +117,7 @@ def scale_section():
     notes = "".join(f'<article class="term"><h3>{E(w)}</h3><p class="sub">{E(t)}</p><p class="def">{E(d)}</p></article>' for w, t, d in THEORY_NOTE)
     terms = ('<dl class="defs">'
       '<dt>Crisis window</dt><dd>A short period when a shock (a war, a tariff, a shortage, a pandemic) makes change possible that ordinary politics would block. Illich expected industrial institutions to break down; what follows depends on what people already understand.</dd>'
-      '<dt>Pre-stack</dt><dd>Everything already in place when the window opens: the law, the institution, the physical rail, the trained people and the recurring money. Named after India’s “India Stack”, it is the state-scale version of the finding in the first set of pages: a crisis does not create capacity, it moves authority to whoever is ready.</dd>'
+      '<dt>Pre-stack</dt><dd>Everything already in place when the window opens: the law, the institution, the physical systems, the trained people and the recurring money. Named after India’s “India Stack”, it is the state-scale version of the finding in the first set of pages: a crisis does not create capacity, it moves authority to whoever is ready.</dd>'
       '<dt>Outcome</dt><dd>What happened to the gains: held, faded, or not yet known. Each outcome names an institution.</dd>'
       '<dt>Post-technofeudal objective</dt><dd>A proposal, always shown hollow: what the sector would look like if no private or foreign rent-collector stood between citizens and the need, and if no one state could switch its partners off.</dd></dl>')
     inner = (f'<h2>{E(T["scale"][0])}</h2>'
@@ -136,9 +139,9 @@ def tier_section():
     inner = (f'<h2>{E(T["tier"][0])}</h2><p class="lede">The same four columns, applied to the forums where Brazil, India and South Africa act together, and to the pressure all three faced from Washington in 2025–26. Washington’s stated reasons are given in its own terms, beside what happened to each partner.</p>'
              + LEGEND + board(TIER, COLS, COL_NOTE) +
              '<h3>Reading across the tier</h3><ul class="read">'
-             '<li><strong>Every public rail that held was built before its window.</strong> Pix (2020), UPI (2016) and Afrigen’s platform (2021) were ready when tariffs, a cash crunch or a pandemic arrived. Brazil’s fertiliser plan (2022) and India’s LPG buffer were not, and those gaps showed.</li>'
-             '<li><strong>The three states are each other’s best source of convivial tools.</strong> Afrigen trained Brazilian and Indian partners; UPI’s operator is helping African and South American states build their own rails; Brazil’s compulsory licence relied on Indian generics. IBSA is the only forum on this board that the three run alone.</li>'
-             '<li><strong>The risk at this tier is a new hub.</strong> A BRICS payment system run from one capital, or UPI exported as a switch others rent, would rebuild the chokepoint these rails were meant to avoid. The test from the first pages still applies: the task must still be possible without it.</li>'
+             '<li><strong>Every public system that held was built before its crisis.</strong> Pix (2020), UPI (2016) and Afrigen’s platform (2021) were ready when tariffs, a cash crunch or a pandemic arrived. Brazil’s fertiliser plan (2022) and India’s LPG buffer were not, and those gaps showed.</li>'
+             '<li><strong>The three states are each other’s best source of convivial tools.</strong> Afrigen trained Brazilian and Indian partners; UPI’s operator is helping African and South American states build their own payment systems; Brazil’s compulsory licence relied on Indian generics. IBSA is the only forum on this board that the three run alone.</li>'
+             '<li><strong>The risk is that one of them becomes the new controller.</strong> A BRICS payment system run from one capital, or UPI offered as a service others pay to use, would recreate the chokepoint these systems were meant to avoid. The test from the first pages still applies: the task must still be possible without it.</li>'
              '<li><strong>Benefit-sharing that is voluntary has not paid.</strong> The Cali Fund for genetic data stayed almost empty in its first year; the pandemic benefit-sharing annex is unfinished. Binding terms, written before the next crisis, are the pre-stack.</li></ul>')
     return section("tier", inner)
 
@@ -160,6 +163,13 @@ def maps5_section():
     inner = (f'<h2>{E(T["maps5"][0])}</h2><p class="lede">One map per sector, at world scale: the flows, chokepoints and partners behind each row of the boards. Each country is coloured by its outcome in that sector.</p>'
              + LEGEND + f'<nav class="chips" aria-label="Maps in this series">{chips}</nav>' + figs)
     return section("maps5", inner)
+
+def glossary_section():
+    t = "".join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in TERMS)
+    a = "".join(f'<dt>{E(x)}</dt><dd>{E(y)}</dd>' for x, y in ABBR)
+    inner = (f'<h2>{E(T["glossary"][0])}</h2><p class="lede">Every specialised term and abbreviation used on these pages, in plain words.</p>'
+             f'<h3>Terms</h3><dl class="defs gl">{t}</dl><h3>Abbreviations</h3><dl class="defs gl">{a}</dl>')
+    return section("glossary", inner)
 
 def refs_section():
     body = "".join(f'<h3>{E(g)}</h3><ol>' + "".join(f'<li lang="{l}" dir="{"rtl" if l in RTL else "ltr"}"><span class="code">{l}</span> <a href="{E(u)}" rel="noopener">{E(t)}</a></li>' for l, t, u in items) + "</ol>" for g, items in REFS)
@@ -193,7 +203,7 @@ h2{{font-size:clamp(22px,3.4vw,30px);margin:0 0 8px}}
 h3{{font-size:19px;margin:26px 0 10px}}
 main{{max-width:1240px;margin:0 auto;padding:0 20px 40px}}
 a{{color:var(--link)}}
-nav.toc{{display:flex;gap:6px 16px;margin:12px 0;font-size:14px;overflow-x:auto;white-space:nowrap;padding-bottom:4px}}
+nav.toc{{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;font-size:14px}}
 nav.toc a.cur{{font-weight:650;text-decoration:none}}
 .lede{{max-width:860px;color:#45443f}}
 .legend{{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin:8px 0 12px}}
@@ -250,6 +260,8 @@ ol.mkey{{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-co
 ol.mkey li{{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:0}}
 .num{{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:1px solid #3a3a38}}
 .maplink{{font-size:14px;margin:10px 0 0}}
+.mapsbox .chip{{margin:4px 6px 4px 0;font-size:15px}} .mapsnote{{display:block;margin-top:4px;font-size:14px;color:#45443f}}
+a.ml{{font-size:14px !important}}
 /* narrow screens: the whiteboard reflows into cards */
 body.stack .frame{{overflow:visible;background:transparent;border:0;height:auto !important}}
 body.stack .board{{position:static;transform:none !important;width:auto !important;padding:0}}
@@ -281,6 +293,7 @@ body.stack dl.defs{{grid-template-columns:1fr}}
 {tier_section()}
 {maps3_section()}
 {maps5_section()}
+{glossary_section()}
 {refs_section()}
 </main>
 <footer class="site">{tags("title").replace("Page name","Title")}
