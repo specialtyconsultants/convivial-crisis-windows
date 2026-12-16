@@ -31,7 +31,25 @@ GROUP = {"g20": "G20 member", "guest": "Invited guest", "excluded": "G20 member,
 table = "".join(
     f'<tr><td><i class="sw {c["group"]}"></i>{E(c["label"])}</td><td>{GROUP[c["group"]]}</td>'
     f'<td class="n">{c["gdp"]/1000:,.2f}</td><td class="n">{c["growth"]:+.1f}</td><td class="n">{c["cpi"]:.1f}</td>'
-    f'<td class="n">{c["rate"]:g}</td><td class="n">{c["real"]:+.1f}</td><td class="n">{(f"{c[chr(114)+chr(101)+chr(115)]:.1f}" if c["res"] is not None else "shared euro")}</td><td class="n">{c["move"]:+.2f}</td></tr>' for c in rows)
+    f'<td class="n">{c["rate"]:g}</td><td class="n">{c["real"]:+.1f}</td><td class="n">{(f"{c[chr(114)+chr(101)+chr(115)]:.1f}" if c["res"] is not None else "euro area, see below")}</td><td class="n">{c["move"]:+.2f}</td></tr>' for c in rows)
+# EU and euro area: G20 member bloc, shown in the table only (its member states are drawn on the maps).
+# GDP = sum of members' IMF Oct 2026 figures (same CEOWORLD table); growth/inflation IMF WEO Oct 2026 Tables A1, A2, A5;
+# reserves = Eurosystem foreign-currency reserves, end-Nov 2026, EUR 307,149 m (gold EUR 1,163,045 m excluded).
+EA_GDP, EU_GDP = 19264.70, 22806.17
+# African Union: GDP = sum of the 52 members with IMF Oct 2026 figures (Senegal, Eritrea and the Sahrawi Republic have none);
+# growth and inflation = GDP-weighted averages of those members' IMF WEO Oct 2026 Table A4 / A7 figures, computed here.
+AU_GDP = 3628.71
+EA_RES = round(307149 * USD_PER["EUR"] / 1000 / EA_GDP * 100, 1)
+EA_RATE = RATE["Germany"]
+blocrows = (
+    '<tr class="bloc"><td colspan="9"><strong>Blocs.</strong> The G20 has two member blocs. The EU was represented in Miami by Ursula von der Leyen and António Costa; the African Union by its chair, Burundi\'s President Évariste Ndayishimiye, and its Commission chair, Mahmoud Ali Youssouf. Neither bloc is drawn on the maps, because their member states that attended are drawn there separately.</td></tr>'
+    f'<tr class="bloc"><td><i class="sw g20"></i>African Union (55 states)</td><td>G20 member (bloc)</td><td class="n">{AU_GDP/1000:,.2f}</td><td class="n">+4.3</td><td class="n">7.8</td>'
+    '<td class="n">no shared central bank</td><td class="n">–</td><td class="n">no shared reserves</td><td class="n">–</td></tr>'
+    f'<tr class="bloc"><td><i class="sw g20"></i>European Union (27 states)</td><td>G20 member (bloc)</td><td class="n">{EU_GDP/1000:,.2f}</td><td class="n">+1.4</td><td class="n">3.1</td>'
+    '<td class="n">see euro area</td><td class="n">–</td><td class="n">see euro area</td><td class="n">–</td></tr>'
+    f'<tr class="bloc sub"><td>of which euro area (21 states)</td><td>Shares the euro and the ECB</td><td class="n">{EA_GDP/1000:,.2f}</td><td class="n">+1.1</td><td class="n">3.1</td>'
+    f'<td class="n">{EA_RATE[0]:g}</td><td class="n">{EA_RATE[0]-3.1:+.1f}</td><td class="n">{EA_RES:.1f}</td><td class="n">{EA_RATE[0]-EA_RATE[1]:+.2f}</td></tr>')
+table += blocrows
 total = sum(c["gdp"] for c in D["countries"] if c["group"] != "excluded") / 1000
 
 doc = f'''<!DOCTYPE html>
@@ -52,7 +70,7 @@ h2{{font-size:clamp(20px,3vw,27px);margin:34px 0 6px}}
 a{{color:var(--link)}}
 .legend{{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin:8px 0 10px}}
 .sw{{display:inline-block;width:14px;height:11px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}}
-.sw.g20{{background:var(--g20)}} .sw.guest{{background:var(--guest)}} .sw.excluded{{border:1.6px dashed #3a3a38}}
+.sw.g20{{background:var(--g20)}} tr.bloc td{{background:#f4f3ee}} tr.bloc.sub td:first-child{{padding-left:2.2em}} .sw.guest{{background:var(--guest)}} .sw.excluded{{border:1.6px dashed #3a3a38}}
 .frame{{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}}
 #carto{{display:block;width:100%;height:auto}}
 #carto .cl{{font:600 12px system-ui,sans-serif;fill:#2b2b29;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}}
@@ -98,7 +116,7 @@ footer{{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margi
  <span>Footprints:</span><button id="fpGdp" aria-pressed="true">Sized by GDP</button><button id="fpEq" aria-pressed="false">Same size</button>
  <button id="lbl" aria-pressed="false">Label every country</button>
 </div>
-<div class="legend"><span><i class="sw" style="background:#1f1f1f"></i>Growth above zero</span><span><i class="sw" style="background:#c62828"></i>Growth below zero</span><span><i class="sw excluded"></i>South Africa, not invited (pale, dashed)</span></div>
+<div class="legend"><span><i class="sw" style="background:rgba(43,43,43,.35);border:1.5px dotted #111"></i>Growth above zero</span><span><i class="sw" style="background:rgba(198,40,40,.4);border:1.5px dotted #8e1414"></i>Growth below zero</span><span><i class="sw excluded"></i>South Africa, not invited (pale, dashed)</span></div>
 <div class="ctrls" role="group" aria-label="Liquidity heat map on the floor"><span>Liquidity on the floor:</span>
  <button data-liq="all" aria-pressed="true">All three, side by side</button><button data-liq="real" aria-pressed="false">Real interest rate</button><button data-liq="res" aria-pressed="false">Reserves</button><button data-liq="move" aria-pressed="false">Latest rate change</button><button data-liq="off" aria-pressed="false">Off</button></div>
 <div class="liqkey"><div class="ramp"></div><div class="rampl"><span>Less liquidity</span><span>Neutral</span><span>More liquidity</span></div><p id="liqNote" class="hint"></p></div>
@@ -115,7 +133,7 @@ footer{{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margi
 <div class="tw"><table><thead><tr><th>Country</th><th>Status in Miami</th><th class="n">GDP 2026, US$ tn</th><th class="n">Real growth 2026, %</th><th class="n">Inflation 2026, %</th><th class="n">Policy rate, %</th><th class="n">Real policy rate, %</th><th class="n">Reserves, % of GDP</th><th class="n">Latest rate change, points</th></tr></thead><tbody>{table}</tbody></table></div>
 
 <footer>
-<p><strong>Sources.</strong> GDP: IMF World Economic Outlook, Oct 2026, nominal GDP 2026 in current US dollars, as tabulated by <a href="https://ceoworld.biz/2026/11/05/global-gdp-2026-every-major-economy-ranked-by-the-imf/">CEOWORLD, 5 Nov 2026</a>. Growth and inflation: <a href="https://www.imf.org/-/media/files/publications/weo/2026/october/english/tablea.pdf">IMF WEO Oct 2026, Online Statistical Appendix, Tables A2, A4, A6, A7</a> (2026 projections; inflation is the annual average of consumer prices). Liquidity: central-bank policy rates (latest and previous decision), foreign-exchange reserves and exchange rates from Trading Economics country lists, read 16 Dec 2026 (<a href="https://tradingeconomics.com/country-list/interest-rate">interest rates</a>, <a href="https://tradingeconomics.com/country-list/foreign-exchange-reserves?continent=world">reserves</a>, <a href="https://tradingeconomics.com/currencies">currencies</a>); real rate = policy rate minus IMF 2026 inflation; reserves divided by IMF 2026 GDP. Singapore's figure is its overnight rate (SORA), as its central bank steers the exchange rate instead. Reserves are as each source reports them, mostly foreign currency only, and some exclude gold. Attendance: <a href="https://en.wikipedia.org/wiki/2026_G20_Miami_summit">2026 G20 Miami summit</a>; <a href="https://aa.com.tr/en/world/world-leaders-arrive-in-miami-for-21st-g20-summit-in-us/4157692">Anadolu, 13 Dec 2026</a>. Outlines: Natural Earth via <a href="https://github.com/topojson/world-atlas">world-atlas</a>; each outline drawn in a local equal-area projection; small islands and distant territories (Alaska, Hawaii, overseas departments) left out.</p>
+<p><strong>Sources.</strong> GDP: IMF World Economic Outlook, Oct 2026, nominal GDP 2026 in current US dollars, as tabulated by <a href="https://ceoworld.biz/2026/11/05/global-gdp-2026-every-major-economy-ranked-by-the-imf/">CEOWORLD, 5 Nov 2026</a>. Growth and inflation: <a href="https://www.imf.org/-/media/files/publications/weo/2026/october/english/tablea.pdf">IMF WEO Oct 2026, Online Statistical Appendix, Tables A2, A4, A6, A7</a> (2026 projections; inflation is the annual average of consumer prices). Liquidity: central-bank policy rates (latest and previous decision), foreign-exchange reserves and exchange rates from Trading Economics country lists, read 16 Dec 2026 (<a href="https://tradingeconomics.com/country-list/interest-rate">interest rates</a>, <a href="https://tradingeconomics.com/country-list/foreign-exchange-reserves?continent=world">reserves</a>, <a href="https://tradingeconomics.com/currencies">currencies</a>); real rate = policy rate minus IMF 2026 inflation; reserves divided by IMF 2026 GDP. European Union and euro area: GDP is the sum of the members' IMF figures from the same table (27 and 21 states; Bulgaria joined the euro on 1 Jan 2026); growth and inflation are the IMF tables' European Union and euro area rows; reserves are the Eurosystem's foreign-currency reserves at end-November 2026, €307.1 bn (<a href="https://www.ecb.europa.eu/stats/balance_of_payments_and_external/international_reserves/templates/html/ecb.international_reserves_eur202611.en.html">ECB, 15 Dec 2026</a>), leaving out €1,163 bn of gold, which would raise the figure to 9.4% of GDP. African Union: GDP is the sum of the 52 members with IMF figures (Senegal, Eritrea and the Sahrawi Republic have none), and includes South Africa, which was not invited; growth and inflation are averages of those members' IMF figures weighted by GDP, worked out for this page, since the IMF publishes no African Union total; the AU has no shared currency or central bank, so the liquidity columns are empty. AU representation: <a href="https://www.africanews.com/2026/12/14/african-union-chair-expresses-regret-at-south-africas-exclusion-from-g20/">Africanews, 14 Dec 2026</a>. EU representation in Miami: <a href="https://euobserver.com/259044/this-week-eu-leaders-to-shun-russias-lavrov-at-g20-in-miami-and-eat-dinner-with-indias-modi-in-brussels-following-budget-fiasco/">EUobserver</a>. Singapore's figure is its overnight rate (SORA), as its central bank steers the exchange rate instead. Reserves are as each source reports them, mostly foreign currency only, and some exclude gold. Attendance: <a href="https://en.wikipedia.org/wiki/2026_G20_Miami_summit">2026 G20 Miami summit</a>; <a href="https://aa.com.tr/en/world/world-leaders-arrive-in-miami-for-21st-g20-summit-in-us/4157692">Anadolu, 13 Dec 2026</a>. Outlines: Natural Earth via <a href="https://github.com/topojson/world-atlas">world-atlas</a>; each outline drawn in a local equal-area projection; small islands and distant territories (Alaska, Hawaii, overseas departments) left out.</p>
 <p>Prepared with Claude Opus 5.5 (Anthropic), 15 Dec 2026. The figures were read from the IMF tables by an automated tool; check any number against the IMF source before citing it. The 3D view loads the three.js library from jsDelivr and needs a connection.</p>
 </footer>
 </main>
@@ -158,7 +176,7 @@ function axes() {{
   for (let z = -15; z <= 10; z += 5) add(txt((z > 0 ? "+" : "") + z + "%", "tk", V(X1 + 1.6, Y1, z)));
 }}
 // countries
-const UP = 0x1f1f1f, DOWN = 0xc62828;   // positive growth black, negative growth red
+const UP = 0x2b2b2b, DOWN = 0xc62828, UP_LINE = 0x111111, DOWN_LINE = 0x8e1414;   // growth above zero: translucent grey; below zero: translucent red
 const meshes = [], labels = [];
 const KEY = new Set(["United States","China","Germany","India","Japan","Türkiye","Argentina","Qatar","Saudi Arabia","UAE","Vietnam","Nigeria","Egypt","Ireland","Russia","Brazil"]);
 function shapeFrom(rings, s) {{
@@ -173,9 +191,18 @@ let build = function () {{
     const h = Math.max(0.06, Math.abs(c.growth) * SZ);
     const geo = new THREE.ExtrudeGeometry(shapeFrom(c.rings, Math.sqrt(area)), {{ depth: h, bevelEnabled: false }});
     const ex = c.group === "excluded";
-    const mat = new THREE.MeshLambertMaterial({{ color: c.growth < 0 ? DOWN : UP, transparent: true, opacity: ex ? 0.25 : 0.92 }});
+    const neg = c.growth < 0;
+    const mat = new THREE.MeshLambertMaterial({{ color: neg ? DOWN : UP, transparent: true, opacity: ex ? 0.12 : (neg ? 0.38 : 0.3), depthWrite: false }});
     const m = new THREE.Mesh(geo, mat); m.position.copy(V(GX(c.gdp), c.cpi, c.growth < 0 ? c.growth : 0)); m.userData.i = i; scene.add(m); meshes.push(m);
-    if (ex) {{ const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineDashedMaterial({{ color: 0x3a3a38, dashSize: 0.15, gapSize: 0.1 }})); e.computeLineDistances(); m.add(e); }}
+    // dotted outline of the country's shape on the top and bottom faces
+    const sc = Math.sqrt(area), lm = new THREE.LineDashedMaterial({{ color: neg ? DOWN_LINE : UP_LINE, dashSize: 0.07, gapSize: 0.06, transparent: true, opacity: ex ? 0.5 : 0.95 }});
+    for (const r of c.rings) {{
+      for (const z of [0, h]) {{
+        const pts = r.map(([px, py]) => new THREE.Vector3(px * sc, py * sc, z)); pts.push(pts[0].clone());
+        const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lm); ln.computeLineDistances(); m.add(ln);
+      }}
+    }}
+
     if (allLabels || KEY.has(c.label)) {{ const l = txt(c.label, "lab", V(GX(c.gdp), c.cpi, c.growth < 0 ? c.growth - 0.9 : c.growth + 0.7)); labels.push(l); }}
   }});
 }};
@@ -192,7 +219,7 @@ const SCORE = {{
 const LIQ_NOTE = {{
   all: "Three squares in front of each country, left to right: real interest rate, reserves, latest rate change. Grey = no comparable figure.",
   real: "Real interest rate = central-bank policy rate minus 2026 inflation. Below zero, money is cheap (warm); well above zero, it is tight (cool).",
-  res: "Foreign-currency reserves as % of GDP: the buffer a country can draw on to pay for imports and defend its currency. Euro-area members share the euro and are shown grey. The US issues the main reserve currency, so its low figure means little.",
+  res: "Foreign-currency reserves as % of GDP: the buffer a country can draw on to pay for imports and defend its currency. Euro-area members share one pool of reserves, held by the ECB and their central banks, so they are shown grey; the euro area's own figure is in the table's EU rows. The US issues the main reserve currency, so its low figure means little.",
   move: "Latest central-bank decision: a cut adds liquidity (warm), a rise takes it away (cool), no change is neutral.",
   off: "",
 }};
@@ -232,13 +259,14 @@ document.getElementById("lbl").onclick = e => {{ allLabels = !allLabels; e.targe
 // picking
 const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let hot = null;
 const fmt = g => g >= 1000 ? "US$" + (g / 1000).toFixed(2) + " tn" : "US$" + Math.round(g) + " bn";
+const EA_RES = {EA_RES};
 const GRP = {{ g20: "G20 member", guest: "Invited guest", excluded: "G20 member, not invited" }};
 function pick(ev) {{
   const r = ren.domElement.getBoundingClientRect(); mp.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(mp, cam); const h = ray.intersectObjects(meshes, false)[0];
   if (hot) hot.material.emissive.setHex(0); hot = null;
   if (h) {{ hot = h.object; hot.material.emissive.setHex(0x333333); const c = C[hot.userData.i];
-    tip.innerHTML = `<strong>${{c.label}}</strong> · ${{GRP[c.group]}}<br>GDP ${{fmt(c.gdp)}}<br>Growth ${{c.growth > 0 ? "+" : ""}}${{c.growth.toFixed(1)}}% · Inflation ${{c.cpi.toFixed(1)}}%<br>Policy rate ${{c.rate}}% (real ${{c.real > 0 ? "+" : ""}}${{c.real.toFixed(1)}}%) · last change ${{c.move > 0 ? "+" : ""}}${{c.move.toFixed(2)}}<br>Reserves ${{c.res == null ? "shared euro" : c.res.toFixed(1) + "% of GDP"}}`; }}
+    tip.innerHTML = `<strong>${{c.label}}</strong> · ${{GRP[c.group]}}<br>GDP ${{fmt(c.gdp)}}<br>Growth ${{c.growth > 0 ? "+" : ""}}${{c.growth.toFixed(1)}}% · Inflation ${{c.cpi.toFixed(1)}}%<br>Policy rate ${{c.rate}}% (real ${{c.real > 0 ? "+" : ""}}${{c.real.toFixed(1)}}%) · last change ${{c.move > 0 ? "+" : ""}}${{c.move.toFixed(2)}}<br>Reserves ${{c.res == null ? "shared with the euro area (" + EA_RES + "% of euro-area GDP; see table)" : c.res.toFixed(1) + "% of GDP"}}`; }}
 }}
 ren.domElement.addEventListener("pointermove", pick); ren.domElement.addEventListener("pointerdown", pick);
 function size() {{ const w = stage.clientWidth, h = stage.clientHeight; ren.setSize(w, h); lab.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }}
