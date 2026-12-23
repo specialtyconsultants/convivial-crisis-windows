@@ -134,7 +134,18 @@ Each country gets two whiteboard pages.
 
 ---
 
-## 5. Open questions (keep this list current)
+## 5. The SDK and methodology (`ccw/`)
+
+The research is also packaged as an SDK for foreign ministries, domestic initiatives and courses. See `docs/SDK.md`, `docs/METHODOLOGY.md` and `docs/AGENTIC_TOOLS.md`.
+
+- **The JSON in `ccw/data/` is the source of truth.** Edit the glossary, methodology, profiles and readiness indicators there, then run `python -m ccw docs` to regenerate `docs/GLOSSARY.md` and `docs/METHODOLOGY_REFERENCE.md`. Never hand-edit the generated files.
+- **Run the tests after any change:** `python -m unittest discover -s tests`. They check that every glossary reference resolves, that every Window 4 term is used by a stage, and that the agentic policy's red lines hold.
+- **Keep the Window 4 glossary in step with the site** (specialtyconsultants.co/diplomacy). Transcribe site definitions as written; mark examples that still need a dated source in `examples_to_verify`.
+- **People pass gates.** Do not add code that decides a stage gate, a readiness score or a consent question. The SDK scores, checks and drafts.
+- **The agentic policy's red lines** (tested): no agentic tools on classified material; no new tool introduced during an open window unless drilled in Stage 5; no rights-affecting task without a human path; no personal data on foreign commercial clouds; a person performs every irreversible external act.
+- **Case files obey §4.** `ccw validate` rejects facts, held or faded cells without a source.
+
+## 6. Open questions (keep this list current)
 
 1. Who governs a large public AI or resource fund so that neither the legislature nor the firms capture it?
 2. How do co-ops keep members involved after the crisis passes (the Cochabamba problem)?

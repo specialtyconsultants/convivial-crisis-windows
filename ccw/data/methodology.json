@@ -1,0 +1,490 @@
+{
+  "name": "Convivial Crisis Windows methodology",
+  "version": "1.0",
+  "summary": "Eight stages in four phases. The first five happen in ordinary time, because a crisis does not create capacity: it moves authority to whoever is ready. Stage 6 runs only when a window opens. Stages 7 and 8 decide who holds the gains. Stage 7 loops back to Stage 2.",
+  "phases": [
+    {
+      "id": "A",
+      "name": "Before the crisis: understand",
+      "stages": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Before the crisis: build",
+      "stages": [
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "During the window",
+      "stages": [
+        "S6"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "After the window",
+      "stages": [
+        "S7",
+        "S8"
+      ]
+    }
+  ],
+  "loops": [
+    {
+      "from": "S7",
+      "to": "S2",
+      "why": "Every after-action review updates the window register: faded gains become the next window's groundwork."
+    },
+    {
+      "from": "S6",
+      "to": "S5",
+      "why": "If a trigger fires and nothing was pre-positioned, record it and return to Stage 5 once the window closes. Do not improvise consent mid-crisis."
+    }
+  ],
+  "stages": [
+    {
+      "id": "S1",
+      "phase": "A",
+      "name": "Mandate and convening",
+      "purpose": "Settle who is asking, under what authority, for whom, and which existing community practice the work must not displace.",
+      "key_question": "Who has the authority to act, and whose existing practice is already meeting this need?",
+      "glossary": [
+        "manipulative-vs-convivial-institutions",
+        "disabling-professions",
+        "vernacular-domain",
+        "post-technofeudal-objective"
+      ],
+      "inputs": [
+        "Legal basis or mandate letter",
+        "Sector or problem statement",
+        "Known stakeholders"
+      ],
+      "activities": [
+        "Write the mandate: sector, jurisdiction, time horizon, who decides.",
+        "Map stakeholders, including vernacular actors (mutual-aid groups, co-ops, community health workers) who already meet the need.",
+        "State the post-technofeudal objective for the sector in one sentence.",
+        "Name any credentialed bottleneck (disabling profession) the design will have to work around."
+      ],
+      "outputs": [
+        "Mandate note",
+        "Stakeholder and vernacular map",
+        "Post-technofeudal objective statement"
+      ],
+      "gate": {
+        "name": "Authority confirmed",
+        "criteria": [
+          "A named official or body owns the decision",
+          "Vernacular actors were consulted, not only informed",
+          "The objective names who should hold the asset"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "Separate a crisis from a reform: label policy-driven change as reform.",
+        "State-built is not the same as convivial: ask who governs the asset."
+      ],
+      "agentic": {
+        "default_max_tier": "A1",
+        "suitable": [
+          "Summarize public legal texts and prior mandates, with citations",
+          "Translate public background material for stakeholders (human-checked)"
+        ],
+        "never": [
+          "Decide scope, authority or who counts as a stakeholder",
+          "Contact stakeholders"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "phase": "A",
+      "name": "Window mapping",
+      "purpose": "List the shocks that could open a window for this sector, read analogous cases as before / window / after, and identify who is positioned to capture each window.",
+      "key_question": "Which crises could open a window here, and who is ready to take authority when they do?",
+      "glossary": [
+        "crisis-window",
+        "crisis-window-capture",
+        "chokepoint",
+        "watershed-rent"
+      ],
+      "inputs": [
+        "Mandate note",
+        "Case library (this repository's boards, partner case packs)"
+      ],
+      "activities": [
+        "Build a window register: shock, likely trigger indicator, expected duration, sectors affected.",
+        "Read two or more analogous cases with the before / window / after template, dating every figure.",
+        "Map chokepoints (straits, payment networks, clouds, market access) and who controls them.",
+        "Name the capture risk for each window: which incumbent or state could entrench extraction, including unpriced ecological costs (watershed rent)."
+      ],
+      "outputs": [
+        "Window register",
+        "Analogous case files (validated)",
+        "Chokepoint and capture map"
+      ],
+      "gate": {
+        "name": "Evidence standard met",
+        "criteria": [
+          "Every claim is sourced and dated, or labelled as a proposal or guess",
+          "Countries are treated with the same template and tone"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "Search before stating anything current; date every figure.",
+        "Be evenhanded across countries."
+      ],
+      "agentic": {
+        "default_max_tier": "A2",
+        "suitable": [
+          "Literature and news scans that return citations and dates",
+          "First-draft case files for a human to verify line by line",
+          "Cross-checking figures across sources"
+        ],
+        "never": [
+          "Publish a case without human verification of every claim",
+          "Assign moral verdicts the sources do not support"
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "phase": "B",
+      "name": "Pre-stack audit",
+      "purpose": "Score what already exists (law, budgets, people, systems, physical backups, consent) against the readiness indicators, and list the gaps a window would expose.",
+      "key_question": "If the window opened tomorrow, what would a crisis hand authority to?",
+      "glossary": [
+        "pre-stack",
+        "pre-stack-readiness",
+        "offline-resilience-parity",
+        "cryptographic-separation-of-powers",
+        "diagnostic-attack-surface",
+        "shadow-profile-leakage",
+        "chokepoint"
+      ],
+      "inputs": [
+        "Window register",
+        "Inventory of statutes, budgets, systems and registries"
+      ],
+      "activities": [
+        "Score each readiness indicator 0 to 3 (absent, drafted, adopted, tested in a drill), with evidence.",
+        "Test offline parity: walk each service through for a person with no phone, no account and no power.",
+        "Check custody: can any single party change the rules or move the assets alone?",
+        "Review re-identification risk outside the data vault, and the security of any opened control interface."
+      ],
+      "outputs": [
+        "Readiness scorecard (ccw.assessment)",
+        "Gap list ranked by criticality",
+        "Offline-parity walk-through notes"
+      ],
+      "gate": {
+        "name": "Gaps owned",
+        "criteria": [
+          "Every critical gap has an owner and a date",
+          "Scores at level 3 cite a drill, not a document"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "An untested plan is a document, not a capacity.",
+        "Treat security objections on their evidence."
+      ],
+      "agentic": {
+        "default_max_tier": "A2",
+        "suitable": [
+          "Pre-fill the indicator checklist from public documents, flagged for human scoring",
+          "Gap-list drafting",
+          "Security review of public specifications"
+        ],
+        "never": [
+          "Assign final readiness scores",
+          "Probe live systems; penetration testing only by accredited humans or in a sandbox"
+        ]
+      }
+    },
+    {
+      "id": "S4",
+      "phase": "B",
+      "name": "Convivial design",
+      "purpose": "Design the institution or tool that the window should hand authority to, and test it against Illich's criteria before anyone depends on it.",
+      "key_question": "Would this design leave people more able to act for themselves, and could they still manage without it?",
+      "glossary": [
+        "conviviality",
+        "two-watersheds",
+        "radical-monopoly",
+        "recovery-of-legal-procedure",
+        "learning-webs",
+        "vernacular-domain",
+        "shadow-work",
+        "disabling-professions",
+        "manipulative-vs-convivial-institutions",
+        "offline-resilience-parity",
+        "digital-serf-exit-protocol",
+        "shadow-profile-leakage",
+        "diagnostic-attack-surface",
+        "watershed-rent",
+        "post-technofeudal-objective"
+      ],
+      "inputs": [
+        "Gap list",
+        "Post-technofeudal objective",
+        "Vernacular map"
+      ],
+      "activities": [
+        "Draft the design brief: who holds the asset, who governs it, who gains and how, risks and upkeep.",
+        "Run the eight convivial requirements for any AI or digital component (ccw.illich), naming each failure.",
+        "Run the multiple-balance checklist for the institution as a whole.",
+        "Specify the exit protocol: data, identity and payment portability for people, cities and states.",
+        "Count the shadow work the design pushes onto users and remove or pay for it."
+      ],
+      "outputs": [
+        "Design brief",
+        "Convivial test results",
+        "Exit-protocol specification"
+      ],
+      "gate": {
+        "name": "Convivial test passed or failures accepted in writing",
+        "criteria": [
+          "No right, benefit or appeal is reachable only through an automated system",
+          "Every failed requirement is named, with a mitigation or a signed acceptance"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "A human path stays open (non-negotiable).",
+        "State-owned is not the same as publicly governed."
+      ],
+      "agentic": {
+        "default_max_tier": "A2",
+        "suitable": [
+          "Draft design options for comparison",
+          "Run tabletop simulations on synthetic data (A4 in a sandbox)",
+          "Check a design against the convivial requirements as a second reader"
+        ],
+        "never": [
+          "Decide which design is adopted",
+          "Use real personal data in simulations"
+        ]
+      }
+    },
+    {
+      "id": "S5",
+      "phase": "B",
+      "name": "Consent and pre-positioning",
+      "purpose": "Build consent and legitimacy in ordinary time, then pre-position what the window needs: trigger statutes, filed charters, recurring budgets, signed agreements and drills.",
+      "key_question": "Is everything that needs consent built and trusted now, and will it switch on without a mid-crisis decision?",
+      "glossary": [
+        "shock-doctrine-symmetry",
+        "consent-fatigue",
+        "pre-stack-readiness",
+        "maintenance-commons",
+        "cryptographic-separation-of-powers",
+        "recovery-of-legal-procedure"
+      ],
+      "inputs": [
+        "Design brief",
+        "Gap list"
+      ],
+      "activities": [
+        "Design consent tiers and a participation budget that pays or credits people's time.",
+        "Draft statutes with objective triggers and sunset clauses; file commons charters in advance.",
+        "Secure a standing O&M budget line, not a one-time grant.",
+        "Sign peacetime agreements: data-sharing memoranda, mutual-aid compacts, supply contracts priced in physical units.",
+        "Pre-approve any agentic tool that will be used during the window, and drill it with its offline fallback."
+      ],
+      "outputs": [
+        "Consent architecture",
+        "Trigger statute or charter drafts",
+        "Signed agreements register",
+        "Drill schedule and drill reports"
+      ],
+      "gate": {
+        "name": "Window-ready",
+        "criteria": [
+          "Readiness scorecard shows every critical indicator at level 2 or above",
+          "At least one drill has been run end to end, including the offline fallback"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "Consent cannot be improvised mid-crisis.",
+        "Fixed rules over discretion: payout formulas in law, not renewable orders."
+      ],
+      "agentic": {
+        "default_max_tier": "A2",
+        "suitable": [
+          "Draft statute and charter language for counsel",
+          "Draft drill scenarios",
+          "Translate consent materials (human-verified)"
+        ],
+        "never": [
+          "Obtain consent",
+          "Negotiate with counterparties or foreign governments",
+          "Sign or file anything"
+        ]
+      }
+    },
+    {
+      "id": "S6",
+      "phase": "C",
+      "name": "Window activation",
+      "purpose": "When a trigger fires, activate what was pre-positioned, keep the human and offline paths open, and watch who is capturing the window.",
+      "key_question": "Are we switching on what people already chose, or pushing through something new while they are disoriented?",
+      "glossary": [
+        "crisis-window",
+        "crisis-window-capture",
+        "shock-doctrine-symmetry",
+        "offline-resilience-parity",
+        "radical-monopoly"
+      ],
+      "inputs": [
+        "Trigger statutes",
+        "Drill reports",
+        "Agreements register"
+      ],
+      "activities": [
+        "Confirm the trigger against its objective indicator and log the activation.",
+        "Activate only pre-positioned instruments; route anything new to Stage 5 for after the window.",
+        "Run the offline and human paths at equal standing from hour one.",
+        "Monitor capture: who is gaining authority, rent or data during the window."
+      ],
+      "outputs": [
+        "Activation log",
+        "Capture watch notes",
+        "List of deferred proposals"
+      ],
+      "gate": {
+        "name": "Sunset set",
+        "criteria": [
+          "Every activated power has a sunset date",
+          "Nothing requiring consent was introduced during the window"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "No new agentic tools mid-crisis unless drilled in Stage 5.",
+        "Degrade to the offline path, never to exclusion."
+      ],
+      "agentic": {
+        "default_max_tier": "A1",
+        "suitable": [
+          "Situation summaries from verified feeds, with sources",
+          "Pre-approved and drilled operational tools (up to A3) with their offline fallback running"
+        ],
+        "never": [
+          "Introduce an untested tool",
+          "Gate any person's access to aid, benefits or appeal",
+          "Speak for the government externally"
+        ],
+        "drilled_max_tier": "A3"
+      }
+    },
+    {
+      "id": "S7",
+      "phase": "D",
+      "name": "Hold and maintain",
+      "purpose": "Decide whether the gains held, faded or are unknown, keep the institution funded and its members involved, and feed lessons back into the window register.",
+      "key_question": "Who holds the gains now, and what keeps the institution alive once the crisis is forgotten?",
+      "glossary": [
+        "maintenance-commons",
+        "consent-fatigue",
+        "shadow-work",
+        "two-watersheds",
+        "crisis-window-capture"
+      ],
+      "inputs": [
+        "Activation log",
+        "Capture watch notes"
+      ],
+      "activities": [
+        "Run the after-action review with the before / window / after template; colour each row held, faded or unknown.",
+        "Check the recurring revenue line and membership benefit (maintenance commons).",
+        "Measure participation attrition by income and time-poverty (consent fatigue).",
+        "Watch for the second watershed: is the new institution starting to exist for itself?"
+      ],
+      "outputs": [
+        "After-action case file (validated)",
+        "Maintenance plan",
+        "Updated window register (loop to S2)"
+      ],
+      "gate": {
+        "name": "Holder named",
+        "criteria": [
+          "Every row's 'after' names an institution, not an abstraction",
+          "The O&M line is in a recurring budget"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "Gains last only where an institution existed and had recurring funding."
+      ],
+      "agentic": {
+        "default_max_tier": "A2",
+        "suitable": [
+          "Monitoring dashboards and anomaly flags for human review",
+          "Routine maintenance operations with per-action approval (A3)"
+        ],
+        "never": [
+          "Remove members or cut services automatically",
+          "Judge on its own whether gains held"
+        ],
+        "drilled_max_tier": "A3"
+      }
+    },
+    {
+      "id": "S8",
+      "phase": "D",
+      "name": "Exit and learning",
+      "purpose": "Make sure people, cities and states can leave, sunset what should end, and publish what was learned in a form others can reuse.",
+      "key_question": "Can anyone leave without losing their livelihood, and can others learn from this without asking permission?",
+      "glossary": [
+        "digital-serf-exit-protocol",
+        "learning-webs",
+        "post-technofeudal-objective"
+      ],
+      "inputs": [
+        "After-action case file",
+        "Exit-protocol specification"
+      ],
+      "activities": [
+        "Test the exit protocol end to end with a real migration of data, identity and payment links.",
+        "Sunset emergency powers on schedule and publish the record.",
+        "Release case files, templates and code under open terms, in the languages of those affected."
+      ],
+      "outputs": [
+        "Exit test report",
+        "Sunset record",
+        "Public case pack"
+      ],
+      "gate": {
+        "name": "Lessons released",
+        "criteria": [
+          "Case pack published or the reason for withholding recorded",
+          "Exit test passed or the failure has an owner"
+        ],
+        "decided_by": "human"
+      },
+      "guardrails": [
+        "Open by default; withhold only for named security or privacy reasons."
+      ],
+      "agentic": {
+        "default_max_tier": "A2",
+        "suitable": [
+          "Draft the case pack and translations for human review",
+          "Data-portability tooling tested on synthetic data first"
+        ],
+        "never": [
+          "Release anything without human sign-off",
+          "Move real people's data without their consent"
+        ]
+      }
+    }
+  ]
+}

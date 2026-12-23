@@ -34,6 +34,44 @@ The translations of the summary and glossary are working translations. Please op
 | `scripts/maps/` | Map specs and renderer. To redraw the maps: `cd scripts/maps && npm install && python3 maps_spec.py && node render.js`. To rebuild the G20 page: `node g20.js && python3 g20page.py` (same folder). |
 | `data/board.json` | The whiteboard data the page was rendered from. |
 | `scripts/build_html.py` | Rebuilds the page: `python3 scripts/build_html.py data/board.json convivial.html` |
+| [`ccw/`](docs/SDK.md) | **The SDK.** A dependency-free Python toolkit for foreign ministries, domestic initiatives and courses: the Window 4 glossary as data, an eight-stage methodology adapted by profile, a pre-stack readiness scorecard, Illich's convivial tests, case files with the evidence rule enforced, and a policy for if, when and how to use agentic tools at each stage. |
+| [`docs/`](docs/METHODOLOGY.md) | [Methodology](docs/METHODOLOGY.md), [agentic tools](docs/AGENTIC_TOOLS.md), [use cases](docs/USE_CASES.md), [SDK guide](docs/SDK.md), and generated references ([glossary](docs/GLOSSARY.md), [stage reference](docs/METHODOLOGY_REFERENCE.md)). |
+| [`curriculum/`](curriculum/three-hour-course.md) | A three-hour course built on the methodology, drafted for co-development with partner ministries and IR programmes. |
+| `cases/diplomatic/` | The Brazil, India, South Africa and diplomatic-tier boards as validated case files (`ccw import-diplomatic`). |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How partners add case packs, profiles, terms, translations and course adaptations. |
+
+## The SDK and methodology
+
+The methodology has eight stages in four phases. Five happen before any crisis, because a crisis does not create capacity: it moves authority to whoever is ready.
+
+| Phase | Stages |
+|---|---|
+| Before: understand | S1 Mandate and convening · S2 Window mapping |
+| Before: build | S3 Pre-stack audit · S4 Convivial design · S5 Consent and pre-positioning |
+| During the window | S6 Window activation |
+| After the window | S7 Hold and maintain · S8 Exit and learning |
+
+Profiles adapt it for a **foreign ministry**, a **multilateral working group**, a **national government**, a **city or community**, or an **academic course**. Every stage carries a ceiling for agentic tools (from A0, no agent, to A4, autonomous in a sandbox). The ceiling drops for sensitive data, rights-affecting tasks, reserved decisions and open crisis windows.
+
+Quick start (Python 3.9+, no other dependencies):
+
+```bash
+pip install -e .
+```
+
+```bash
+ccw init --profile foreign_ministry my-project
+```
+
+```bash
+ccw assess my-project/readiness.json
+```
+
+```bash
+ccw agent-check my-project/agent_tasks.json
+```
+
+Tests: `python -m unittest discover -s tests`.
 
 ## Pages
 

@@ -1,0 +1,46 @@
+{
+  "name": "Pre-stack readiness indicators",
+  "levels": {
+    "0": "Absent",
+    "1": "Drafted (exists on paper only)",
+    "2": "Adopted (in force, funded or signed)",
+    "3": "Tested (exercised in a drill or a real event, with a report)"
+  },
+  "rule": "Window-ready means every critical indicator is at level 2 or above and the average of each pillar is at least 1.5. Level 3 must cite a drill or event report.",
+  "pillars": [
+    {"id": "legal", "name": "Legal preparation"},
+    {"id": "fiscal", "name": "Money and maintenance"},
+    {"id": "people", "name": "People and routines"},
+    {"id": "digital", "name": "Digital and cryptographic layer"},
+    {"id": "physical", "name": "Physical resilience"},
+    {"id": "consent", "name": "Consent and legitimacy"}
+  ],
+  "indicators": [
+    {"id": "trigger-statute", "pillar": "legal", "critical": true, "label": "Statute with an objective trigger", "question": "Do emergency powers switch on automatically when a published indicator crosses a line, with a sunset date?", "glossary": ["pre-stack-readiness"]},
+    {"id": "continuity-rules", "pillar": "legal", "critical": false, "label": "Substitution and continuity rules", "question": "Are substitution, automatic extension and cross-jurisdiction recognition rules in force for this sector?", "glossary": ["pre-stack"]},
+    {"id": "liability-shields", "pillar": "legal", "critical": false, "label": "Liability shields for volunteers and community bodies", "question": "Can volunteers and community bodies act during the window without legal exposure?", "glossary": ["vernacular-domain"]},
+    {"id": "commons-charter", "pillar": "legal", "critical": true, "label": "Commons charter filed", "question": "Are the co-op, data-trust or community-utility articles filed, with member governance, consent tiers and surplus rules?", "glossary": ["pre-stack-readiness", "maintenance-commons"]},
+    {"id": "fixed-rules", "pillar": "legal", "critical": false, "label": "Fixed rules over discretion", "question": "Are payout and allocation formulas written into law rather than renewable executive orders?", "glossary": ["recovery-of-legal-procedure"]},
+    {"id": "repair-interop", "pillar": "legal", "critical": false, "label": "Right-to-repair and interoperability law", "question": "Is repair and interoperability law in force, with signed-command requirements for safety-critical interfaces?", "glossary": ["diagnostic-attack-surface", "disabling-professions"]},
+    {"id": "human-path", "pillar": "legal", "critical": true, "label": "Human path guaranteed in law", "question": "Does law guarantee that no right, benefit or appeal is reachable only through an automated or AI system?", "glossary": ["recovery-of-legal-procedure", "radical-monopoly"]},
+    {"id": "om-budget", "pillar": "fiscal", "critical": true, "label": "Standing O&M budget line", "question": "Is there a recurring operations and maintenance line, not a one-time grant or settlement?", "glossary": ["pre-stack-readiness", "maintenance-commons"]},
+    {"id": "physical-unit-contracts", "pillar": "fiscal", "critical": false, "label": "Contracts priced in physical units", "question": "Are key supply contracts priced in doses, tonnes or kilowatt-hours rather than a currency that may collapse?", "glossary": ["chokepoint"]},
+    {"id": "participation-budget", "pillar": "fiscal", "critical": false, "label": "Participation paid or credited", "question": "Is participants' time (juries, consent panels, volunteers) paid or credited?", "glossary": ["consent-fatigue", "shadow-work"]},
+    {"id": "local-cadre", "pillar": "people", "critical": true, "label": "Pre-trained local workers", "question": "Is a trained local cadre in place before the window (community health workers, repair technicians, operators)?", "glossary": ["vernacular-domain", "learning-webs"]},
+    {"id": "registries", "pillar": "people", "critical": false, "label": "Registries and maps made in advance", "question": "Do registries exist of who depends on power for medical devices, which sites hold stock and where volunteers are, with privacy safeguards?", "glossary": ["pre-stack"]},
+    {"id": "peacetime-agreements", "pillar": "people", "critical": false, "label": "Agreements signed in peacetime", "question": "Are data-sharing memoranda, mutual-aid compacts and cross-border arrangements signed?", "glossary": ["pre-stack-readiness"]},
+    {"id": "drills", "pillar": "people", "critical": true, "label": "Annual drills", "question": "Has the plan been exercised end to end in the last 12 months, including the offline fallback?", "glossary": ["pre-stack-readiness"]},
+    {"id": "multi-party-custody", "pillar": "digital", "critical": true, "label": "Multi-party custody of keys and rules", "question": "Do changes to rules or movement of assets require several independent parties, with an audited log?", "glossary": ["cryptographic-separation-of-powers"]},
+    {"id": "offline-parity", "pillar": "digital", "critical": true, "label": "Offline resilience parity", "question": "Does every service work at equal standing for someone with no phone, no account and no power (offline tokens, paper, counters)?", "glossary": ["offline-resilience-parity"]},
+    {"id": "exit-protocol", "pillar": "digital", "critical": false, "label": "Exit protocol", "question": "Can people and institutions move their data, identity and payment links to another provider using published standards?", "glossary": ["digital-serf-exit-protocol"]},
+    {"id": "reidentification-controls", "pillar": "digital", "critical": false, "label": "Re-identification controls beyond the vault", "question": "Is re-identification risk from outside telemetry and brokers assessed and limited, not only vault security?", "glossary": ["shadow-profile-leakage"]},
+    {"id": "signed-interfaces", "pillar": "digital", "critical": false, "label": "Signed safety-critical interfaces", "question": "Are safety-critical commands on opened interfaces cryptographically signed and logged?", "glossary": ["diagnostic-attack-surface"]},
+    {"id": "no-single-vendor", "pillar": "digital", "critical": false, "label": "No single foreign or private chokepoint", "question": "Can the system keep running if any one vendor, cloud or foreign state cuts access?", "glossary": ["chokepoint", "post-technofeudal-objective"]},
+    {"id": "islandable-power", "pillar": "physical", "critical": true, "label": "Islandable physical layer", "question": "Is there backup power, local caching and an offline mode that keeps the service up when the grid or network fails?", "glossary": ["pre-stack-readiness", "offline-resilience-parity"]},
+    {"id": "physical-backups", "pillar": "physical", "critical": false, "label": "Physical backups", "question": "Are paper records, offline copies and physical stock held where they will be needed?", "glossary": ["pre-stack-readiness"]},
+    {"id": "ecological-costs", "pillar": "physical", "critical": false, "label": "Ecological costs priced", "question": "Are water, land and grid costs of the infrastructure priced and compensated locally?", "glossary": ["watershed-rent"]},
+    {"id": "consent-architecture", "pillar": "consent", "critical": true, "label": "Consent architecture in place before the crisis", "question": "Are consent tiers designed, explained and trusted now, so nothing requiring consent must be decided mid-crisis?", "glossary": ["shock-doctrine-symmetry"]},
+    {"id": "attrition-monitoring", "pillar": "consent", "critical": false, "label": "Participation attrition monitored", "question": "Is drop-out from participation tracked by income, age and time-poverty, with a remedy?", "glossary": ["consent-fatigue"]},
+    {"id": "vernacular-recognition", "pillar": "consent", "critical": false, "label": "Vernacular actors recognised", "question": "Do existing mutual-aid and community institutions have standing in the plan rather than being displaced by it?", "glossary": ["vernacular-domain", "manipulative-vs-convivial-institutions"]}
+  ]
+}
