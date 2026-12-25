@@ -6,6 +6,7 @@ import sys
 
 from . import __version__
 from .agentic import AgentTask, TIER_NAMES, assess, stage_guidance
+from .aiaudit import AIAudit
 from .assessment import Readiness
 from .casefile import Case
 from .glossary import Glossary
@@ -157,7 +158,42 @@ def cmd_docs(a) -> int:
               + "; ".join(f"{k} {v}" for k, v in TIER_NAMES.items()) + ".", ""]
     lines += [plans["domestic_national"].to_markdown(g).replace("# Plan: Domestic: national government", "## Base stages (as run by the domestic national profile)")]
     _write("\n".join(lines), os.path.join(a.out, "METHODOLOGY_REFERENCE.md"))
+    _write(AIAudit.load().reference_markdown(), os.path.join(a.out, "GOV_AI_CATEGORY_AUDIT.md"))
     return 0
+
+
+def cmd_ai_audit(a) -> int:
+    audit = AIAudit.load()
+    if a.action == "list":
+        for cid, c in audit.categories.items():
+            g = c["at_a_glance"]
+            print(f"{cid}  {c['name']:40s} start: {g['start']}")
+        return 0
+    if a.action == "show":
+        if not a.target:
+            print("Name a category, e.g. ccw ai-audit show CAT-03", file=sys.stderr)
+            return 1
+        _write(audit.category_markdown(a.target), a.out)
+        return 0
+    if a.action == "questions":
+        _write("\n".join(f"{i}. {q}" for i, q in enumerate(audit.questions, 1)), a.out)
+        return 0
+    if a.action == "init":
+        if not a.target:
+            print("Name a category, e.g. ccw ai-audit init CAT-08 --out permits.json", file=sys.stderr)
+            return 1
+        ws = audit.worksheet(a.target, profile=a.profile, system=a.system or "")
+        _write(json.dumps(ws, indent=2, ensure_ascii=False), a.out)
+        return 0
+    if a.action == "check":
+        if not a.target:
+            print("Give a worksheet file, e.g. ccw ai-audit check permits.json", file=sys.stderr)
+            return 1
+        with open(a.target, encoding="utf-8") as f:
+            result = audit.check(json.load(f))
+        _write(json.dumps(result.to_dict(), indent=2, ensure_ascii=False) if a.json else result.to_markdown(), a.out)
+        return 0 if result.ok else 1
+    return 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -197,7 +233,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("dir"); s.add_argument("--profile", default="domestic_national"); s.add_argument("--force", action="store_true")
     s.set_defaults(func=cmd_init)
 
-    s = sub.add_parser("docs", help="regenerate docs/GLOSSARY.md and docs/METHODOLOGY_REFERENCE.md")
+    s = sub.add_parser("ai-audit", help="audit government AI categories: list | show CAT | questions | init CAT | check FILE")
+    s.add_argument("action", choices=["list", "show", "questions", "init", "check"])
+    s.add_argument("target", nargs="?", help="a category id (show, init) or a worksheet file (check)")
+    s.add_argument("--profile", default="domestic_municipal"); s.add_argument("--system", help="name of the system or process (init)")
+    s.add_argument("--out"); s.add_argument("--json", action="store_true")
+    s.set_defaults(func=cmd_ai_audit)
+
+    s = sub.add_parser("docs", help="regenerate the generated references in docs/")
     s.add_argument("--out", default="docs")
     s.set_defaults(func=cmd_docs)
     return p

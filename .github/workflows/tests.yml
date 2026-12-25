@@ -16,4 +16,4 @@ jobs:
       - name: Generated docs are up to date
         run: |
           python -m ccw docs
-          git diff --exit-code docs/GLOSSARY.md docs/METHODOLOGY_REFERENCE.md
+          git diff --exit-code docs/GLOSSARY.md docs/METHODOLOGY_REFERENCE.md docs/GOV_AI_CATEGORY_AUDIT.md

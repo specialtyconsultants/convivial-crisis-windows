@@ -11,6 +11,7 @@ sys.path.insert(0, ROOT)
 
 from ccw import AgentTask, Case, Glossary, Methodology, Readiness, assess, evaluate_ai, evaluate_balance, load_profiles  # noqa: E402
 from ccw.importers import load_diplomatic  # noqa: E402
+from ccw.aiaudit import AIAudit  # noqa: E402
 
 WINDOW4_TERMS = ["Learning Webs", "Vernacular Domain", "Shadow Work", "Disabling Professions",
                  "Manipulative vs. Convivial Institutions", "Pre-Stack Readiness", "Crisis-Window Capture",
@@ -143,6 +144,64 @@ class TestCases(unittest.TestCase):
         self.assertEqual(len(c.validate()), 3)
 
 
+class TestAIAudit(unittest.TestCase):
+    def setUp(self):
+        self.audit = AIAudit.load()
+
+    def test_nine_categories_every_step_answers_the_role_question(self):
+        self.assertEqual(list(self.audit.categories), [f"CAT-0{i}" for i in range(1, 10)])
+        self.assertEqual(len(self.audit.questions), 9)
+        for c in self.audit.categories.values():
+            self.assertTrue(c["steps"], c["id"])
+            for st in c["steps"]:
+                self.assertTrue(st["role"].strip(), f"{c['id']} {st['step']}")
+                if st["verdict"] in ("keep_human", "dont_build"):
+                    self.assertEqual(st["ceiling"], "A0", f"{c['id']} {st['step']}")
+
+    def test_every_category_keeps_a_step_human_and_creates_a_role(self):
+        for c in self.audit.categories.values():
+            if c["id"] == "CAT-09":
+                continue
+            self.assertTrue(any(st["verdict"] == "keep_human" for st in c["steps"]), c["id"])
+            self.assertTrue(any(st["role_created"] for st in c["steps"]), c["id"])
+
+    def test_default_worksheets_pass_except_unanswered_open_scope(self):
+        for cid in self.audit.categories:
+            res = self.audit.check(self.audit.worksheet(cid))
+            if cid == "CAT-09":
+                self.assertFalse(res.ok)
+                ws = self.audit.worksheet(cid)
+                ws["open_scope_answers"] = {q: "answered" for q in ws["open_scope_answers"]}
+                self.assertTrue(self.audit.check(ws).ok)
+            else:
+                self.assertTrue(res.ok, f"{cid}: {res.errors}")
+
+    def test_decision_about_a_person_cannot_be_automated(self):
+        ws = self.audit.worksheet("CAT-07")
+        ws["steps"][2].update(verdict="automate", ceiling="A2")  # deciding fraud and penalties
+        errors = " ".join(self.audit.check(ws).errors)
+        self.assertIn("never automate", errors)
+        self.assertIn("named person", errors)
+
+    def test_ceiling_above_policy_is_an_error(self):
+        ws = self.audit.worksheet("CAT-01")
+        ws["steps"][1]["ceiling"] = "A3"  # rights questions, personal data
+        self.assertTrue(any("agentic policy allows" in e for e in self.audit.check(ws).errors))
+
+    def test_act_with_approval_needs_a_drill(self):
+        ws = self.audit.worksheet("CAT-04")
+        res = self.audit.check(ws)
+        self.assertTrue(res.ok)
+        self.assertTrue(any("drilled" in c for c in res.conditions))
+        ws["drilled"] = True
+        self.assertFalse(any("drilled" in c for c in self.audit.check(ws).conditions))
+
+    def test_keep_human_with_ai_ceiling_is_an_error(self):
+        ws = self.audit.worksheet("CAT-08")
+        ws["steps"][4]["ceiling"] = "A2"  # approval or denial
+        self.assertTrue(any("must be A0" in e for e in self.audit.check(ws).errors))
+
+
 class TestCLI(unittest.TestCase):
     def run_cli(self, *args):
         return subprocess.run([sys.executable, "-m", "ccw", *args], cwd=ROOT, capture_output=True, text=True)
@@ -159,6 +218,15 @@ class TestCLI(unittest.TestCase):
                 self.assertEqual(json.load(f)["profile"], "domestic_municipal")
             r = self.run_cli("agent-check", os.path.join(d, "agent_tasks.json"))
             self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_ai_audit_init_and_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "permits.json")
+            r = self.run_cli("ai-audit", "init", "CAT-08", "--system", "Permits", "--out", path)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            r = self.run_cli("ai-audit", "check", path)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("Role plan", r.stdout)
 
     def test_plan_json(self):
         r = self.run_cli("plan", "--profile", "foreign_ministry", "--json")

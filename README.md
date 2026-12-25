@@ -71,6 +71,16 @@ ccw assess my-project/readiness.json
 ccw agent-check my-project/agent_tasks.json
 ```
 
+Before buying an AI system, audit it step by step against one question (can this step create or expand a human role?):
+
+```bash
+ccw ai-audit init CAT-01 --system "311 assistant" --out 311.json
+```
+
+```bash
+ccw ai-audit check 311.json
+```
+
 Tests: `python -m unittest discover -s tests`.
 
 ## Pages

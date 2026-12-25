@@ -144,6 +144,7 @@ The research is also packaged as an SDK for foreign ministries, domestic initiat
 - **People pass gates.** Do not add code that decides a stage gate, a readiness score or a consent question. The SDK scores, checks and drafts.
 - **The agentic policy's red lines** (tested): no agentic tools on classified material; no new tool introduced during an open window unless drilled in Stage 5; no rights-affecting task without a human path; no personal data on foreign commercial clouds; a person performs every irreversible external act.
 - **Case files obey §4.** `ccw validate` rejects facts, held or faded cells without a source.
+- **The government AI audit lives in `ccw/data/ai_audit.json`.** Every step answers the role question (can it create or expand a human role?), carries a verdict, a ceiling and policy flags, and every category's default worksheet must pass `ccw ai-audit check`. `docs/GOV_AI_CATEGORY_AUDIT.md` is generated from it; the narrative version is the AI category audit tab of the city lab proposals.
 
 ## 6. Open questions (keep this list current)
 

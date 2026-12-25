@@ -14,6 +14,7 @@ from .agentic import AgentTask, AgentDecision, assess  # noqa: E402
 from .assessment import Readiness  # noqa: E402
 from .casefile import Case, Cell, Row  # noqa: E402
 from .illich import evaluate_ai, evaluate_balance  # noqa: E402
+from .aiaudit import AIAudit  # noqa: E402
 
 __all__ = ["Glossary", "Term", "Methodology", "Plan", "get_profile", "load_profiles", "AgentTask", "AgentDecision",
-           "assess", "Readiness", "Case", "Cell", "Row", "evaluate_ai", "evaluate_balance", "__version__"]
+           "assess", "Readiness", "Case", "Cell", "Row", "evaluate_ai", "evaluate_balance", "AIAudit", "__version__"]

@@ -11,6 +11,7 @@ A small, dependency-free Python toolkit that turns this repository's research in
 | `ccw.casefile` | Case files in the board format (before / window / after; asset tables; the diplomatic template), with the evidence rule enforced |
 | `ccw.agentic` | If, when and how to use agentic tools at each stage: a ceiling, the reasons and the required controls |
 | `ccw.importers` | Converts the existing country boards (`scripts/dip_content.py`) into case files |
+| `ccw.aiaudit` | The convivial audit of nine government AI procurement categories: a worksheet per category, and a checker that enforces the audit's rules and cross-checks every step against the agentic-tool policy |
 
 Everything the SDK knows is in plain JSON under `ccw/data/`, so teams working in other languages can read the same glossary, methodology, profiles and indicators without Python.
 
@@ -64,6 +65,18 @@ Validate case files against the evidence rule:
 ccw validate cases/diplomatic/*.json
 ```
 
+Audit an AI system before buying it. Start from the closest of the nine categories, edit the worksheet for your own process, then check it:
+
+```bash
+ccw ai-audit init CAT-08 --system "Building permits" --out permits.json
+```
+
+```bash
+ccw ai-audit check permits.json
+```
+
+The check fails (exit code 1) if a step automates a decision about a person, gives a "keep human" step an AI ceiling, or declares an AI use the agentic policy would refuse. It lists conditions to meet before go-live, such as drilling any tool that acts with approval, and ends with the role plan: every human role the system creates or expands. `ccw ai-audit list`, `show CAT-03` and `questions` print the categories, one category's audit, and the nine questions every open-scope bid must answer.
+
 Look up a term:
 
 ```bash
@@ -100,6 +113,7 @@ print(evaluate_ai({"anyone-can-use": True, "stays-optional": False}).verdict)
 | A readiness indicator | `ccw/data/readiness.json` (link it to glossary terms; mark it critical only if a window cannot be used without it) | `ccw assess` |
 | A stage activity for one project | `Methodology.adapt(profile, extra={...})` | no file change needed |
 | A case pack | `cases/<pack>/*.json` | `ccw validate cases/<pack>/*.json` |
+| A step or category in the AI audit | `ccw/data/ai_audit.json` (every step needs a verdict, a role answer, a ceiling and its flags) | `ccw docs` regenerates `docs/GOV_AI_CATEGORY_AUDIT.md`; tests check every default worksheet passes |
 
 Run the tests before opening a pull request:
 
