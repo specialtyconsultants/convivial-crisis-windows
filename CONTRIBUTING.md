@@ -36,4 +36,6 @@ Open an issue first. Describe the stage, the change, and a real case where the c
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved until one is added. Partners who need a licence before contributing should say so in an issue.
+Code is licensed under the [Apache License 2.0](LICENSE); documentation, course material, case files and the SDK's content data under [Creative Commons Attribution 4.0](LICENSE-docs). `LICENSE-docs` lists exactly which files fall under which licence.
+
+By contributing, you agree that your contribution is licensed on the same terms. Add only material you have the right to share; mark quoted or third-party material and cite its source, as the evidence rule already requires.
