@@ -1,0 +1,20 @@
+{
+  "id": "my-case",
+  "title": "REPLACE: country or city, sector: crisis windows",
+  "jurisdiction": "REPLACE",
+  "template": "crisis-windows",
+  "profile": "",
+  "as_of": "",
+  "sources": [],
+  "notes": "One row per crisis. Before = groundwork that already existed; Crisis window = what happened, with dates and figures; After = held, faded or unknown. Every 'fact', 'held' or 'faded' cell needs a source (here or at case level). Use 'unknown' or 'proposal' for anything not yet sourced.",
+  "rows": [
+    {
+      "label": "REPLACE: name of the crisis (year)",
+      "cells": [
+        {"text": "REPLACE: institutions, laws, people and funding in place before the shock", "status": "unknown", "sources": [], "date": ""},
+        {"text": "REPLACE: what happened, with dates and figures", "status": "unknown", "sources": [], "date": ""},
+        {"text": "REPLACE: did the gains hold? Name the institution that holds them", "status": "unknown", "sources": [], "date": ""}
+      ]
+    }
+  ]
+}

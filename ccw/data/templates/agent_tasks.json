@@ -1,0 +1,14 @@
+{
+  "profile": "domestic_national",
+  "note": "Examples of proposed agentic-tool uses. Edit, add your own, then run `ccw agent-check agent_tasks.json`. Fields left out take the safest default.",
+  "tasks": [
+    {"stage": "S2", "purpose": "Scan news and statistics for analogous windows, with citations", "data_classification": "public", "hosting": "local-open"},
+    {"stage": "S3", "purpose": "Pre-fill the readiness checklist from internal budget documents", "data_classification": "internal", "hosting": "sovereign-cloud"},
+    {"stage": "S4", "purpose": "Tabletop simulation of the design on synthetic data", "data_classification": "synthetic", "sandbox": true},
+    {"stage": "S5", "purpose": "Draft trigger-statute language for counsel", "data_classification": "internal", "hosting": "sovereign-cloud", "reserved_decision": true},
+    {"stage": "S6", "purpose": "Triage requests for emergency aid", "data_classification": "personal", "hosting": "sovereign-cloud", "affects_rights": true, "crisis_active": true},
+    {"stage": "S6", "purpose": "Situation summaries from verified feeds, drilled in Stage 5", "data_classification": "internal", "hosting": "sovereign-cloud", "crisis_active": true, "pre_approved_in_drill": true},
+    {"stage": "S7", "purpose": "Send renewal notices to co-op members", "data_classification": "personal", "hosting": "sovereign-cloud", "external_effect": true, "reversible": false},
+    {"stage": "S2", "purpose": "Summarize public AI-governance proposals with a frontier cloud model", "data_classification": "public", "hosting": "foreign-commercial-cloud", "analyses_ai_governance": true}
+  ]
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "convivial-crisis-windows"
+version = "0.1.0"
+description = "SDK and methodology for preparing convivial institutions before crisis windows open"
+readme = "docs/SDK.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+ccw = "ccw.cli:main"
+
+[tool.setuptools]
+packages = ["ccw"]
+
+[tool.setuptools.package-data]
+ccw = ["data/*.json", "data/templates/*.json"]

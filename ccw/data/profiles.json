@@ -1,0 +1,95 @@
+{
+  "note": "A profile adapts the eight-stage methodology to an audience. It can add activities, outputs and guardrails to a stage, skip stages, cap the agentic tier per stage or overall, and set the default data classification and allowed hosting for agentic tools. Copy a profile to make your own: `ccw init --profile foreign_ministry my-project`.",
+  "profiles": [
+    {
+      "id": "foreign_ministry",
+      "name": "Foreign ministry",
+      "audience": "Foreign ministries, sherpa offices and missions working through G20, regional and UN forums.",
+      "summary": "Reads windows at the scale of states: tariff pressure, sanctions, forum presidencies, treaty deadlines and supply chokepoints. Favours tools other states can run themselves on open standards.",
+      "default_classification": "confidential",
+      "allowed_hosting": ["local-open", "sovereign-cloud"],
+      "global_max_tier": "A2",
+      "stage_max_tier": {"S6": "A1"},
+      "skip_stages": [],
+      "evidence_standard": "Same template, tone and standard of evidence for every state, the ministry's own included. Date every figure; label proposals.",
+      "additions": {
+        "S1": {"activities": ["Clear the mandate with the legal adviser and the relevant multilateral desk (G20 sherpa track, regional bodies)."], "outputs": ["Classification decision for the file"]},
+        "S2": {"activities": ["Read windows at the diplomatic tier: tariff and sanctions pressure, forum presidencies, treaty and waiver deadlines.", "Apply the evenhandedness rule to every counterpart state, including allies."]},
+        "S3": {"activities": ["Audit cross-border dependencies: payment links, cloud hosting, medicine and fertiliser supply, market access."]},
+        "S4": {"activities": ["Prefer designs partner states can adopt on open standards and run themselves, with no remote control kept by the giver."]},
+        "S5": {"activities": ["Pre-negotiate standing instruments: automatic waivers, swap lines, mutual-recognition and data-sharing memoranda, each with a sunset."], "guardrails": ["No agentic tool drafts or sends communications to another government without a named diplomat's review."]},
+        "S6": {"activities": ["Coordinate activation through standing forums (regional bodies, G20 working groups, IBSA, AU) rather than ad hoc coalitions."]},
+        "S8": {"activities": ["Share the case pack with partner ministries and IR programmes under open terms."]}
+      }
+    },
+    {
+      "id": "multilateral",
+      "name": "Multilateral working group",
+      "audience": "Groups of states or institutions building a shared instrument (a payment link, a medicines pool, a data-sharing protocol).",
+      "summary": "Each member runs its own instance of a shared open standard. No single capital hosts the system everyone depends on.",
+      "default_classification": "internal",
+      "allowed_hosting": ["local-open", "sovereign-cloud", "public-utility"],
+      "global_max_tier": "A2",
+      "stage_max_tier": {"S6": "A1"},
+      "skip_stages": [],
+      "evidence_standard": "Shared case files are validated by at least two member delegations before release.",
+      "additions": {
+        "S1": {"activities": ["Agree which forum owns the work, and how members join and leave."], "outputs": ["Membership and exit terms"]},
+        "S4": {"activities": ["Specify a shared open standard; every member runs its own instance."], "guardrails": ["No single capital hosts a system the others cannot leave."]},
+        "S8": {"activities": ["Test a member's exit without disrupting the others."]}
+      }
+    },
+    {
+      "id": "domestic_national",
+      "name": "Domestic: national government",
+      "audience": "Ministries, agencies and legislative committees preparing national instruments.",
+      "summary": "Turns the methodology into trigger statutes, budget lines and agency routines tied to the national budget cycle.",
+      "default_classification": "internal",
+      "allowed_hosting": ["local-open", "sovereign-cloud", "public-utility"],
+      "global_max_tier": "A3",
+      "stage_max_tier": {},
+      "skip_stages": [],
+      "evidence_standard": "Claims used in legislation cite primary sources; projections are labelled with their source and date.",
+      "additions": {
+        "S1": {"activities": ["Name the responsible agency and the legislative committee."]},
+        "S5": {"activities": ["Place trigger statutes and O&M lines in the budget cycle; schedule the annual drill."]}
+      }
+    },
+    {
+      "id": "domestic_municipal",
+      "name": "Domestic: city, county or community",
+      "audience": "Municipalities, counties, co-operatives, mutual-aid networks and community institutions.",
+      "summary": "Builds on what neighbours already do. Pays for participation, runs offline from day one and ties membership to a service people use every month.",
+      "default_classification": "internal",
+      "allowed_hosting": ["local-open", "sovereign-cloud", "public-utility"],
+      "global_max_tier": "A3",
+      "stage_max_tier": {},
+      "skip_stages": [],
+      "evidence_standard": "Local knowledge counts as evidence when attributed; figures still carry a date and source.",
+      "additions": {
+        "S1": {"activities": ["Convene existing mutual-aid groups, co-ops, faith groups and community health workers before any agency."]},
+        "S3": {"activities": ["Run the offline-parity walk-through door to door with residents who have no phone or account."]},
+        "S5": {"activities": ["Pay or credit jurors and volunteers; sign mutual-aid compacts with neighbouring municipalities."]},
+        "S7": {"activities": ["Rotate citizen juries; tie co-op membership to a utility people use monthly."]}
+      }
+    },
+    {
+      "id": "academic_course",
+      "name": "Academic course or exercise",
+      "audience": "International relations and public policy programmes, training academies and workshops.",
+      "summary": "Runs every stage as an exercise on public or synthetic data, so agentic tools can be tried up to the highest tier inside a sandbox and compared with human-only work.",
+      "default_classification": "public",
+      "allowed_hosting": ["local-open", "sovereign-cloud", "public-utility", "foreign-commercial-cloud"],
+      "global_max_tier": "A4",
+      "sandbox": true,
+      "stage_max_tier": {},
+      "skip_stages": [],
+      "evidence_standard": "Students source and date every claim; invented scenario facts are labelled as such.",
+      "additions": {
+        "S2": {"activities": ["Each team takes a different country with the same template, then swaps to check evenhandedness."]},
+        "S6": {"activities": ["Run the window as a timed tabletop exercise with injects."]},
+        "S8": {"activities": ["Compare the human-only and agent-assisted runs: what did each miss?"]}
+      }
+    }
+  ]
+}

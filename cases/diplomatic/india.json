@@ -1,0 +1,183 @@
+{
+  "id": "india",
+  "title": "India: crisis windows by sector",
+  "jurisdiction": "India",
+  "template": "diplomatic",
+  "rows": [
+    {
+      "label": "Money & payments",
+      "cells": [
+        {
+          "text": "8 Nov 2016: demonetisation withdrew 87% of the currency by value. Payments by UPI grew from ₹90 crore to ₹700 crore (₹1 crore = 10 million rupees) in the two months after.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "UPI (Unified Payments Interface), the instant phone-payment system launched in 2016 by NPCI, India's national payments body. It was built on Aadhaar, the national biometric ID, and on bank accounts; together these are called the 'India Stack'. The cash crunch did the rest: steps that would have taken years took weeks.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held. 24.5 bn UPI payments worth ~US$315 bn in Aug 2026, ~80% of India's digital payments, live in 11 countries by Oct 2026. Exclusion and privacy concerns led the Supreme Court (2018) to bar private firms from requiring Aadhaar authentication.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "UPI shared as an open design that other countries build and run themselves (NIPL, NPCI's international arm, has talked with 20+ countries in Africa and South America about this), not a service they pay India to use. Aadhaar stays optional and cash stays lawful.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Medicines",
+      "cells": [
+        {
+          "text": "COVID-19: on 2 Oct 2020 India and South Africa asked the WTO to waive IP on COVID-19 tools. The June 2022 Ministerial Decision covered only vaccine patents.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "A generics industry supplying 200+ countries (~US$30.5 bn a year in exports), built on active pharmaceutical ingredients (APIs) bought largely from China. A 2020 subsidy scheme for making these ingredients at home (PLI, production-linked incentives) set aside ₹6,940 crore.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Faded. Figures given to Parliament (Mar 2026) showed China supplying 70% or more of imports for a wide range of critical drug ingredients in the two financial years to Mar 2025. Critics say the subsidy mostly helped large firms. 18,000+ government-backed Jan Aushadhi pharmacies selling cheap generics were open by Mar 2026.",
+          "status": "faded",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Factories for the basic chemicals that drug ingredients are made from (for example antibiotic precursors), owned by public or co-operative bodies, and joint buying with Brazil and South Africa so that no single supplier can cut all three off.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Data, compute & AI",
+      "cells": [
+        {
+          "text": "Global competition for GPUs (2024–26) left compute scarce and costly. India hosted the AI Impact Summit in New Delhi, 16–20 Feb 2026.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "India's 'digital public infrastructure': ID, payment and data-sharing systems built by the state for anyone to plug into. IndiaAI Mission, launched Mar 2024 with ₹10,372 crore.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held so far. 38,000+ GPUs (the chips used to train and run AI) from 14 private providers, rented out at a subsidised ₹65 an hour; sovereign models from Sarvam, BharatGen and Gnani launched in Feb 2026; an AIKosha dataset platform. Users point to budget volatility.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Move from renting AI chips from private firms to computing power owned by public or co-operative bodies, AI models released openly by default, and a rule that no welfare benefit can be reached only through an AI system.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Energy",
+      "cells": [
+        {
+          "text": "The Iran war, which began with US and Israeli strikes on 28 Feb 2026, choked Hormuz. Close to half of India's crude and over 90% of its imported LPG (bottled cooking gas) pass through it.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Strategic crude reserves at Visakhapatnam, Mangaluru and Padur (~39 m barrels, about 9–15 days of demand). No emergency reserve of LPG, the main household cooking fuel.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Crude buffer held; LPG gap exposed. Cylinder shortages hit kitchens from March. Bulk restrictions were lifted on 25 Jun 2026.",
+          "status": "faded",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "An emergency LPG reserve, plus household energy that no blocked sea route can cut off: piped gas, electric and biogas cooking, and rooftop solar owned by households and villages.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Food",
+      "cells": [
+        {
+          "text": "Heatwaves and erratic monsoons led India to ban or restrict rice and wheat exports (2022–23). Importing countries said the bans worsened their food insecurity.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Public grain stocks: grain bought from farmers at guaranteed prices and handed out through ration shops (the Public Distribution System) to 810 m+ people. A 2013 WTO 'peace clause' protects this from trade challenges for now.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held at home. In May 2026 India notified the WTO that rice support exceeded the limit and invoked the peace clause. In Jun 2026 the US hinted at a dispute.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "A permanent WTO rule allowing public food stocks, plus export rules agreed with importing states, so that one country's buffer is not another country's shock.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    }
+  ],
+  "profile": "foreign_ministry",
+  "as_of": "2026-12",
+  "sources": [
+    "Columbia CSD, ICT India Working Paper 1 (87% of currency demonetised) <https://csd.columbia.edu/sites/default/files/content/docs/ICT%20India/Papers/ICT_India_Working_Paper_1.pdf>",
+    "NPCI, UPI after the note ban <https://npci.org.in/blog/upi-apt-solution-for-the-post-note-ban-struggle>",
+    "Khaleej Times, UPI 24.5 bn transactions in Aug 2026 <https://khaleejtimes.com/uae/uae-among-countries-linked-to-indias-upi-and-rupay-network-as-digital-payments-expand-globally>",
+    "News On AIR, UPI accepted in 11 countries, 19 Oct 2026 <https://newsonair.gov.in/upi-expands-international-reach-with-indias-real-time-payment-platform-accepted-in-11-countries/>",
+    "Inc42, NPCI talks with 20+ countries in Africa and South America <https://inc42.com/?p=479682>",
+    "FRBSF, Aadhaar ruling bars private firms from requiring authentication <https://www.frbsf.org/?p=60870>",
+    "Human Rights Watch, India top court OKs biometric ID program, 27 Sep 2018 <https://www.hrw.org/news/2018/09/27/india-top-court-oks-biometric-id-program>",
+    "WTO, MC12 briefing on TRIPS waiver and health <https://www.wto.org/english/thewto_e/minist_e/mc12_e/briefing_notes_e/bftrade_and_health_e.htm>",
+    "MSF, statement on the June 2022 TRIPS decision <https://www.doctorswithoutborders.org/latest/inability-wto-members-agree-original-trips-waiver-devastating-failure-peoples-health>",
+    "Business Today, India pharma and the China+1 opportunity, Jun 2026 <https://www.businesstoday.in/magazine/deep-dive/story/pharma-can-india-take-advantage-of-a-china1-opportunity-539583-2026-06-28>",
+    "Forvis Mazars, pharma manufacturing and API dependence (Mar 2026 data) <https://www.forvismazars.com/in/en/content/download/1302751/file/Pharma%20Manufacturing%204.pdf>",
+    "Deccan Chronicle, PLI has hardly lowered API dependence <https://deccanchronicle.com/business/pharma-companies-invest-in-us-while-india-still-depends-on-china-for-apis-1955812>",
+    "News On AIR, Nadda on PLI for bulk drugs, 10 Mar 2026 <https://www.newsonair.gov.in/govt-has-taken-major-steps-to-reduce-indias-dependence-on-imported-pharmaceutical-ingredients-union-minister-nadda>",
+    "Drishti IAS, Jan Aushadhi Kendras as of Mar 2026 <https://www.drishtiias.com/pdf/1791666046.pdf>",
+    "PIB, IndiaAI Mission GPUs and sovereign models <https://pib.gov.in/PressReleasePage.aspx?PRID=2245063>",
+    "Digital India, IndiaAI Mission outlay <https://www.digitalindia.gov.in/press_release/indiaai-mission-expands-ai-ecosystem-with-affordable-compute-and-startup-support/>",
+    "Business Standard, India's AI compute race, Jul 2026 <https://business-standard.com/technology/artificial-intelligence/india-ai-compute-race-subsidised-gpu-capability-gap-126062900734_1.html>",
+    "Elets eGov, global competition for GPUs <https://egov.eletsonline.com/2026/03/104567/>",
+    "Business Today, how the West Asia war threatened India's energy security, 12 Mar 2026 <https://www.businesstoday.in/amp/latest/economy/story/bt-explained-how-the-west-asia-war-has-threatened-indias-energy-security-520296-2026-03-12>",
+    "Takshashila, Policy Responses to India's LPG Supply Crisis, Mar 2026 <https://takshashila.org.in/content/publications/20260318-Policy-Responses-to-India-LPG-Supply-Crisis.html>",
+    "ThePrint, how India protected kitchens during the Hormuz crisis, Jul 2026 <https://theprint.in/opinion/india-lpg-resilience-households-kitchens-hormuz-crisis/2975246/>",
+    "Deccan Herald, WTO spotlight on MSP and export bans <https://www.deccanherald.com/opinion/wto-spotlight-on-msp-export-bans-3150212>",
+    "Down To Earth, PDS covers 810 m+ people <https://www.downtoearth.org.in/amp/story/agriculture/unsung-heroes-of-wto-food-security-battles>",
+    "TWN, India notifies excess rice subsidies, 14 May 2026 <https://twn.my/title2/wto.info/2026/ti260508.htm>",
+    "TWN, US turns up heat on India's farm policies, 4 Jun 2026 <https://twn.my/title2/wto.info/2026/ti260602.htm>"
+  ],
+  "notes": "Imported from scripts/dip_content.py; sources are listed per country, not per cell."
+}

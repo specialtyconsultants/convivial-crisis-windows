@@ -1,0 +1,1138 @@
+{
+  "name": "Convivial audit of government AI procurement categories",
+  "version": "2026-12",
+  "intro": "Each category listed on [specialtyconsultants.co/interstate](https://specialtyconsultants.co/interstate/) is broken into its steps, and every step gets the same question: can this be done in a way that creates a human role or expands an existing one? The answer decides whether a machine does the step, assists a person, or stays out. Each category ends with the pros and cons of automating it, both in the service itself and in the build.",
+  "role_question": "Can this step be done in a way that creates a human role or expands an existing one?",
+  "verdicts": {
+    "automate": "The machine does the step; people spot-check and can override any result",
+    "assist": "The machine drafts, ranks or flags; a named person decides",
+    "keep_human": "No AI in the step itself, though AI may help around it",
+    "dont_build": "The step should not be automated at all",
+    "per_category": "Audit again using the category the system turns out to belong to"
+  },
+  "verdict_max_tier": {
+    "automate": "A3",
+    "assist": "A3",
+    "keep_human": "A0",
+    "dont_build": "A0",
+    "per_category": null
+  },
+  "categories": [
+    {
+      "id": "CAT-01",
+      "name": "Resident service assistants",
+      "lead": "Automate routine answers drawn only from city-approved content; keep the interpretation of law and the handoff human. Done this way, the assistant turns 311 agents into knowledge editors and navigators rather than replacing them.",
+      "at_a_glance": {
+        "start": "Pilot with care",
+        "must_stay_human": "Interpreting law or eligibility; the handoff",
+        "roles": "Knowledge editors; benefit and permit navigators; community interpreters",
+        "highest_ai_use": "Retrieve and summarize, for residents"
+      },
+      "steps": [
+        {
+          "step": "Answering routine facts (hours, fees, locations)",
+          "verdict": "automate",
+          "verdict_text": "Automate, from city-approved pages only, citing the page",
+          "role_created": true,
+          "role": "Yes: 311 agents become knowledge editors who own and correct the answer library",
+          "ceiling": "A1",
+          "ceiling_text": "Retrieve and summarize",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "public"
+          }
+        },
+        {
+          "step": "Questions about rights, eligibility or legal duties",
+          "verdict": "assist",
+          "verdict_text": "Assist staff, not residents: the assistant gives the official text and offers a person",
+          "role_created": true,
+          "role": "Yes: benefit and permit navigators take these questions, with AI drafting for them",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze, staff-facing only",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Translating and voicing conversations",
+          "verdict": "automate",
+          "verdict_text": "Automate routine exchanges; human interpreters for consequential ones",
+          "role_created": true,
+          "role": "Yes: paid community interpreters on call; bilingual staff as reviewers",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Handing off to a person",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: “talk to a person” works in one step, in any language, and phone and counter hours do not shrink",
+          "role_created": true,
+          "role": "Yes: a warm-handoff desk that receives the conversation so far",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "After-hours requests",
+          "verdict": "automate",
+          "verdict_text": "Automate intake; anything urgent goes to on-call staff",
+          "role_created": true,
+          "role": "Yes: the on-call rota gets clearer, earlier information",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze: AI takes the message and drafts the routing; on-call staff see everything",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Learning from unanswered questions",
+          "verdict": "assist",
+          "verdict_text": "Assist: AI clusters the gaps; staff decide what to fix",
+          "role_created": true,
+          "role": "Yes: a service-design analyst role",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Answers at any hour and in more languages; shorter queues for residents who need a person",
+        "cons": "Confident wrong answers: New York’s MyCity chatbot told businesses they could take workers’ tips and refuse housing vouchers ([The Markup](https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law)). Residents rephrase questions for a machine (shadow work), and if phone and counter hours are cut the assistant becomes a radical monopoly"
+      },
+      "build": {
+        "pros": "Forces the city to clean up and publish its knowledge base, which helps staff and residents anyway; reusable across departments",
+        "cons": "Lock-in to one vendor’s platform; the knowledge base becomes a permanent upkeep cost; testing in every language takes staff time; resident conversations become records to secure and retain"
+      },
+      "requirements_at_risk": "it stays optional; a human path stays open; it builds competence rather than training residents to phrase things for a machine.",
+      "evidence": [
+        {
+          "label": "The Markup",
+          "url": "https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law"
+        }
+      ]
+    },
+    {
+      "id": "CAT-02",
+      "name": "Proactive eligibility and benefits",
+      "lead": "Use AI to find people who are owed help and to pre-fill their paperwork; never let it take help away. The same matching machinery can be turned to clawbacks, so the line between offering and denying must be written into the contract.",
+      "at_a_glance": {
+        "start": "Pilot outreach only",
+        "must_stay_human": "Any denial, reduction or clawback",
+        "roles": "Outreach caseworkers; data steward",
+        "highest_ai_use": "Draft and analyze"
+      },
+      "steps": [
+        {
+          "step": "Finding residents who are likely eligible",
+          "verdict": "assist",
+          "verdict_text": "Assist: matching only on data residents agreed to share; caseworkers review the outreach list",
+          "role_created": true,
+          "role": "Yes: caseworkers move from processing paperwork to proactive outreach by phone, visit and library sessions",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Pre-filling applications and renewals",
+          "verdict": "assist",
+          "verdict_text": "Assist: the AI pre-fills; the resident confirms or corrects every field",
+          "role_created": true,
+          "role": "Yes: caseworkers handle corrections and the cases the data gets wrong",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze (the resident confirms)",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "The one-click confirmation",
+          "verdict": "assist",
+          "verdict_text": "Assist: the resident makes the one-click confirmation, with paper and in-person routes at equal standing",
+          "role_created": true,
+          "role": "Yes: community navigators at libraries and service centres help people confirm",
+          "ceiling": "A1",
+          "ceiling_text": "Retrieve and summarize",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Denials, reductions and clawbacks",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: a named person decides and signs, with reasons and an appeal route",
+          "role_created": true,
+          "role": "Yes: this is where caseworker judgement matters most",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": true,
+            "external_effect": true,
+            "reversible": false,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Linking data across agencies",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human governance: data-sharing agreements and consent tiers set by people",
+          "role_created": true,
+          "role": "Yes: a data steward or privacy officer role",
+          "ceiling": "A0",
+          "ceiling_text": "None for the governance itself",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Reaches eligible people who never apply; removes paperwork residents now do themselves (shadow work); moves the burden from resident to government",
+        "cons": "Errors scale fast: Australia’s Robodebt raised debts by income averaging that a Royal Commission found inconsistent with the law ([LSJ](https://lsj.com.au/articles/crude-cruel-and-unlawful-robodebt-royal-commission-findings/)). People missing from the data (informal workers, recent arrivals) stay invisible, and pervasive matching can feel like surveillance"
+      },
+      "build": {
+        "pros": "Data-sharing agreements made now are pre-stack for a disaster, when benefit claims surge",
+        "cons": "Legal work on data linkage; consent design; bias testing before launch and after; a permanent audit cost"
+      },
+      "requirements_at_risk": "a human path stays open; it is held in common (who controls the linked data); it amplifies no one by default (whose data is complete enough to be found).",
+      "evidence": [
+        {
+          "label": "LSJ",
+          "url": "https://lsj.com.au/articles/crude-cruel-and-unlawful-robodebt-royal-commission-findings/"
+        }
+      ]
+    },
+    {
+      "id": "CAT-03",
+      "name": "Plain-language and translation",
+      "lead": "A strong first pilot: AI drafts, people sign. Done well, it creates paid roles for community language reviewers and gives the city a translation memory and glossary it owns.",
+      "at_a_glance": {
+        "start": "Yes, first",
+        "must_stay_human": "Sign-off on high-stakes notices; which languages",
+        "roles": "Plain-language editors; paid community language reviewers",
+        "highest_ai_use": "Draft and analyze"
+      },
+      "steps": [
+        {
+          "step": "Drafting plain-language versions of routine notices",
+          "verdict": "automate",
+          "verdict_text": "Automate the draft; an editor signs it off",
+          "role_created": true,
+          "role": "Yes: a plain-language editor role, or an expanded communications role",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "public"
+          }
+        },
+        {
+          "step": "Translating routine content",
+          "verdict": "automate",
+          "verdict_text": "Automate, with spot-checks in every language",
+          "role_created": true,
+          "role": "Yes: paid community reviewers for each language, building local translation capacity",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "public"
+          }
+        },
+        {
+          "step": "High-stakes content (legal notices, benefit decisions, ordinances, emergency alerts)",
+          "verdict": "assist",
+          "verdict_text": "Assist only: a qualified person reviews before release; emergency alerts are translated and approved in advance",
+          "role_created": true,
+          "role": "Yes: certified translators and legal reviewers for the notices that carry rights",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": false,
+            "data_classification": "public"
+          }
+        },
+        {
+          "step": "Readability scoring and checks",
+          "verdict": "automate",
+          "verdict_text": "Automate: scores and flags; the editor decides",
+          "role_created": false,
+          "role": "Expands editors’ reach rather than creating a role",
+          "ceiling": "A1",
+          "ceiling_text": "Retrieve and summarize",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "public"
+          }
+        },
+        {
+          "step": "Choosing which languages and which documents",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human, with community input on who needs what",
+          "role_created": true,
+          "role": "Yes: community language liaisons",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "public"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Every notice available in plain language and in more languages, at publication rather than weeks later",
+        "cons": "Legal meaning can shift in simplification or translation; quality drops for languages with less training data; residents may trust a confident but wrong translation"
+      },
+      "build": {
+        "pros": "Cheap to pilot; builds a glossary and translation memory the city keeps",
+        "cons": "Needs a reviewer pool for every language; translation memory must be exportable in an open format or it locks the city to one vendor"
+      },
+      "requirements_at_risk": "it builds competence (only if reviewers are paid and trained, not replaced); it is held in common (who owns the translation memory).",
+      "evidence": []
+    },
+    {
+      "id": "CAT-04",
+      "name": "Predictive infrastructure",
+      "lead": "Low personal-data risk and a direct gain for maintenance, so a good first pilot. The catch is equity: forecasts fed by 311 reports favour the neighbourhoods that report most, so people must fill the gaps the data leaves.",
+      "at_a_glance": {
+        "start": "Yes, first",
+        "must_stay_human": "Safety calls by licensed engineers",
+        "roles": "Asset engineers; field technicians; community liaisons",
+        "highest_ai_use": "Draft and analyze; act with approval on routine scheduling"
+      },
+      "steps": [
+        {
+          "step": "Collecting and fusing sensor, weather and 311 data",
+          "verdict": "automate",
+          "verdict_text": "Automate, with no tracking of individuals",
+          "role_created": true,
+          "role": "Yes: field technicians install and maintain the sensors",
+          "ceiling": "A3",
+          "ceiling_text": "Act with approval, for configuration changes",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Forecasting failures (water mains, potholes, bridge stress)",
+          "verdict": "assist",
+          "verdict_text": "Assist: the model ranks risk; engineers decide the work orders",
+          "role_created": true,
+          "role": "Yes: asset-management engineers; inspectors who check what the model predicts",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Correcting for neighbourhoods that report less",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: outreach in under-reporting areas, and a check that work orders are spread fairly",
+          "role_created": true,
+          "role": "Yes: community liaisons who gather reports where 311 use is low",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Scheduling routine work",
+          "verdict": "assist",
+          "verdict_text": "Assist; routine scheduling can run with crew-lead approval",
+          "role_created": false,
+          "role": "Expands crew leads’ planning role",
+          "ceiling": "A3",
+          "ceiling_text": "Act with approval",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Structural safety decisions",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: a licensed engineer signs",
+          "role_created": false,
+          "role": "Keeps and strengthens the engineer’s authority",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Running when the model or network is down",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: manual inspection schedules stay in force",
+          "role_created": true,
+          "role": "Yes: inspection crews remain the fallback",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Fewer breaks, closures and emergency repairs; maintenance money spent where failure is likeliest",
+        "cons": "Neighbourhoods that report less get less; false confidence can defer inspections the model rated low risk"
+      },
+      "build": {
+        "pros": "Builds asset data the city owns and strengthens its maintenance budget case (a maintenance commons)",
+        "cons": "Sensors are a permanent upkeep cost; a vendor may hold the city’s infrastructure model; connected control networks add attack surface; everything depends on power and connectivity"
+      },
+      "requirements_at_risk": "it stays optional (manual schedules as fallback); it is held in common (city ownership of the model and data); it amplifies no one by default (reporting bias).",
+      "evidence": []
+    },
+    {
+      "id": "CAT-05",
+      "name": "Document and records processing",
+      "lead": "Automate sorting and extraction behind confidence thresholds; keep consequential decisions, redaction sign-off and retention with people. Louisville’s existing rule that generative-AI output is a preliminary draft fits this category directly ([25-ORD-365](https://www.ag.ky.gov/Resources/orom/2025/25-ORD-365.pdf)).",
+      "at_a_glance": {
+        "start": "Yes, with confidence thresholds",
+        "must_stay_human": "Consequential decisions; redaction sign-off; retention",
+        "roles": "Records quality reviewers; exception handlers",
+        "highest_ai_use": "Draft and analyze"
+      },
+      "steps": [
+        {
+          "step": "Intake and classification",
+          "verdict": "assist",
+          "verdict_text": "Assist: AI proposes the routing; clerks confirm and correct misfiled items",
+          "role_created": true,
+          "role": "Yes: records clerks become quality reviewers and exception handlers",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Extracting data into systems",
+          "verdict": "automate",
+          "verdict_text": "Automate above a confidence threshold; anything below goes to a person",
+          "role_created": true,
+          "role": "Yes: exception handling becomes a defined, trained role",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Summaries for decision-makers",
+          "verdict": "assist",
+          "verdict_text": "Assist: every summary links to its source pages; consequential decisions are made on the original",
+          "role_created": false,
+          "role": "Expands analysts’ reach; a reviewer checks summaries for omissions",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Redaction for public-records requests",
+          "verdict": "assist",
+          "verdict_text": "Assist: AI proposes redactions; the records officer approves each one",
+          "role_created": true,
+          "role": "Yes: records officers spend time on judgement, not blacking out",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": false,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Consequential decisions (permits, case outcomes)",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human, as the category itself requires",
+          "role_created": false,
+          "role": "Keeps decision-makers’ authority",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Retention and disposal",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human, under records law",
+          "role_created": false,
+          "role": "Records manager role unchanged",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Backlogs clear; faster answers to applicants and records requests",
+        "cons": "A summary can leave out the one fact that matters; extraction errors spread into other systems; redaction can go too far or not far enough"
+      },
+      "build": {
+        "pros": "Digitized records, which add resilience if offline copies are kept; less drudge work for staff",
+        "cons": "Sensitive files pass through a vendor’s systems; prompts and outputs become public records to manage, as the 2025 Attorney General decision shows; migration and integration costs"
+      },
+      "requirements_at_risk": "it can be inspected (sources linked from every summary); a human path stays open for every decision.",
+      "evidence": [
+        {
+          "label": "25-ORD-365",
+          "url": "https://www.ag.ky.gov/Resources/orom/2025/25-ORD-365.pdf"
+        }
+      ]
+    },
+    {
+      "id": "CAT-06",
+      "name": "Public-comment synthesis",
+      "lead": "A good first pilot if the method is published and residents check the result. The UK government’s Consult tool analysed more than 50,000 responses to one review in two hours and reports accuracy comparable to human analysts; it makes no decisions ([GOV.UK](https://www.gov.uk/government/news/ground-breaking-use-of-ai-saves-taxpayers-money-and-delivers-greater-government-efficiency); [transparency record](https://www.gov.uk/algorithmic-transparency-records/dsit-consult)). The council still weighs the views; the machine only makes them readable.",
+      "at_a_glance": {
+        "start": "Yes, first",
+        "must_stay_human": "Weighing public views; final sign-off",
+        "roles": "Engagement staff; paid resident synthesis panel",
+        "highest_ai_use": "Draft and analyze"
+      },
+      "steps": [
+        {
+          "step": "Collecting comments (paper, phone, meetings, online)",
+          "verdict": "assist",
+          "verdict_text": "Keep the human channels; AI may transcribe",
+          "role_created": true,
+          "role": "Yes: engagement staff run more in-person sessions in under-heard neighbourhoods",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze, for transcription",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Clustering comments into themes",
+          "verdict": "automate",
+          "verdict_text": "Automate, with the method published",
+          "role_created": false,
+          "role": "Expands analysts’ reach",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Surfacing minority and rare views",
+          "verdict": "assist",
+          "verdict_text": "Assist: AI flags rare views; an analyst makes sure they appear",
+          "role_created": true,
+          "role": "Yes: a paid resident panel checks that its neighbours’ views survived the synthesis",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Writing the synthesis for council",
+          "verdict": "assist",
+          "verdict_text": "Assist: AI drafts; staff edit; the resident panel reviews; every comment stays readable in full",
+          "role_created": true,
+          "role": "Yes: staff become editors of the record, not tallyers",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": false,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Weighing what the public wants",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: council decides; the synthesis is not a vote count",
+          "role_created": false,
+          "role": "Keeps council members’ role",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Spotting coordinated or duplicate campaigns",
+          "verdict": "assist",
+          "verdict_text": "Assist: flags only; nothing is deleted",
+          "role_created": false,
+          "role": "Expands analysts’ role",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Every comment is read; results arrive in days, not months; minority views become visible",
+        "cons": "Nuance gets flattened; whoever writes most can dominate; residents may feel unheard if a machine “reads” them"
+      },
+      "build": {
+        "pros": "An auditable, reusable method; large staff-time savings reported by the UK ([OECD.AI](https://oecd.ai/en/dashboards/policy-initiatives/consult))",
+        "cons": "Needs a published transparency record and ongoing accuracy checks; trust must be earned before the first contested vote"
+      },
+      "requirements_at_risk": "it amplifies no one by default (silence as a commons); a human path stays open (comments still accepted on paper and in person). Pay the resident panel, or participation fatigue will skew it.",
+      "evidence": [
+        {
+          "label": "GOV.UK",
+          "url": "https://www.gov.uk/government/news/ground-breaking-use-of-ai-saves-taxpayers-money-and-delivers-greater-government-efficiency"
+        },
+        {
+          "label": "transparency record",
+          "url": "https://www.gov.uk/algorithmic-transparency-records/dsit-consult"
+        },
+        {
+          "label": "OECD.AI",
+          "url": "https://oecd.ai/en/dashboards/policy-initiatives/consult"
+        }
+      ]
+    },
+    {
+      "id": "CAT-07",
+      "name": "Fraud and anomaly detection",
+      "lead": "Start with the city’s own spending, where the people flagged are vendors and the rights at stake are small; score residents last, if ever. Two of the best-documented public-sector AI failures are fraud systems aimed at residents.",
+      "at_a_glance": {
+        "start": "City spending yes; residents last, if ever",
+        "must_stay_human": "Every fraud finding and penalty",
+        "roles": "Internal auditors; investigators; independent audit panel",
+        "highest_ai_use": "Draft and analyze, flags only"
+      },
+      "steps": [
+        {
+          "step": "Flagging anomalies in the city’s own spending (invoices, contracts, procurement)",
+          "verdict": "assist",
+          "verdict_text": "Assist: flags go to auditors",
+          "role_created": true,
+          "role": "Yes: internal auditors cover far more transactions",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Flagging residents’ benefit claims",
+          "verdict": "assist",
+          "verdict_text": "Assist only, under strict limits: no nationality, ethnicity or proxies for them; flags never shown to front-line staff as “fraud”; the resident is told the reasons and can appeal",
+          "role_created": true,
+          "role": "Yes: trained investigators, with time to look properly",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Deciding fraud and penalties",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: a named investigator decides and signs",
+          "role_created": false,
+          "role": "Keeps investigators’ and hearing officers’ authority",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Checking the model for bias",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: an independent audit panel, with results published",
+          "role_created": true,
+          "role": "Yes: an independent audit panel, with resident members",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Retraining the model on its own investigation results",
+          "verdict": "dont_build",
+          "verdict_text": "Don’t build automatic retraining; every model update is reviewed before use",
+          "role_created": true,
+          "role": "Yes: a model-review role",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Protects public money; catches procurement fraud and duplicate payments that people miss",
+        "cons": "False accusations at scale: Michigan’s review found that fraud findings made with no human involvement were mostly wrong ([State of Michigan](https://www.michigan.gov/leo/news/2017/08/11/michigans-unemployment-agency-completes-review-of-fraud-determination-cases-comprehensive-changes-u)). The Dutch childcare-benefits model used “Dutch citizenship: yes/no” as a risk factor ([Amnesty International](https://www.amnesty.org/en/documents/eur35/4686/2021/en/)). Eligible people stop applying"
+      },
+      "build": {
+        "pros": "Strengthens audit capacity and procurement integrity",
+        "cons": "Training data carries past enforcement bias; legal exposure; permanent cost of independent audits; self-learning loops reinforce errors, as Amnesty found in the Dutch case"
+      },
+      "requirements_at_risk": "a human path stays open; it can be inspected; it amplifies no one by default. Recommended order: city spending first, resident claims only after a published bias audit and a council vote.",
+      "evidence": [
+        {
+          "label": "State of Michigan",
+          "url": "https://www.michigan.gov/leo/news/2017/08/11/michigans-unemployment-agency-completes-review-of-fraud-determination-cases-comprehensive-changes-u"
+        },
+        {
+          "label": "Amnesty International",
+          "url": "https://www.amnesty.org/en/documents/eur35/4686/2021/en/"
+        }
+      ]
+    },
+    {
+      "id": "CAT-08",
+      "name": "Permitting and case workflow",
+      "lead": "Louisville’s first AI pilot is in this category ([WDRB](https://www.wdrb.com/news/louisville-launches-first-ai-pilot-program-to-improve-citys-permitting-process/article_3ef01c88-85e2-4c97-8003-76f344c3faf5.html)). Automate guidance, completeness checks and routing; keep approval with a licensed official; and make sure homeowners and small businesses gain as much as professional permit expediters do.",
+      "at_a_glance": {
+        "start": "Yes (Louisville’s pilot)",
+        "must_stay_human": "Approval or denial",
+        "roles": "Permit coaches for small applicants; plan reviewers on complex cases",
+        "highest_ai_use": "Act with approval on routing"
+      },
+      "steps": [
+        {
+          "step": "Guided application intake",
+          "verdict": "automate",
+          "verdict_text": "Automate the guidance: checklists and plain-language help",
+          "role_created": true,
+          "role": "Yes: permit coaches who help first-time and small applicants, in person and by phone",
+          "ceiling": "A1",
+          "ceiling_text": "Retrieve and summarize",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "public"
+          }
+        },
+        {
+          "step": "Completeness checks",
+          "verdict": "automate",
+          "verdict_text": "Automate: flags missing items before submission; the applicant can still submit and talk to a person",
+          "role_created": false,
+          "role": "Expands intake staff’s role from checking boxes to solving problems",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Code-compliance pre-review",
+          "verdict": "assist",
+          "verdict_text": "Assist: AI suggests possible issues; the plan reviewer decides",
+          "role_created": true,
+          "role": "Yes: plan reviewers spend their time on complex, judgement-heavy cases",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Routing and inspection scheduling",
+          "verdict": "automate",
+          "verdict_text": "Automate with supervisor approval",
+          "role_created": false,
+          "role": "Expands schedulers’ and inspectors’ planning role",
+          "ceiling": "A3",
+          "ceiling_text": "Act with approval",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Approval or denial",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: a licensed official signs",
+          "role_created": false,
+          "role": "Keeps the official’s authority",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": true,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        },
+        {
+          "step": "Status updates for applicants",
+          "verdict": "automate",
+          "verdict_text": "Automate: applicants see where their file is",
+          "role_created": false,
+          "role": "Frees staff from status calls for real problems",
+          "ceiling": "A1",
+          "ceiling_text": "Retrieve and summarize",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": true,
+            "reversible": true,
+            "data_classification": "personal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Cycles shrink from weeks toward days; fewer incomplete submissions; applicants can see their status",
+        "cons": "Applicants who can’t use online tools fall behind unless the counter stays open; code-interpretation errors; experienced expediters game the tool faster than homeowners can"
+      },
+      "build": {
+        "pros": "Turning codes into structured rules is a public good the city can publish and reuse",
+        "cons": "Integration with old permitting systems; lock-in to a vendor’s rules engine; every code change must be mirrored in the rules, a permanent upkeep cost"
+      },
+      "requirements_at_risk": "anyone can use it (the counter and phone stay open); it builds competence (coaches teach applicants, not just process them); it is held in common (the rules belong to the city).",
+      "evidence": [
+        {
+          "label": "WDRB",
+          "url": "https://www.wdrb.com/news/louisville-launches-first-ai-pilot-program-to-improve-citys-permitting-process/article_3ef01c88-85e2-4c97-8003-76f344c3faf5.html"
+        }
+      ]
+    },
+    {
+      "id": "CAT-09",
+      "name": "Custom: define your own",
+      "lead": "An open-scope bid is not a system but a procurement process, so the audit applies to the bid itself. The main risk is that vendors define the problem around their product; the fix is that staff, frontline workers and residents define it first, and every proposal answers nine questions.",
+      "at_a_glance": {
+        "start": "Only with the nine questions answered",
+        "must_stay_human": "Defining the problem",
+        "roles": "Named in a required role impact statement",
+        "highest_ai_use": "Set per proposal"
+      },
+      "steps": [
+        {
+          "step": "Defining the problem",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human: written before any vendor sees it",
+          "role_created": true,
+          "role": "Yes: frontline staff and residents as co-authors of the problem statement",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Drafting the request for proposals",
+          "verdict": "assist",
+          "verdict_text": "Assist: AI can draft from the agreed problem statement",
+          "role_created": false,
+          "role": "Expands procurement officers’ role",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Evaluating proposals",
+          "verdict": "assist",
+          "verdict_text": "Keep human scoring; AI may summarize each proposal against the nine questions",
+          "role_created": true,
+          "role": "Yes: an evaluation panel that includes frontline staff and residents",
+          "ceiling": "A2",
+          "ceiling_text": "Draft and analyze",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Contracting",
+          "verdict": "keep_human",
+          "verdict_text": "Keep human, applying the convivial clause library",
+          "role_created": false,
+          "role": "Procurement and counsel, unchanged",
+          "ceiling": "A0",
+          "ceiling_text": "None",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": true,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        },
+        {
+          "step": "Running the system",
+          "verdict": "per_category",
+          "verdict_text": "Audit again, using the category the system turns out to belong to",
+          "role_created": false,
+          "role": "Set by that category",
+          "ceiling": null,
+          "ceiling_text": "Set by that category",
+          "flags": {
+            "affects_rights": false,
+            "reserved_decision": false,
+            "external_effect": false,
+            "reversible": true,
+            "data_classification": "internal"
+          }
+        }
+      ],
+      "service": {
+        "pros": "Can solve problems the city did not know were solvable, fitted to local needs",
+        "cons": "Vendors may frame the problem around what they sell (a manipulative institution); scope can creep into decisions about people"
+      },
+      "build": {
+        "pros": "Opens the door to small and local firms and new approaches",
+        "cons": "Bids are harder to compare; evaluation costs more; bespoke systems lock in more than standard ones"
+      },
+      "requirements_at_risk": "",
+      "evidence": []
+    }
+  ],
+  "open_scope_questions": [
+    "Who does each step today, and what happens to their role? (a role impact statement)",
+    "For each step, can it be done in a way that creates or expands a human role? Name the role.",
+    "What is the human path for every resident, and does it stay at equal standing?",
+    "Which steps make or change decisions about people, and who signs them?",
+    "What data does it use, where is it hosted, and who owns the outputs?",
+    "What unpaid work does it push onto residents or staff?",
+    "How is it switched off for a day, and what runs instead?",
+    "How does the city leave: how are data, knowledge base and configuration exported?",
+    "Who audits it, how often, and where are the results published?"
+  ],
+  "findings": [
+    "Four kinds of step stay human everywhere: decisions that take something from a person; interpreting the law; safety calls; and weighing public views.",
+    "Every category can create or expand human roles. The audit names knowledge editors, navigators, community interpreters and language reviewers, plain-language editors, outreach caseworkers, data stewards, asset engineers and field technicians, community liaisons, records quality reviewers, engagement staff and resident panels, internal auditors and investigators, permit coaches and independent audit panels.",
+    "Write role reinvestment into the contract. A share of the measured time saved funds the roles the audit names, for a fixed period, and the city publishes the savings and role changes each year.",
+    "Start where rights risk is low and role gain is high: translation, predictive infrastructure, comment synthesis, and anomaly checks on the city’s own spending. Leave fraud scoring of residents and automated adverse benefit actions for last, if they come at all.",
+    "The lasting value is what the build leaves behind: the knowledge base, data agreements, rules written as data, translation memory and asset data. The city should own each of these in an open, exportable format.",
+    "Measure shadow work before and after. Count the steps a resident takes to get the service, with and without the system.",
+    "Run an annual human-path drill: one day with the AI switched off. If the service fails, the system has become a radical monopoly.",
+    "Publish a register entry for every system, as UK departments do with algorithmic transparency records and as the GovAI Coalition’s vendor fact sheet supports."
+  ],
+  "sources": [
+    {
+      "label": "Specialty Consultants: categories of government AI a public body can put out to bid",
+      "url": "https://specialtyconsultants.co/interstate/"
+    },
+    {
+      "label": "The Markup: NYC’s AI chatbot tells businesses to break the law, 29 Mar 2024",
+      "url": "https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law"
+    },
+    {
+      "label": "LSJ: “crude, cruel and unlawful”, Robodebt Royal Commission findings, 2023",
+      "url": "https://lsj.com.au/articles/crude-cruel-and-unlawful-robodebt-royal-commission-findings/"
+    },
+    {
+      "label": "State of Michigan: unemployment agency completes review of fraud determination cases, 11 Aug 2017",
+      "url": "https://www.michigan.gov/leo/news/2017/08/11/michigans-unemployment-agency-completes-review-of-fraud-determination-cases-comprehensive-changes-u"
+    },
+    {
+      "label": "Amnesty International: Xenophobic Machines, the Dutch childcare benefits scandal, Oct 2021",
+      "url": "https://www.amnesty.org/en/documents/eur35/4686/2021/en/"
+    },
+    {
+      "label": "GOV.UK: AI saves taxpayers’ money and delivers greater government efficiency (Consult)",
+      "url": "https://www.gov.uk/government/news/ground-breaking-use-of-ai-saves-taxpayers-money-and-delivers-greater-government-efficiency"
+    },
+    {
+      "label": "GOV.UK: algorithmic transparency record for Consult",
+      "url": "https://www.gov.uk/algorithmic-transparency-records/dsit-consult"
+    },
+    {
+      "label": "OECD.AI: Consult policy initiative",
+      "url": "https://oecd.ai/en/dashboards/policy-initiatives/consult"
+    },
+    {
+      "label": "Kentucky Attorney General open-records decision 25-ORD-365",
+      "url": "https://www.ag.ky.gov/Resources/orom/2025/25-ORD-365.pdf"
+    },
+    {
+      "label": "WDRB: Louisville launches first AI pilot to improve permitting",
+      "url": "https://www.wdrb.com/news/louisville-launches-first-ai-pilot-program-to-improve-citys-permitting-process/article_3ef01c88-85e2-4c97-8003-76f344c3faf5.html"
+    },
+    {
+      "label": "City of San José: GovAI Coalition",
+      "url": "https://sanjoseca.gov/your-government/departments-offices/information-technology/ai-reviews-algorithm-register/govai-coalition"
+    }
+  ]
+}

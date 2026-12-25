@@ -1,0 +1,760 @@
+{
+  "version": "2026-12 (suite v2.1)",
+  "note": "Synced with the whiteboard suite v2.1 glossary (suite/whiteboard-suite.html, Board 5), plus the core Illich and repository terms the methodology depends on. Site definitions are transcribed as written; 'notes' and 'examples_to_verify' mark what still needs a dated source before it is presented as a finding.",
+  "families": {
+    "illich": "Ivan Illich's own terms; cite the book.",
+    "synthesized": "New or synthesized framework terms introduced by the whiteboard suite.",
+    "ir-trade": "International relations and trade terms from the whiteboard suite (Board 5).",
+    "economics": "Economics and political-economy terms from the whiteboard suite (Board 5).",
+    "repo": "Terms defined in this repository's CLAUDE.md or diplomatic.html."
+  },
+  "terms": [
+    {
+      "id": "conviviality",
+      "term": "Conviviality",
+      "family": "repo",
+      "source": "Illich, Tools for Conviviality (1973)",
+      "definition": "A tool is convivial to the extent that anybody can use it easily, as often or as seldom as desired, for a purpose the user chooses, and can still manage without it.",
+      "where_seen": [
+        "CLAUDE.md §1"
+      ],
+      "stages": [
+        "S4"
+      ],
+      "question": "Can anyone use this, for their own purpose, and still get by without it?"
+    },
+    {
+      "id": "two-watersheds",
+      "term": "Two watersheds",
+      "family": "repo",
+      "source": "Illich, Tools for Conviviality (1973)",
+      "definition": "Past the first threshold a tool solves real problems; past the second it starts producing the problems it was meant to solve, and the institution exists for itself.",
+      "where_seen": [
+        "CLAUDE.md §1"
+      ],
+      "stages": [
+        "S4",
+        "S7"
+      ],
+      "question": "Has this tool or institution started producing the problem it was built to solve?"
+    },
+    {
+      "id": "radical-monopoly",
+      "term": "Radical monopoly",
+      "family": "repo",
+      "source": "Illich, Tools for Conviviality (1973)",
+      "definition": "One kind of product crowds out the human ability to meet a need any other way, even when many firms supply it.",
+      "where_seen": [
+        "CLAUDE.md §1",
+        "CLAUDE.md §2"
+      ],
+      "stages": [
+        "S4",
+        "S6"
+      ],
+      "question": "Can the task still be done without this system?"
+    },
+    {
+      "id": "recovery-of-legal-procedure",
+      "term": "Recovery of legal procedure",
+      "family": "repo",
+      "source": "Illich, Tools for Conviviality (1973), ch. IV",
+      "definition": "Formal rules that people can invoke themselves, adversarially and without permission, are a convivial tool. Law becomes manipulative when only experts can use it.",
+      "where_seen": [
+        "CLAUDE.md §1",
+        "CLAUDE.md §2"
+      ],
+      "stages": [
+        "S4",
+        "S5"
+      ],
+      "question": "Can an affected person invoke this rule, appeal, or reach a human, without an expert or an AI system in between?"
+    },
+    {
+      "id": "crisis-window",
+      "term": "Crisis window",
+      "family": "repo",
+      "source": "diplomatic.html glossary",
+      "definition": "A short period after a shock (a war, a tariff, a shortage, a pandemic) when changes that ordinary politics would block become possible.",
+      "where_seen": [
+        "diplomatic.html"
+      ],
+      "stages": [
+        "S2",
+        "S6"
+      ],
+      "question": "Which shocks could open a window for this sector, and how long might it stay open?"
+    },
+    {
+      "id": "pre-stack",
+      "term": "Pre-stack",
+      "family": "repo",
+      "source": "diplomatic.html glossary",
+      "definition": "Everything already in place before the shock: laws, institutions, working systems, trained people and steady funding. The term borrows from India's 'India Stack' of digital systems.",
+      "where_seen": [
+        "diplomatic.html"
+      ],
+      "stages": [
+        "S3",
+        "S5"
+      ],
+      "question": "What exists today that a crisis could hand authority to?"
+    },
+    {
+      "id": "post-technofeudal-objective",
+      "term": "Post-technofeudal objective",
+      "family": "repo",
+      "source": "diplomatic.html glossary",
+      "definition": "A proposal for how a sector would work if no outside firm or state could charge rent for access to it or cut a country off from it.",
+      "where_seen": [
+        "diplomatic.html"
+      ],
+      "stages": [
+        "S1",
+        "S4",
+        "S8"
+      ],
+      "question": "What would this sector look like if nobody outside could charge for access or switch it off?"
+    },
+    {
+      "id": "chokepoint",
+      "term": "Chokepoint",
+      "family": "repo",
+      "source": "diplomatic.html glossary; Farrell & Newman, 'Weaponized Interdependence' (2019)",
+      "definition": "A single point that something must pass through, so whoever controls it can watch what passes or block it: a sea strait, a payment network, a cloud service, access to a large market.",
+      "where_seen": [
+        "diplomatic.html"
+      ],
+      "stages": [
+        "S2",
+        "S3"
+      ],
+      "question": "Which single points could a firm or state use to watch or cut off this system?"
+    },
+    {
+      "id": "learning-webs",
+      "term": "Learning Webs",
+      "family": "illich",
+      "source": "Illich, Deschooling Society (1971)",
+      "definition": "Decentralized skill exchanges, peer-matching networks, reference services, and educators-at-large.",
+      "where_seen": [
+        "Board 1 (Row 3)"
+      ],
+      "stages": [
+        "S4",
+        "S8"
+      ],
+      "question": "Can people find each other, skills and reference material without passing through a gatekeeping institution?"
+    },
+    {
+      "id": "vernacular-domain",
+      "term": "Vernacular Domain",
+      "family": "illich",
+      "source": "Illich, Shadow Work (1981)",
+      "definition": "Everyday unpaid, locally rooted life (care, mutual aid, shared food growing) outside commercialized market transactions.",
+      "where_seen": [
+        "Board 1"
+      ],
+      "stages": [
+        "S1",
+        "S4"
+      ],
+      "question": "What unpaid, locally rooted practice already meets this need, and will the design strengthen or displace it?"
+    },
+    {
+      "id": "shadow-work",
+      "term": "Shadow Work",
+      "family": "illich",
+      "source": "Illich, Shadow Work (1981)",
+      "definition": "Unpaid invisible labor required to keep industrial/digital systems functioning, such as endless troubleshooting, CAPTCHAs, or self-checkout compliance.",
+      "where_seen": [
+        "Board 2"
+      ],
+      "stages": [
+        "S4",
+        "S7"
+      ],
+      "question": "What unpaid, invisible work does this system push onto the people it serves?",
+      "notes": "The term is Illich's. The digital examples (troubleshooting, CAPTCHAs, self-checkout) are a modern extension, not Illich's own examples."
+    },
+    {
+      "id": "disabling-professions",
+      "term": "Disabling Professions",
+      "family": "illich",
+      "source": "Illich et al., Disabling Professions (1977)",
+      "definition": "Credentialed monopolies that strip citizens of the legal or practical right to heal, teach, or repair for themselves.",
+      "where_seen": [
+        "Board 2"
+      ],
+      "stages": [
+        "S1",
+        "S4"
+      ],
+      "question": "Does the design require a credentialed intermediary where people could act for themselves?"
+    },
+    {
+      "id": "manipulative-vs-convivial-institutions",
+      "term": "Manipulative vs. Convivial Institutions",
+      "family": "illich",
+      "source": "Illich, Deschooling Society (1971), 'Institutional Spectrum'",
+      "definition": "Top-down hierarchies that manufacture standardized clients/addiction vs. open frameworks enabling self-directed cooperation.",
+      "where_seen": [
+        "Board 1",
+        "Board 2"
+      ],
+      "stages": [
+        "S1",
+        "S4"
+      ],
+      "question": "Does the institution make clients of people, or give them a framework they use on their own initiative?"
+    },
+    {
+      "id": "pre-stack-readiness",
+      "term": "Pre-Stack Readiness",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Having legal charters, O&M budgets, cryptographic protocols, and physical backups operational before a crisis window opens.",
+      "where_seen": [
+        "Board 4"
+      ],
+      "stages": [
+        "S3",
+        "S5"
+      ],
+      "question": "Are the charters, recurring budgets, cryptographic protocols and physical backups operational now, and tested?",
+      "sdk": "ccw.assessment (readiness scorecard)"
+    },
+    {
+      "id": "crisis-window-capture",
+      "term": "Crisis-Window Capture",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "When shocks either unlock lasting convivial commons or allow incumbents/states to entrench extraction while publics are disoriented.",
+      "where_seen": [
+        "Board 1"
+      ],
+      "stages": [
+        "S2",
+        "S6",
+        "S7"
+      ],
+      "question": "Who is positioned to take authority when this window opens, and who will hold the gains afterwards?"
+    },
+    {
+      "id": "shock-doctrine-symmetry",
+      "term": "Shock-Doctrine Symmetry",
+      "family": "synthesized",
+      "source": "New / Framework Term, after Klein, The Shock Doctrine (2007)",
+      "definition": "Recognition that Klein's warning applies to well-meaning reformers too: acute trauma undermines authentic informed consent.",
+      "where_seen": [
+        "Board 1 (Guardrail)"
+      ],
+      "stages": [
+        "S5",
+        "S6"
+      ],
+      "question": "Was everything that needs consent built and trusted before the crisis, or is it being pushed through while people are disoriented?",
+      "sdk": "ccw.agentic: no new agentic tools mid-crisis unless drilled beforehand"
+    },
+    {
+      "id": "consent-fatigue",
+      "term": "Consent Fatigue / Participatory Burnout",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Equity-skewed attrition when granular per-study approvals or unpaid civic volunteerism exhaust time-poor households.",
+      "where_seen": [
+        "Board 2",
+        "Board 4"
+      ],
+      "stages": [
+        "S5",
+        "S7"
+      ],
+      "question": "Who drops out of participation first, and is their time paid or counted?"
+    },
+    {
+      "id": "shadow-profile-leakage",
+      "term": "Shadow-Profile Leakage",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Re-identification and cohort reconstruction by data brokers using external telemetry even when primary vaults sit inside data co-ops.",
+      "where_seen": [
+        "Board 2",
+        "Board 4"
+      ],
+      "stages": [
+        "S3",
+        "S4"
+      ],
+      "question": "Could people be re-identified from data outside the vault (devices, apps, brokers) even if the vault itself is secure?"
+    },
+    {
+      "id": "cryptographic-separation-of-powers",
+      "term": "Cryptographic Separation of Powers",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Enforcing governance neutrality via multi-party custody, deterministic code rules, and audited ledgers alongside statutory law.",
+      "where_seen": [
+        "Board 2",
+        "Board 4"
+      ],
+      "stages": [
+        "S3",
+        "S5"
+      ],
+      "question": "Can any single party (a ministry, a vendor, an operator) change the rules or move the assets alone?"
+    },
+    {
+      "id": "offline-resilience-parity",
+      "term": "Offline Resilience Parity",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Engineering public payment/AI systems with offline tokens or physical fallbacks so unhoused, elderly, and grid-down citizens are never locked out.",
+      "where_seen": [
+        "Board 2",
+        "Board 4"
+      ],
+      "stages": [
+        "S3",
+        "S4",
+        "S6"
+      ],
+      "question": "Does every service still work, at equal standing, for someone with no phone, no account and no power?"
+    },
+    {
+      "id": "watershed-rent",
+      "term": "Watershed Rent",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Ecological extraction cost (aquifer depletion, drought stress, grid overload) unpriced when foreign hyperscalers build compute in arid regions like Querétaro.",
+      "where_seen": [
+        "Board 3 (MX)"
+      ],
+      "stages": [
+        "S2",
+        "S4"
+      ],
+      "question": "Which water, land and grid costs of this infrastructure fall on local people without being priced or compensated?",
+      "examples_to_verify": [
+        "Querétaro data-centre water and grid impacts: add a dated source before citing as a finding."
+      ],
+      "notes": "The name echoes Illich's 'two watersheds' as well as the hydrological sense."
+    },
+    {
+      "id": "diagnostic-attack-surface",
+      "term": "Diagnostic Attack Surface",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Expanded cybersecurity risk created when safety-critical machine control buses are opened for right-to-repair without cryptographic signing.",
+      "where_seen": [
+        "Board 2",
+        "Board 4"
+      ],
+      "stages": [
+        "S3",
+        "S4"
+      ],
+      "question": "If this system is opened for repair or interoperability, how are safety-critical commands signed and audited?",
+      "notes": "Weigh security objections on their evidence: CLAUDE.md §3 notes the FTC found little support for manufacturer security objections to repair in 2021."
+    },
+    {
+      "id": "maintenance-commons",
+      "term": "Maintenance Commons",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Institutional design tying co-op membership to recurring utility and funded, rotating citizen juries to survive post-crisis apathy.",
+      "where_seen": [
+        "Board 2",
+        "Board 4"
+      ],
+      "stages": [
+        "S5",
+        "S7"
+      ],
+      "question": "What recurring revenue line and membership benefit keep this institution alive once the crisis is over?"
+    },
+    {
+      "id": "digital-serf-exit-protocol",
+      "term": "Digital Serf-Exit Protocol",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Interoperable data/identity/payment portability bundle allowing individuals or cities to leave proprietary fiefdoms without losing livelihoods.",
+      "where_seen": [
+        "Board 4"
+      ],
+      "stages": [
+        "S4",
+        "S8"
+      ],
+      "question": "Can a person, city or country take its data, identity and payment links elsewhere without losing its livelihood?"
+    },
+    {
+      "id": "digital-sovereignty",
+      "term": "Digital Sovereignty",
+      "family": "ir-trade",
+      "source": "IR / Policy",
+      "definition": "State capacity to govern data, infrastructure, and digital norms within its territorial borders.",
+      "where_seen": [
+        "Boards 3, 4"
+      ],
+      "stages": [
+        "S1",
+        "S4"
+      ],
+      "question": "Which data, infrastructure and digital rules can this jurisdiction actually govern, and which sit under someone else's law?"
+    },
+    {
+      "id": "weaponized-interdependence-geo-economic-chokepoint",
+      "term": "Weaponized Interdependence / Geo-Economic Chokepoint",
+      "family": "ir-trade",
+      "source": "Farrell & Newman (2019)",
+      "definition": "Leveraging central hubs in global networks—payments, cables, trade—to coerce rivals; e.g., USTR tariff threat.",
+      "where_seen": [
+        "Boards 2, 3"
+      ],
+      "stages": [
+        "S2",
+        "S3"
+      ],
+      "question": "Which network hub could another state use to watch or cut off this system?"
+    },
+    {
+      "id": "section-301-action",
+      "term": "Section 301 Action",
+      "family": "ir-trade",
+      "source": "US Trade Act of 1974",
+      "definition": "Authority to impose retaliatory tariffs on foreign practices deemed unfair; e.g., 25% tariff on Brazil eff. July 22, 2026.",
+      "where_seen": [
+        "Boards 2, 3"
+      ],
+      "stages": [
+        "S2"
+      ],
+      "question": "Could this measure trigger a trade-retaliation case, and is a response prepared?"
+    },
+    {
+      "id": "data-localization",
+      "term": "Data Localization",
+      "family": "ir-trade",
+      "source": "Trade Law",
+      "definition": "Laws requiring data to be stored or processed domestically; barred by default under USMCA Ch. 19.",
+      "where_seen": [
+        "Boards 3, 4"
+      ],
+      "stages": [
+        "S3",
+        "S4"
+      ],
+      "question": "Does a treaty limit where this data may be stored or processed?"
+    },
+    {
+      "id": "boomerang-routing",
+      "term": "Boomerang Routing",
+      "family": "ir-trade",
+      "source": "CIGI / IXmaps",
+      "definition": "Domestic internet traffic routed through a foreign country's cables/IXPs, losing home constitutional protections (>25% of domestic Canadian traffic via US).",
+      "where_seen": [
+        "Board 3 (CA)"
+      ],
+      "stages": [
+        "S3"
+      ],
+      "question": "Does domestic traffic leave the country on its way between two domestic points?",
+      "notes": "The 25% figure is a 2014–15 IXmaps estimate; the site's CIGI attribution is unconfirmed. Re-measure before citing."
+    },
+    {
+      "id": "extraterritorial-jurisdiction",
+      "term": "Extraterritorial Jurisdiction",
+      "family": "ir-trade",
+      "source": "International Law",
+      "definition": "Application of one state's laws or surveillance authorities to data or firms residing abroad.",
+      "where_seen": [
+        "Board 3"
+      ],
+      "stages": [
+        "S3"
+      ],
+      "question": "Which foreign laws reach this data or provider?"
+    },
+    {
+      "id": "usmca-chapter-19-article-34-7-4",
+      "term": "USMCA Chapter 19 & Article 34.7.4",
+      "family": "ir-trade",
+      "source": "North American Trade",
+      "definition": "Digital trade chapter protecting free data flow & source code; Art. 34.7.4 triggers annual joint review after US non-renewal July 1, 2026.",
+      "where_seen": [
+        "Board 3 (CA/MX)"
+      ],
+      "stages": [
+        "S2",
+        "S5"
+      ],
+      "question": "Which digital-trade commitments constrain the design, and what changes at the next annual review?"
+    },
+    {
+      "id": "digital-colonialism",
+      "term": "Digital Colonialism",
+      "family": "ir-trade",
+      "source": "Kwet / Pol-Econ",
+      "definition": "Structural extraction of data, rents, and physical energy/water from Global South nations by foreign core tech powers.",
+      "where_seen": [
+        "Board 3"
+      ],
+      "stages": [
+        "S2"
+      ],
+      "question": "Which data, rent, water or energy leaves the region without returning value?"
+    },
+    {
+      "id": "plurilateral-interoperability-link",
+      "term": "Plurilateral Interoperability Link",
+      "family": "ir-trade",
+      "source": "Monetary Diplomacy",
+      "definition": "Bilateral/regional tying of sovereign public rails—e.g., Brazil Pix–Europe TIPS link—reducing isolation and tariff vulnerability.",
+      "where_seen": [
+        "Boards 3, 4"
+      ],
+      "stages": [
+        "S4",
+        "S5"
+      ],
+      "question": "Can each partner run its own rail and still connect on a published standard?"
+    },
+    {
+      "id": "regulatory-retaliation",
+      "term": "Regulatory Retaliation",
+      "family": "ir-trade",
+      "source": "Geo-Economics",
+      "definition": "Cross-sector economic or trade penalties imposed to reverse sovereign digital laws; e.g., tariffs or treaty non-renewal.",
+      "where_seen": [
+        "Boards 2, 3"
+      ],
+      "stages": [
+        "S2",
+        "S6"
+      ],
+      "question": "What penalty might follow this law, and which coalition would absorb it?"
+    },
+    {
+      "id": "technofeudalism",
+      "term": "Technofeudalism",
+      "family": "economics",
+      "source": "Durand 2020; Varoufakis 2024",
+      "definition": "Hypothesis that digital platforms supersede competitive markets with quasi-feudal fiefdoms extracting rent rather than profit.",
+      "where_seen": [
+        "Boards 2, 3"
+      ],
+      "stages": [
+        "S2"
+      ],
+      "question": "Is value here earned by competing, or collected as rent for access?",
+      "notes": "Varoufakis's book was first published in 2023 (UK); the site cites 2024, the US edition."
+    },
+    {
+      "id": "cloud-capital",
+      "term": "Cloud Capital",
+      "family": "economics",
+      "source": "Varoufakis",
+      "definition": "Algorithmic/networked capital assets—platforms, recommender engines, data flywheels—that command users and suppliers.",
+      "where_seen": [
+        "Board 2"
+      ],
+      "stages": [
+        "S2"
+      ],
+      "question": "Who owns the platforms, models and data flywheels this sector depends on?"
+    },
+    {
+      "id": "cloud-rent",
+      "term": "Cloud Rent",
+      "family": "economics",
+      "source": "Varoufakis",
+      "definition": "Ongoing tribute/toll paid for access to digital ecosystems—26% app fees, 2–5% card fees, ad auctions, data surrender—instead of value-added profit.",
+      "where_seen": [
+        "Boards 2, 3"
+      ],
+      "stages": [
+        "S2",
+        "S4"
+      ],
+      "question": "What tolls (app fees, card fees, ad auctions, data surrender) does this sector pay for access?"
+    },
+    {
+      "id": "rentier-capitalism",
+      "term": "Rentier Capitalism",
+      "family": "economics",
+      "source": "Global South / Marxist Critique",
+      "definition": "Critique framing Big Tech dominance as hyper-concentrated capitalist accumulation via structural dependence rather than medieval feudalism.",
+      "where_seen": [
+        "Board 3"
+      ],
+      "stages": [
+        "S2"
+      ],
+      "question": "Does the rentier-capitalism reading change the remedy compared with the technofeudal one?"
+    },
+    {
+      "id": "extra-economic-coercion",
+      "term": "Extra-Economic Coercion",
+      "family": "economics",
+      "source": "Historical Materialism",
+      "definition": "Direct political/legal/military compulsion characteristic of historical feudalism, contrasted with wage/market dependence under capitalism.",
+      "where_seen": [
+        "Board 3"
+      ],
+      "stages": [
+        "S2"
+      ],
+      "question": "Is dependence enforced by markets, or by political or legal compulsion?"
+    },
+    {
+      "id": "monopsony-platform-gatekeeping",
+      "term": "Monopsony / Platform Gatekeeping",
+      "family": "economics",
+      "source": "Industrial Org.",
+      "definition": "Single buyer or intermediary controlling access between producers/workers and end consumers.",
+      "where_seen": [
+        "Boards 2, 3"
+      ],
+      "stages": [
+        "S2",
+        "S4"
+      ],
+      "question": "Is there a single buyer or intermediary between producers and the public?"
+    },
+    {
+      "id": "network-effects-lock-in",
+      "term": "Network Effects & Lock-In",
+      "family": "economics",
+      "source": "Economics",
+      "definition": "Value rises with user count, raising switching costs until rivals become unviable even with superior design.",
+      "where_seen": [
+        "Boards 1, 2"
+      ],
+      "stages": [
+        "S4",
+        "S8"
+      ],
+      "question": "What would it cost a user or a city to switch away today?"
+    },
+    {
+      "id": "sovereign-wealth-fund-universal-dividend",
+      "term": "Sovereign Wealth Fund / Universal Dividend",
+      "family": "economics",
+      "source": "Public Finance",
+      "definition": "Publicly owned equity pool paying unconditional annual household returns; Alaska 1982 model vs. proposed $7T AI fund.",
+      "where_seen": [
+        "Boards 1, 2"
+      ],
+      "stages": [
+        "S4",
+        "S5"
+      ],
+      "question": "Is the principal protected by law, and is the payout formula fixed rather than discretionary?"
+    },
+    {
+      "id": "operations-maintenance-o-m-deficit",
+      "term": "Operations & Maintenance (O&M) Deficit",
+      "family": "economics",
+      "source": "Civil Eng. / Fiscal",
+      "definition": "Chronic gap between one-off capital/settlement launch funds and recurring lifecycle budgets needed to sustain infrastructure.",
+      "where_seen": [
+        "Boards 1, 2, 4"
+      ],
+      "stages": [
+        "S3",
+        "S7"
+      ],
+      "question": "Is there a recurring budget for upkeep, or only launch money?"
+    },
+    {
+      "id": "algorithmic-management-governmentality",
+      "term": "Algorithmic Management / Governmentality",
+      "family": "economics",
+      "source": "Labor / STS",
+      "definition": "Opaque software scoring, pricing, and discipline governing gig workers or civic behavior without transparent human appeal.",
+      "where_seen": [
+        "Board 3 (MX)"
+      ],
+      "stages": [
+        "S4"
+      ],
+      "question": "Can a worker or citizen appeal an algorithmic decision to a person?"
+    },
+    {
+      "id": "convivial-tool",
+      "term": "Convivial Tool",
+      "family": "illich",
+      "source": "Illich (1973)",
+      "definition": "Instrument anyone can use, modify, repair, or ignore without coercive dependence on a distant technocracy; cf. Guifi.net, right to repair.",
+      "where_seen": [
+        "Boards 1, 2"
+      ],
+      "stages": [
+        "S4"
+      ],
+      "question": "Can anyone use, modify, repair or ignore this tool without depending on a distant technocracy?"
+    },
+    {
+      "id": "counterproductivity-second-watershed",
+      "term": "Counterproductivity / Second Watershed",
+      "family": "illich",
+      "source": "Illich (1973)",
+      "definition": "Threshold past which an institution's further growth degrades the very goal it was built to serve—e.g., traffic creating congestion, surveillance eroding trust.",
+      "where_seen": [
+        "Board 1"
+      ],
+      "stages": [
+        "S4",
+        "S7"
+      ],
+      "question": "Is further growth of this institution now degrading the goal it serves?",
+      "notes": "Same idea as the repository's 'Two watersheds'."
+    },
+    {
+      "id": "human-path-guarantee",
+      "term": "Human Path Guarantee",
+      "family": "synthesized",
+      "source": "New / Framework Term, after Illich (1973)",
+      "definition": "Legal rule that no right, benefit, appeal or medical decision is reachable only through an automated or AI system; Illich's recovery of legal procedure applied to automation.",
+      "where_seen": [
+        "Board 4"
+      ],
+      "stages": [
+        "S4",
+        "S5"
+      ],
+      "question": "Is every right, benefit and appeal reachable without an automated system?"
+    },
+    {
+      "id": "objective-trigger-statute",
+      "term": "Objective-Trigger Statute",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Emergency law that switches on when a published indicator crosses a set line and expires on a fixed date, so authority is not improvised mid-crisis.",
+      "where_seen": [
+        "Board 4"
+      ],
+      "stages": [
+        "S5",
+        "S6"
+      ],
+      "question": "Which published indicator switches this power on, and when does it expire?"
+    },
+    {
+      "id": "readiness-level-absent-tested",
+      "term": "Readiness Level (Absent → Tested)",
+      "family": "synthesized",
+      "source": "New / Framework Term",
+      "definition": "Four-step scale for pre-stack items: absent, drafted, adopted (in force, funded or signed), tested (exercised in a drill or real event, with a report).",
+      "where_seen": [
+        "Board 4"
+      ],
+      "stages": [
+        "S3",
+        "S5"
+      ],
+      "question": "Has this item been exercised in a drill or a real event, with a report?"
+    }
+  ]
+}

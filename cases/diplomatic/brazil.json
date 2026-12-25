@@ -1,0 +1,186 @@
+{
+  "id": "brazil",
+  "title": "Brazil: crisis windows by sector",
+  "jurisdiction": "Brazil",
+  "template": "diplomatic",
+  "rows": [
+    {
+      "label": "Money & payments",
+      "cells": [
+        {
+          "text": "A US 'unfair trade' investigation (under Section 301 of US trade law) opened 15 Jul 2025 and covered Brazil's digital trade and payment practices, Pix included. A 25% duty on most Brazilian goods took effect 22 Jul 2026. New jet and sugar duties were proposed in Dec 2026, with a hearing set for 14 Jan 2027.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Pix, the instant payment system built and run by Brazil's central bank since Nov 2020, free for individuals. In 2025 it carried ~80 bn payments worth R$35.4 tn. By 2026 more than 1 bn Pix 'keys' (a phone number, email or ID linked to an account) were registered.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held. Pix carried 55.2% of all Brazilian payments in the first half of 2026 and set a one-day record of 330.5 m payments on 4 Dec 2026.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Keep Pix a public payment system that no single party can switch off: free payments between people and the right to use cash written into law, a mode that works offline, and links to India's UPI and South Africa's PayShap built on shared technical standards rather than routed through one country's system.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Medicines",
+      "cells": [
+        {
+          "text": "2007: efavirenz, the most-used drug in the free national AIDS programme, was priced out of reach. Decree 6.108 (4 May 2007) issued Brazil's first compulsory licence (permission to make or import a patented drug without the patent holder's consent), paying the holder a 1.5% royalty.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Free HIV drugs by law (Law 9.313, 1996); public labs (Farmanguinhos and Bio-Manguinhos at Fiocruz, and Butantan); a patent law allowing public-interest licences. Generics came from India until Farmanguinhos made its own.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held as capacity. Patients on efavirenz rose from 75,000 (2007) to 105,000 (2011), and public labs later made COVID-19 vaccines at home. But no second compulsory licence followed. Law 15.471 (20 Jul 2026) put the health-industry strategy into statute; the target is for 70% of what the public health system (SUS) needs to be made in Brazil by 2033.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "A law that licenses a patented medicine automatically when set conditions are met; public labs paid in doses delivered rather than in dollars; and technology shared with India and South Africa. Brazil is already a partner of the Cape Town mRNA vaccine hub.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Data, compute & AI",
+      "cells": [
+        {
+          "text": "US tariffs and the digital-trade case (2025–26) showed how much Brazil depends on foreign platforms. The government said its answer was to depend on no single company, technology or country.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Brazilian AI Plan (PBIA) 2024–28, R$23 bn. Serpro and Dataprev, the federal government's own data-processing companies, and a 'sovereign cloud' plan to move confidential public data onto their servers instead of foreign ones.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Unknown. On 20 Aug 2026 Lula announced R$2.3 bn (~US$443 m) for a public AI supercomputer and a 'Brazilian Cloud' public-private partnership. Nvidia's local executive said data-centre incentives (Redata) were stalled.",
+          "status": "unknown",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Computing power run by universities and the public health system for shared use, openly released Portuguese-language AI models, and a person to appeal to for every benefits decision made with AI. Handing it all to Serpro would make it state-owned, which is not the same as owned and governed by the public.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Energy, climate & forests",
+      "cells": [
+        {
+          "text": "COP30, the UN climate summit, in Belém, 10–22 Nov 2025, with Brazil as host. Parties approved the Belém package but reached no consensus on a roadmap away from fossil fuels.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Brazil designed the Tropical Forest Forever Facility (TFFF): payments to forest countries for keeping their forest standing, with at least 20% going directly to Indigenous Peoples and local communities.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Launched, underfunded. US$5.5–6.7 bn pledged (sources differ) against a planned US$125 bn. A separate intergovernmental pledge covers Indigenous land tenure over 160 m ha.",
+          "status": "unknown",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Forest held collectively under Indigenous land rights, with payments going straight to the people who keep it standing rather than through carbon-credit brokers, and the fund run by forest countries and forest peoples, not by its largest investors.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Food & fertiliser",
+      "cells": [
+        {
+          "text": "From 28 Feb 2026 the Iran war largely closed the Strait of Hormuz, the route for roughly a third of seaborne fertiliser. Brazil was buying for its 2026/27 soy crop.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "National Fertiliser Plan (2022): cut import dependence from ~85% to 45–50% by 2050. Brazil still imports ~95% of the nitrogen its crops use.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Did not hold. Purdue and farmdoc (Apr 2026) found Brazil more exposed than the US because import dependence is high for all three main nutrients. Reports in May 2026 said the plan was still hard to put into effect.",
+          "status": "faded",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Biological fertilisers and crushed-rock soil additives developed by public research centres and owned jointly by farmer co-operatives, plus supply contracts fixed in tonnes, not currency, with suppliers outside the Gulf.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    }
+  ],
+  "profile": "foreign_ministry",
+  "as_of": "2026-12",
+  "sources": [
+    "USTR, Section 301 action on Brazil, 15 Jul 2026 <https://ustr.gov/about/policy-offices/press-office/press-releases/2026/july/ustr-section-301-action-brazils-unreasonable-acts-policies-and-practices>",
+    "EY, 25% Section 301 tariffs effective 22 Jul 2026 <https://globaltaxnews.ey.com/news/2026-1530>",
+    "Rio Times, proposed US jet and sugar duties, Dec 2026 <https://www.riotimesonline.com/brazil-sees-big-tech-motive-us-jet-tariff-2026/>",
+    "Rio Times, Pix handles 55% of all payments, 27 Oct 2026 <https://www.riotimesonline.com/brazil-pix-55-percent-payments-central-bank-2026/>",
+    "IstoÉ, Pix bate recorde com 330,5 milhões de transações, 7 Dec 2026 <https://istoe.com.br/pix-recorde-330-milhoes-transacoes-dezembro-2026>",
+    "Metrópoles, Pix movimenta R$ 35,4 trilhões em 2025 <https://metropoles.com/brasil/pix-bate-recorde-em-2025-e-movimenta-r-354-trilhoes>",
+    "Agência Gov, Pix completa 6 anos e supera 1 bilhão de chaves <https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil>",
+    "Decreto nº 6.108, 4 May 2007 (efavirenz compulsory licence) <https://planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6108.htm>",
+    "Rodrigues & Soler, Licença compulsória do efavirenz no Brasil em 2007, Rev Panam Salud Publica 2009 <https://pesquisa.bvsalud.org/portal/resource/pt/lil-536497>",
+    "Fiocruz ARCA, Licenciamento compulsório e acesso ao tratamento do HIV/AIDS no Brasil <https://www.arca.fiocruz.br/handle/icict/24418>",
+    "LexLatin, Ley 15.471 (20 Jul 2026), Ensceis <https://lexlatin.com/entrevistas/brasil-promulga-nueva-estrategia-salud-soberania-sanitaria-incentivos-id-ensceis-ley-15471>",
+    "Futuro da Saúde, CEIS goal of 70% of SUS demand by 2033 <https://futurodasaude.com.br/ceis-financiamento-pdp-e-pdil/>",
+    "Al Jazeera, Brazil launches AI supercomputer push, 21 Aug 2026 <https://www.aljazeera.com/news/2026/8/21/brazil-launches-ai-supercomputer-push-while-balancing-us-and-chinese-tech>",
+    "Rio Times, AI plan puts US$443 m into supercomputers and a national cloud, 21 Aug 2026 <https://www.riotimesonline.com/brazil-ai-plan-puts-us443-million-into-supercomputers-and-a-national-cloud/>",
+    "Mondaq/KLA, Soberana AI: Serpro and Dataprev sovereign cloud, Dec 2025 <https://www.mondaq.com/brazil/new-technology/1716178/soberana-ai-promises-and-challenges-for-brazil>",
+    "Bloomberg Línea, PBIA and Redata stalled (Nvidia executive) <https://www.bloomberglinea.com/latinoamerica/brasil/brasil-pierde-oportunidades-en-el-campo-de-ia-por-retrasos-regulatorios-ejecutivo-de-nvidia/>",
+    "UN DESA, Belém COP30 outcome and TFFF <https://social.desa.un.org/ru/node/8865>",
+    "COP30 Presidency, Belém package approved <https://cop30.br/en/news-about-cop30/cop30-approves-belem-package1>",
+    "Wuppertal Institut COP30 report (TFFF planned at US$125 bn) <https://idw-online.de/de/attachmentdata111432>",
+    "Mongabay, what COP30 achieved for Indigenous Peoples <https://news.mongabay.com/2025/11/what-was-achieved-for-indigenous-peoples-at-cop30/>",
+    "farmdoc daily / Purdue, Middle East conflict and fertilizer dependence, 20 Apr 2026 <https://farmdocdaily.illinois.edu/2026/04/middle-east-conflict-revives-concerns-over-fertilizer-dependence-in-the-u-s-and-brazil.html>",
+    "Purdue, 95% of nitrogen imported <https://ag.purdue.edu/commercialag/home/resource/2026/04/middle-east-conflict-revives-concerns-over-fertilizer-dependence-in-the-u-s-and-brazil/>",
+    "farmdoc daily, Iran conflict and fertilizer markets (Hormuz ~1/3 of seaborne fertilizer) <https://farmdocdaily.illinois.edu/?p=41831>",
+    "Embrapa, PNF 2022–2050 target of 45–50% dependence <https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1182335/1/Projetos-de-inovacao-e-avanco-do-mercado-de-fertilizantes-2025.pdf>",
+    "Fresh Fruit Portal, Brazil's 2025 urea imports by origin (Secex data), Mar 2026 <https://www.freshfruitportal.com/news/2026/03/30/global-fertilizer-crisis/>",
+    "Notícias Agrícolas (Reuters), Brazil the world's largest fertiliser importer; PNF launch <https://www.noticiasagricolas.com.br/noticia/311613>",
+    "Band, PNF still struggling to be implemented, May 2026 <https://www.band.com.br/agro/noticias/brasil-busca-reduzir-dependencia-de-fertilizantes-importados-202605060935>",
+    "Al Jazeera, Lula wins fourth term, 26 Oct 2026 <https://aljazeera.com/news/2026/10/26/lula-holds-off-far-right-with-victory-in-brazil-presidential-election>"
+  ],
+  "notes": "Imported from scripts/dip_content.py; sources are listed per country, not per cell."
+}

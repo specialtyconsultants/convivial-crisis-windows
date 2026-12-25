@@ -1,0 +1,176 @@
+{
+  "id": "south-africa",
+  "title": "South Africa: crisis windows by sector",
+  "jurisdiction": "South Africa",
+  "template": "diplomatic",
+  "rows": [
+    {
+      "label": "Money & payments",
+      "cells": [
+        {
+          "text": "A reform, not a crisis. Cash is still ~56% of consumer transactions by volume, at an economic cost of ~R88.5 bn a year (SARB, Oct 2026).",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "PayShap, an instant payment system launched Mar 2023 under the South African Reserve Bank's (SARB) payments modernisation plan. In late 2025 the SARB took 50% of the operator PayInc (formerly BankservAfrica); the 2026 budget named PayInc the shared public payments infrastructure.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Unproven. 507 m PayShap payments in 2025 against 8.47 bn card payments. PayInc concedes that banks' pricing has held it back.",
+          "status": "unknown",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Free payments between people, as with Pix; cash protected by law; and a payment system owned by the Reserve Bank that connects to Pix and UPI through shared technical standards.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Medicines & vaccines",
+      "cells": [
+        {
+          "text": "COVID-19 vaccine shortages, 2020–21. South Africa co-led the TRIPS waiver bid, and on 21 Jun 2021 the WHO chose Cape Town's Afrigen as its mRNA technology-transfer hub.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Biovac, set up by government to rebuild vaccine manufacturing; the South African Medical Research Council; agreements through the Medicines Patent Pool, which licenses patents for use in poorer countries.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held. Afrigen built an end-to-end mRNA platform and transferred it to 15 partners, Brazil and India among them. It was certified to international manufacturing-quality standards (GMP) in May 2026; a second phase runs 2026–30.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Hub technology licensed openly by default; African countries buying African-made doses together; and a binding deal on sharing the benefits of virus samples (the WHO's PABS annex) agreed before the next pandemic.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Data & AI",
+      "cells": [
+        {
+          "text": "A reform, not a crisis. A draft National AI Policy (approved by Cabinet Mar 2026, gazetted 10 Apr) proposed cross-border data protocols. Cabinet approved its withdrawal for rework in Jun 2026.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "National AI Policy Framework (Oct 2024). AI to be overseen by existing regulators (the Reserve Bank and the financial-markets regulator, FSCA) rather than a new agency. Little national computing power.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Unknown. The policy team was working to a 30 Nov 2026 deadline; one option reported was to use a Finnish supercomputer to close the compute gap.",
+          "status": "unknown",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Data in African languages held in community-run data trusts, computing power shared with African, Brazilian and Indian partners, and a person to deal with for every social grant and appeal.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Energy",
+      "cells": [
+        {
+          "text": "Years of load-shedding (rolling blackouts). The US left the Just Energy Transition Partnership (JETP, rich-country finance to help move off coal) on 28 Feb 2025, cancelling US$56 m in grants and up to US$1 bn in investment.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Eskom's generation recovery plan, the National Electricity Crisis Committee, a newly licensed operator for an open electricity market (Nov 2025), and the remaining JETP partners.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held. No load-shedding since 16 May 2025 (441 days by 4 Aug 2026). But campaigners say approved tariff rises for 2026–28 leave poor households unable to afford power.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "A grid in which towns and communities can generate and sell their own power, free basic electricity for poor households protected, and no private owner charging rent on the power lines.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Food & fertiliser",
+      "cells": [
+        {
+          "text": "The Hormuz closure (late Feb 2026) pushed fertiliser prices up as much as 59% in a month. About 80% of South Africa's fertiliser is imported.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "A record 2025–26 summer grain and oilseed crop (21.1 m t). Analysts call for a state-led food-affordability strategy, which does not yet exist.",
+          "status": "fact",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "Held for 2026. Food inflation fell to 1.6% in May. But over 60% of households struggle to afford a healthy diet, and El Niño threatens the 2026/27 crop.",
+          "status": "held",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "A food-affordability strategy led by the state, local bio-fertiliser production, and a public grain reserve held for households rather than traders.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    }
+  ],
+  "profile": "foreign_ministry",
+  "as_of": "2026-12",
+  "sources": [
+    "SARB Governor Kganyago, payments conference address, 20 Oct 2026 <https://www.resbank.co.za/content/dam/sarb/publications/speeches/speeches-by-governors/2026/kganyago-payments-conference-26.pdf>",
+    "TimesLive, Reserve Bank pushes digital payments to cut cash use, 20 Oct 2026 <https://www.timeslive.co.za/news/south-africa/2026-10-20-reserve-bank-pushes-digital-payments-to-cut-cash-use/>",
+    "TechCentral, three years in, PayShap pivots to merchants <https://techcentral.co.za/three-years-in-payshap-pivots-to-merchants/281687/>",
+    "WHO, mRNA technology transfer programme <https://www.who.int/initiatives/the-mRNA-vaccine-technology-transfer-hub>",
+    "Health Policy Watch, South Africa's mRNA hub awarded GMP certification, 27 May 2026 <https://healthpolicy-watch.news/failure-was-never-an-option-south-africas-mrna-hub-awarded-good-manufacturing-practice-certification/>",
+    "Health-e News, mRNA programme transfers to 15 partners <https://health-e.org.za/2025/06/16/mrna-technology-transfer-programme-reaches-key-milestone/>",
+    "Gov.za, launch of Biovac product development laboratory <https://www.gov.za/news/speeches/deputy-minister-nomalungelo-gina-launch-biovac-product-development-laboratory-06-nov>",
+    "Cliffe Dekker Hofmeyr, commentary on the draft National AI Policy <https://www.cliffedekkerhofmeyr.com/en/news/publications/2026/South-Africa/Technology-Communications/corporate-communication-and-technology-communications-alert-commentary-on-south-sfricas-national-draft-artificial-intelligence-policy>",
+    "SAnews, Cabinet approves withdrawal of AI policy, 5 Jun 2026 <https://www.sanews.gov.za/south-africa/cabinet-approves-withdrawal-ai-policy>",
+    "TechCentral, AI policy team racing a 30 November deadline, Oct 2026 <https://techcentral.co.za/south-africa-national-ai-policy-deadline-cabinet-march-2027/287817/>",
+    "UK Government, 12-month JETP leaders' update 2025 <https://www.gov.uk/government/news/12-month-just-energy-transition-partnership-leaders-update-2025>",
+    "SAnews, Eskom reports 441 days without load shedding, 4 Aug 2026 <https://www.sanews.gov.za/south-africa/eskom-reports-441-days-without-load-shedding>",
+    "IOL, Eskom declares end to load shedding; tariff concerns <https://iol.co.za/news/south-africa/2026-02-26-eskom-declares-end-to-load-shedding-is-the-energy-crisis-truly-over/>",
+    "Daily Maverick, farmers and fertiliser prices, 11 May 2026 <https://www.dailymaverick.co.za/article/2026-05-11-sa-farmers-turn-to-new-strategies-as-war-sees-fertiliser-prices-soar/>",
+    "EWN, ~80% of fertiliser imported, 19 Mar 2026 <https://www.ewn.co.za/rising-fertiliser-and-fuel-prices-amid-iran-war-will-eventually-hit-consumers-warns-economist/>",
+    "Daily Maverick, food inflation 1.6% in May 2026 <https://www.dailymaverick.co.za/opinionista/2026-06-17-welcome-easing-south-africas-consumer-food-price-inflation-continues-to-slow/>",
+    "Daily Maverick, food crisis demands a new strategy, 28 Jun 2026 <https://www.dailymaverick.co.za/article/2026-06-28-sas-food-crisis-demands-a-new-strategy-and-the-roadmap-already-exists/>",
+    "BusinessTech, tough 2027 for food prices (El Niño), Aug 2026 <https://businesstech.co.za/news/lifestyle/872308/alarm-bells-for-food-prices-in-south-africa/>"
+  ],
+  "notes": "Imported from scripts/dip_content.py; sources are listed per country, not per cell."
+}
