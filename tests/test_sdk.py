@@ -25,6 +25,14 @@ class TestDataIntegrity(unittest.TestCase):
         for name in WINDOW4_TERMS:
             self.assertIsNotNone(g.find(name), name)
 
+    def test_suite_glossary_is_in_sdk(self):
+        import re
+        path = os.path.join(ROOT, "suite", "whiteboard-suite.html")
+        block = open(path, encoding="utf-8").read().split("const glossaryData = [", 1)[1].split("];", 1)[0]
+        g = Glossary.load()
+        for term in re.findall(r'term: "(.*?)"', block):
+            self.assertIsNotNone(g.find(term), f"site term missing from ccw/data/glossary.json: {term}")
+
     def test_methodology_references_resolve(self):
         self.assertEqual(Methodology.load().validate(Glossary.load()), [])
 

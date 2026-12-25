@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convivial Crisis Windows — Revised Whiteboard Suite v2.1 (Dec 2026)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --canvas-bg: #F8FAFC;
+      --dot-color: #CBD5E1;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--canvas-bg);
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Miro / FigJam Dot-Grid Canvas */
+    .dot-grid {
+      background-color: var(--canvas-bg);
+      background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 20px 20px;
+    }
+
+    /* Dashed hollow card aesthetic for Proposals / Hypotheses / Unknowns */
+    .card-dashed {
+      border: 2px dashed #64748B;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Smooth zoom wrapper */
+    .zoom-stage {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    /* Custom subtle scrollbars for wide horizontal diagrams on mobile */
+    .board-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .board-scroll::-webkit-scrollbar-track {
+      background: #E2E8F0;
+      border-radius: 9999px;
+    }
+    .board-scroll::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+
+    /* Print / PDF All Boards Layout */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .dot-grid {
+        background-image: none !important;
+        background-color: #FFFFFF !important;
+      }
+      .zoom-stage {
+        transform: none !important;
+        width: 100% !important;
+      }
+      .board-section {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 24px;
+      }
+      .board-section:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .board-scroll {
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- PERSISTENT TOP TOOLBAR -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M10 6.5h4M6.5 10v7.5H14"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Convivial Crisis Windows</h1>
+          <div class="flex items-center gap-1.5">
+            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+              v2.1 · Peer-Reviewed Dec 2026 · Board 4 revised
+            </span>
+            <span class="hidden md:inline text-[11px] text-slate-500">Revised Whiteboard Suite</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Board Navigation Tabs -->
+      <nav aria-label="Whiteboard selector" class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5">
+        <button data-board="1" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-slate-900 text-white shadow-sm">
+          1 · Crisis Windows
+        </button>
+        <button data-board="2" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-700 hover:bg-slate-100">
+          2 · Technofeudalism
+        </button>
+        <button data-board="3" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-700 hover:bg-slate-100">
+          3 · CA / MX / BR
+        </button>
+        <button data-board="4" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-700 hover:bg-slate-100">
+          4 · Pre-Stack
+        </button>
+        <button data-board="5" class="nav-tab px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-700 hover:bg-slate-100">
+          5 · Glossary
+        </button>
+      </nav>
+
+      <!-- Utility Controls: Zoom + Print/View All -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5">
+          <button data-zoom="0.85" class="zoom-btn px-2 py-1 rounded text-[11px] font-semibold text-slate-600 hover:text-slate-900">85%</button>
+          <button data-zoom="1" class="zoom-btn px-2 py-1 rounded text-[11px] font-semibold bg-white text-slate-900 shadow-xs">100%</button>
+          <button data-zoom="1.15" class="zoom-btn px-2 py-1 rounded text-[11px] font-semibold text-slate-600 hover:text-slate-900">115%</button>
+        </div>
+        <button id="toggleViewAllBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 shadow-xs transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M3 9h18M9 21V9"></path>
+          </svg>
+          <span id="viewAllLabel">View All</span>
+        </button>
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="hidden sm:inline">Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DOT-GRID WORKSPACE -->
+  <main class="flex-1 dot-grid py-6 px-3 sm:px-6">
+    <div id="zoomStage" class="zoom-stage max-w-[1480px] mx-auto space-y-8">
+
+      <!-- SHARED LEGEND BAR -->
+      <div class="bg-white/90 border border-slate-200 rounded-xl px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Legend:</span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-slate-800 font-medium">
+            <span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span> Solid = Observed / In Force
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white border-2 border-dashed border-slate-500 text-slate-700 font-medium">
+            Hollow Dashed = Proposal / Hypothesis / Unknown
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-300 text-emerald-800 font-medium">
+            Held
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-orange-50 border border-orange-300 text-orange-800 font-medium">
+            Faded
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-50 border border-rose-300 text-rose-800 font-medium">
+            Retaliation / Threat
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">3-PhD Audit:</span>
+          <span class="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 font-semibold">Cybersecurity</span>
+          <span class="px-2 py-0.5 rounded-full bg-violet-50 text-violet-800 border border-violet-200 font-semibold">Health &amp; Human Services</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">Civil Engineering</span>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- BOARD 1: CRISIS WINDOWS (REVISED)                                   -->
+      <!-- =================================================================== -->
+      <section id="board-1" class="board-section bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-5 border-b border-slate-200">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-slate-900 text-white mb-2">BOARD 1</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">1 · Crisis Windows (Revised)</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-4xl">
+              Fixed Row 2/3 layout collision &amp; aligned 1-to-1 with Board 2's 7 digital counter-institutions. Solid = observed/in force; Hollow dashed = hypothesis or unknown.
+            </p>
+          </div>
+          <button data-board="2" class="nav-tab-inline self-start md:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-lg transition">
+            Cross-reference Board 2 &rarr;
+          </button>
+        </div>
+
+        <!-- Horizontal Scroll Wrapper for Mobile Diagram Fidelity -->
+        <div class="board-scroll overflow-x-auto mt-6 pb-2">
+          <div class="min-w-[1060px] space-y-3">
+            <!-- Column Headers -->
+            <div class="grid grid-cols-[175px_24px_1fr_24px_1fr_24px_1fr_24px_210px] items-center gap-1 px-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div>1. Crisis Trigger</div>
+              <div></div>
+              <div>2. Before: Pre-Stack Groundwork</div>
+              <div></div>
+              <div>3. Crisis Window (Shock or Gap)</div>
+              <div></div>
+              <div>4. After: Held or Faded?</div>
+              <div></div>
+              <div>5. Paired Board 2 Mechanism</div>
+            </div>
+
+            <!-- Rows Container (Injected cleanly via JS so zero overlap ever occurs) -->
+            <div id="board1Rows" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Guardrail Banner (Revised) -->
+        <div class="mt-6 rounded-xl bg-violet-50 border border-violet-200 p-4 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-violet-800">Guardrail (Klein + HHS Audit)</div>
+            <p class="text-sm text-slate-800 mt-0.5 leading-relaxed">
+              The shock doctrine works both ways. Acute emergencies impose severe cognitive load—consent and governance <strong>CANNOT</strong> be improvised mid-crisis. Pre-build legal charters, physical redundancy, and O&amp;M funding beforehand so people choose voluntarily.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BOARD 2: AFTER TECHNOFEUDALISM                                      -->
+      <!-- =================================================================== -->
+      <section id="board-2" class="board-section hidden bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-slate-900 text-white mb-2">BOARD 2</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">2 · After Technofeudalism (Asset Stack &amp; 3-PhD Audit)</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-4xl">
+              Varoufakis argues Big Tech captures rent from &ldquo;cloud capital&rdquo; (platforms, data, algorithms) rather than competitive profit. Includes toggleable 3-PhD audit overlays (Cybersecurity, HHS, Civil Engineering).
+            </p>
+          </div>
+
+          <!-- 3-PhD Audit Toggle Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-1.5">Audit Strip:</span>
+            <button data-audit="all" class="audit-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white shadow-xs">All</button>
+            <button data-audit="cyber" class="audit-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-cyan-800 hover:bg-cyan-100">Cybersecurity</button>
+            <button data-audit="hhs" class="audit-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-violet-800 hover:bg-violet-100">HHS</button>
+            <button data-audit="civil" class="audit-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-800 hover:bg-amber-100">Civil Eng.</button>
+            <button data-audit="hide" class="audit-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-200">Hide</button>
+          </div>
+        </div>
+
+        <!-- 7 Asset Rows -->
+        <div class="board-scroll overflow-x-auto mt-6 pb-2">
+          <div class="min-w-[1040px] space-y-3">
+            <div class="grid grid-cols-[160px_24px_260px_24px_1fr_310px] items-center gap-1 px-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div>Asset</div>
+              <div></div>
+              <div>Who Holds It (Status)</div>
+              <div></div>
+              <div>Industries That Gain &amp; How</div>
+              <div class="audit-header-col pl-2">3-PhD Audit Overlay</div>
+            </div>
+            <div id="board2Rows" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Lower Section: 3 Side-by-Side Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-8 pt-6 border-t border-slate-200">
+          <!-- Panel A: Who Loses Rent & Fights Back -->
+          <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-5">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <h3 class="text-base font-bold text-slate-900">Who Loses Rent &amp; Fights Back</h3>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700 leading-snug">
+              <li><strong class="text-slate-900">App stores:</strong> Apple EU take cut 26% &rarr; 5% under Digital Markets Act interoperability rules.</li>
+              <li><strong class="text-slate-900">Card networks &amp; processors:</strong> Visa, Mastercard, and bank transfer fees squeezed by Brazil's Pix.</li>
+              <li><strong class="text-slate-900">Equipment dealers:</strong> Lose exclusive hold on Deere diagnostic and repair software moat.</li>
+              <li><strong class="text-slate-900">AI labs:</strong> Training-data royalty payouts (Anthropic $1.5B); proposed 50% equity share in Sanders bill.</li>
+              <li>
+                <strong class="text-slate-900">Data brokers &amp; ad platforms</strong>
+                <span class="inline-block ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded bg-slate-200 text-slate-700 uppercase">Expected</span>:
+                Caveat—non-rivalrous shadow profiles &amp; commercial telemetry still bypass primary data co-op vaults.
+              </li>
+              <li class="p-2.5 rounded-lg bg-rose-100/80 border border-rose-200 text-rose-950 text-xs leading-relaxed">
+                <strong>Trade / Geo-Economic Pushback:</strong> USTR Section 301 <strong>25% tariff on Brazil</strong> (HTSUS 9903.05.01, eff. July 22, 2026) citing digital trade rules among 6 complaints; US non-renewal of USMCA (July 1, 2026).
+              </li>
+            </ul>
+          </div>
+
+          <!-- Panel B: 1-to-1 Crisis Pairing Matrix -->
+          <div class="rounded-xl border border-indigo-200 bg-indigo-50/40 p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                <h3 class="text-base font-bold text-slate-900">1-to-1 Crisis Pairing Matrix</h3>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-700">Pairings to Test</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-3">Each row maps identically to Board 1 — <em>hypotheses to test, NOT findings</em>.</p>
+            <ol class="space-y-2 text-xs text-slate-800">
+              <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200 gap-2">
+                <span class="font-semibold">1. Grid failure</span>
+                <span class="text-indigo-700 font-medium text-right">&rarr; Edge Compute &amp; Offline Nodes</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200 gap-2">
+                <span class="font-semibold">2. Food / supply shock</span>
+                <span class="text-indigo-700 font-medium text-right">&rarr; Right to Repair</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200 gap-2">
+                <span class="font-semibold">3. School closures / lock-in</span>
+                <span class="text-indigo-700 font-medium text-right">&rarr; Collective Licensing</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200 gap-2">
+                <span class="font-semibold">4. Privatization / extraction</span>
+                <span class="text-indigo-700 font-medium text-right">&rarr; Data Co-ops &amp; Trusts</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200 gap-2">
+                <span class="font-semibold">5. Network gap / censorship</span>
+                <span class="text-indigo-700 font-medium text-right">&rarr; Public AI Utility &amp; Mesh</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200 gap-2">
+                <span class="font-semibold">6. Financial / bank shock</span>
+                <span class="text-indigo-700 font-medium text-right">&rarr; Public Payment Rails</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-dashed border-slate-400 gap-2">
+                <span class="font-semibold">7. AI displacement</span>
+                <span class="text-slate-700 font-medium text-right">&rarr; Sovereign AI Fund (proposal)</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Panel C: Open Questions (Interactive Scratchpad) -->
+          <div class="rounded-xl border border-slate-300 bg-slate-50 p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+                <h3 class="text-base font-bold text-slate-900">Open Questions (Scratchpad)</h3>
+              </div>
+              <span id="saveStatus" class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">Auto-saved locally</span>
+            </div>
+
+            <!-- Q1 -->
+            <div class="space-y-1.5">
+              <label for="q1Input" class="block text-xs font-bold text-slate-800">
+                Q1: Who governs a $7 trillion AI fund so neither Congress nor AI firms capture it?
+              </label>
+              <button type="button" data-hint="hint1" class="hint-toggle text-[11px] font-semibold text-indigo-700 hover:underline">
+                + Show 3-PhD architectural hypothesis
+              </button>
+              <p id="hint1" class="hidden text-[11px] text-slate-700 bg-white border border-indigo-100 rounded-lg p-2 leading-relaxed">
+                <strong>Hypothesis:</strong> Combine deterministic audited disbursement code, multi-party cryptographic custody, and statutory firewalls prohibiting discretionary legislative or executive freezes.
+              </p>
+              <textarea id="q1Input" rows="3" placeholder="Jot governance ideas, trade-offs, or institutional models..." class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+            </div>
+
+            <!-- Q2 -->
+            <div class="space-y-1.5">
+              <label for="q2Input" class="block text-xs font-bold text-slate-800">
+                Q2: How do co-ops keep members involved after the crisis passes so they don't fade like Cochabamba?
+              </label>
+              <button type="button" data-hint="hint2" class="hint-toggle text-[11px] font-semibold text-indigo-700 hover:underline">
+                + Show 3-PhD structural hypothesis
+              </button>
+              <p id="hint2" class="hidden text-[11px] text-slate-700 bg-white border border-indigo-100 rounded-lg p-2 leading-relaxed">
+                <strong>Hypothesis:</strong> Tie membership to automatic household utility/rebates, fund recurring O&amp;M via predictable fees, and use compensated rotating citizen juries instead of unpaid civic heroism.
+              </p>
+              <textarea id="q2Input" rows="3" placeholder="Jot retention loops, O&amp;M funding mechanisms, or examples..." class="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BOARD 3: CANADA, MEXICO & BRAZIL                                    -->
+      <!-- =================================================================== -->
+      <section id="board-3" class="board-section hidden bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-slate-900 text-white mb-2">BOARD 3</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">3 · Canada, Mexico &amp; Brazil — Deleterious Effects of Technofeudalism</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-4xl">
+              Comparative global (external/geo-economic) vs. domestic impacts as of December 2026, plus current counter-measures. <em>Theoretical caveat:</em> Varoufakis/Durand &ldquo;technofeudalism&rdquo; vs. Global South/Marxist &ldquo;rentier capitalism&rdquo; (structural market dependence vs. extra-economic coercion).
+            </p>
+          </div>
+          <!-- Country Layer Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+            <button data-country-filter="all" class="country-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white">Show All</button>
+            <button data-country-filter="global" class="country-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-800 hover:bg-rose-100">Global / External</button>
+            <button data-country-filter="domestic" class="country-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-amber-800 hover:bg-amber-100">Domestic Effects</button>
+            <button data-country-filter="counter" class="country-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Counter-Moves (2026)</button>
+          </div>
+        </div>
+
+        <!-- 3 Country Columns -->
+        <div id="countryColumns" class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-6"></div>
+
+        <!-- Compact Cross-Country Comparison Table -->
+        <div class="mt-8 pt-6 border-t border-slate-200">
+          <h3 class="text-base font-bold text-slate-900 mb-3">Cross-Country Comparison Matrix</h3>
+          <div class="board-scroll overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full min-w-[820px] text-left text-xs">
+              <thead class="bg-slate-900 text-white">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Country</th>
+                  <th class="px-4 py-3 font-semibold">Primary Extraction Vector</th>
+                  <th class="px-4 py-3 font-semibold">Binding Trade Constraint</th>
+                  <th class="px-4 py-3 font-semibold">Flagship Counter-Institution</th>
+                  <th class="px-4 py-3 font-semibold">External Retaliation / Pressure</th>
+                  <th class="px-4 py-3 font-semibold">Physical-Layer Risk</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 font-bold text-slate-900">Canada</td>
+                  <td class="px-4 py-3 text-slate-700">Platform ad/news gatekeeping &amp; cloud IP outflow</td>
+                  <td class="px-4 py-3 text-slate-700">USMCA Ch. 19 (bans localization &amp; source-code rules)</td>
+                  <td class="px-4 py-3 text-slate-700">$700M AI Compute Access Fund; Bill C-34</td>
+                  <td class="px-4 py-3 text-rose-700 font-medium">DST repeal (Mar 2026); Meta news ban; USMCA annual review</td>
+                  <td class="px-4 py-3 text-slate-700">Boomerang routing (&gt;25% domestic traffic via US)</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 font-bold text-slate-900">Mexico</td>
+                  <td class="px-4 py-3 text-slate-700">Physical nearshoring hub + gig algorithmic subordination</td>
+                  <td class="px-4 py-3 text-slate-700">USMCA Ch. 19 (&gt;$250B/yr cross-border flow lock-in)</td>
+                  <td class="px-4 py-3 text-slate-700">2025 Platform Workers Labor Reform (IMSS rights)</td>
+                  <td class="px-4 py-3 text-rose-700 font-medium">USMCA annual joint review bargaining asymmetry</td>
+                  <td class="px-4 py-3 text-amber-800 font-medium">Querétaro drought: 17/18 municipalities; ~250 MW permits</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="px-4 py-3 font-bold text-slate-900">Brazil</td>
+                  <td class="px-4 py-3 text-slate-700">Card fees (2–5%), ad tolls &amp; foreign cloud hosting</td>
+                  <td class="px-4 py-3 text-slate-700">Extraterritorial cloud laws &amp; bilateral tariff risk</td>
+                  <td class="px-4 py-3 text-slate-700">Pix rail (55.2% H1 2026); Decree 12,975</td>
+                  <td class="px-4 py-3 text-rose-700 font-medium">USTR Section 301 25% tariff (eff. July 22, 2026)</td>
+                  <td class="px-4 py-3 text-slate-700">Grid, telecom &amp; settlement uptime dependency</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BOARD 4: PRE-STACK REQUIREMENTS (REVISED v2.1)                     -->
+      <!-- =================================================================== -->
+      <section id="board-4" class="board-section hidden bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7">
+        <div class="pb-5 border-b border-slate-200">
+          <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-slate-900 text-white mb-2">BOARD 4 · REVISED v2.1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">4 · Pre-Stack Requirements (Legal · Procedural · Technical · Physical)</h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-4xl">
+            A crisis does not create capacity; it moves authority to whatever is ready. Read the stack bottom-up: <strong>Physical Foundation &rarr; Technical &rarr; Procedural &rarr; Legal &amp; Treaty</strong>. Each layer is only as strong as the one beneath it: a legal right to offline payment fails without offline tokens, and offline tokens fail without islandable power.
+          </p>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-300 text-slate-800 font-medium">Solid card = in force or observed, with an example</span>
+            <span class="px-2 py-0.5 rounded-md card-dashed text-slate-700 font-medium">Dashed card = proposal</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium">Grey chips = Board 5 glossary terms</span>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <div class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 overflow-hidden">
+            <div class="bg-indigo-600 text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold tracking-wide">TOP · LAYER 3 — LEGAL &amp; TREATY STACK</h3>
+              <span class="text-[11px] bg-indigo-800/70 px-2 py-0.5 rounded font-medium">Sovereignty, Rights &amp; Enforcement</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-indigo-950 block">Objective-Trigger Statutes with Sunsets</strong><p class="text-slate-700 leading-relaxed">Emergency powers switch on when a published indicator crosses a line (a declared outage, a drought level) and expire on a fixed date, so no one improvises authority mid-crisis.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Pre-Stack Readiness</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Shock-Doctrine Symmetry</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-indigo-950 block">Human Path Guarantee</strong><p class="text-slate-700 leading-relaxed">No right, benefit, appeal or medical decision is reachable only through an automated or AI system, and public services accept cash or offline payment.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Radical Monopoly</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Offline Resilience Parity</span></div></div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span></div><strong class="text-indigo-950 block">Trade-Treaty Carve-Outs</strong><p class="text-slate-700 leading-relaxed">In force: USMCA Art. 19.4(2) excludes subsidies and grants from the digital non-discrimination rule, leaving room for public compute and procurement (<a href="https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cusma-aceum/text-texte/19.aspx?lang=eng" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">CUSMA text, Art. 19.4</a>). Proposal: defensive tariff pooling among partners.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Digital Sovereignty</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Regulatory Retaliation</span></div></div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span></div><strong class="text-indigo-950 block">Statutory Firewalls on Funds &amp; Surpluses</strong><p class="text-slate-700 leading-relaxed">Principal protected by law, earnings restricted to set purposes, no discretionary freezes. In force: Cincinnati's railway trust, where only investment earnings fund repair of existing infrastructure (<a href="https://cincinnati-oh.gov/cityofcincinnati/display-objects/banners/cincy-on-track-critical-infrastructure-plan" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">City of Cincinnati</a>).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Cryptographic Separation of Powers</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Sovereign Wealth Fund / Universal Dividend</span></div></div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span></div><strong class="text-indigo-950 block">Fiduciary Co-op, Trust &amp; Data-Trust Charters</strong><p class="text-slate-700 leading-relaxed">Member or public-trust governance with portability mandates. In force: MIDATA (Swiss health-data co-op, 2015); Indianapolis utilities run as public charitable trusts “free from partisan political control or private interests” (<a href="https://info.citizensenergygroup.com/company/history" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">Citizens Energy history</a>).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Manipulative vs. Convivial Institutions</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Maintenance Commons</span></div></div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span></div><strong class="text-indigo-950 block">Interoperability &amp; Right-to-Repair</strong><p class="text-slate-700 leading-relaxed">Open-API and repair statutes that break platform and dealer software lock-ins. In force: EU Digital Markets Act; FTC–Deere settlement (Board 2).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Disabling Professions</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Digital Serf-Exit Protocol</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-indigo-950 block">Pre-Adopted Consent Tiers</strong><p class="text-slate-700 leading-relaxed">Consent tiers explained, adopted and trusted in ordinary time, so nothing that needs consent is decided under crisis cognitive load. (Renamed from “Pre-Ratified Emergency Consent”.)</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Shock-Doctrine Symmetry</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Consent Fatigue / Participatory Burnout</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-indigo-950 block">Watershed &amp; Energy Siting Rules</strong><p class="text-slate-700 leading-relaxed">Water and power disclosure, caps and siting zones for hyperscale data centres, adopted before permits are filed. Gap: Querétaro exempts data centres in industrial parks from environmental-impact reports (<a href="https://www.context.news/ai/data-centres-lured-to-mexico-can-avoid-environmental-reporting" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">Context (Thomson Reuters Fdn)</a>). In draft: Louisville Metro rules, 2026 (<a href="https://spectrumnews1.com/ky/louisville/news/2026/07/28/planning-commission-meeting-on-proposed-data-center-regulations" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">Spectrum News, Jul 2026</a>).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Watershed Rent</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Crisis-Window Capture</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-indigo-950 block">Data-Broker Limits</strong><p class="text-slate-700 leading-relaxed">Shadow-profile leakage happens outside the vault, so the fix is legal as well as cryptographic: limits on resale, linkage and re-identification by brokers.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Shadow-Profile Leakage</span></div></div>
+              <div class="bg-white rounded-xl p-3 border border-indigo-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span></div><strong class="text-indigo-950 block">Platform Labor &amp; Algorithmic Due Process</strong><p class="text-slate-700 leading-relaxed">Reclassification, deactivation appeals, privacy and severance rights. In force: Mexico's platform-worker reform, effective June 2025 (<a href="#board-3" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">Board 3 (MX)</a>).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Algorithmic Management / Governmentality</span></div></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border-2 border-violet-200 bg-violet-50/40 overflow-hidden">
+            <div class="bg-violet-600 text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold tracking-wide">LAYER 2 — PROCEDURAL &amp; INSTITUTIONAL STACK</h3>
+              <span class="text-[11px] bg-violet-800/70 px-2 py-0.5 rounded font-medium">HHS Audit · People, Retention &amp; O&amp;M</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-xl p-3 border border-violet-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-violet-950 block">Dedicated Recurring O&amp;M Revenue</strong><p class="text-slate-700 leading-relaxed">Fees, levies or endowment earnings for lifecycle upkeep, avoiding the Cochabamba fade. Model: Cincinnati's railway trust approved $58 million for the city's next year of infrastructure work (<a href="https://www.wvxu.org/local-news/2025-09-16/cincinnati-southern-railway-trust-1-8-billion" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">WVXU, Sept 2025</a>).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Operations &amp; Maintenance (O&amp;M) Deficit</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Maintenance Commons</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-violet-950 block">Tiered / Opt-Out Consent Architecture</strong><p class="text-slate-700 leading-relaxed">Preventing micro-consent fatigue and demographic skew in health co-ops.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Consent Fatigue / Participatory Burnout</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-violet-950 block">Compensated Rotating Citizen Juries</strong><p class="text-slate-700 leading-relaxed">Paid sortition oversight replacing unpaid volunteer burnout.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Maintenance Commons</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-violet-950 block">Utility-Tied Retention Loops</strong><p class="text-slate-700 leading-relaxed">Dividend rebates or care perks tied to a service members use every month, sustaining post-crisis participation.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Maintenance Commons</span></div></div>
+              <div class="bg-white rounded-xl p-3 border border-violet-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-violet-950 block">Trained Local Cadre</strong><p class="text-slate-700 leading-relaxed">People trained before the shock: community health workers, repair technicians, microgrid operators. Iran's behvarz community health workers have delivered rural primary care since the 1980s; Casa Pueblo ran its solar systems for 18 years before Hurricane Maria (Board 1).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Vernacular Domain</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Learning Webs</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-violet-950 block">Consent-Based Registries</strong><p class="text-slate-700 leading-relaxed">Who depends on powered medical devices, which pharmacies hold stock, where volunteers are: built with consent and privacy limits before the crisis.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Pre-Stack Readiness</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Shadow-Profile Leakage</span></div></div>
+              <div class="bg-white rounded-xl p-3 border border-violet-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-violet-950 block">Failover, Procurement &amp; Comms Drills</strong><p class="text-slate-700 leading-relaxed">Annual drills of switches to open stacks and backup communications. Lesson: the Dec 2020 Nashville bombing of an AT&amp;T facility disrupted 911 service across a multistate region (<a href="https://www.apcointl.org/psc/nashville-christmas-bombing-lessons-learned/" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">APCO</a>); Metro Nashville 911 has since added backups (<a href="https://www.wsmv.com/2025/12/20/nashville-911-center-adds-backup-systems-after-2020-christmas-day-bombing-knocked-out-service/?outputType=amp" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">WSMV, Dec 2025</a>).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Pre-Stack Readiness</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-violet-950 block">Peacetime Compacts &amp; Rail Coalitions</strong><p class="text-slate-700 leading-relaxed">Mutual-aid compacts between cities; plurilateral payment links on published standards, where each member runs its own rail rather than routing through one country's system.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Plurilateral Interoperability Link</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Weaponized Interdependence / Geo-Economic Chokepoint</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-violet-950 block">Agentic-Tool Drill Rule</strong><p class="text-slate-700 leading-relaxed">AI or agentic tools used during a window must be approved and drilled beforehand, with the human and offline path running alongside. Nothing new is introduced mid-crisis.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Shock-Doctrine Symmetry</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Radical Monopoly</span></div></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border-2 border-cyan-200 bg-cyan-50/40 overflow-hidden">
+            <div class="bg-cyan-700 text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold tracking-wide">LAYER 1 — TECHNICAL &amp; CRYPTOGRAPHIC STACK</h3>
+              <span class="text-[11px] bg-cyan-900/70 px-2 py-0.5 rounded font-medium">Cybersecurity Audit · Security by Design</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-cyan-950 block">Privacy-Preserving Analytics</strong><p class="text-slate-700 leading-relaxed">Zero-knowledge proofs and differential privacy limit what leaves the vault. They cannot stop leakage from outside telemetry, so pair them with data-broker limits (Layer 3).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Shadow-Profile Leakage</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-cyan-950 block">Offline Tokens &amp; Cash Parity</strong><p class="text-slate-700 leading-relaxed">Supporting unhoused, elderly and grid-down transactions at equal standing, without exclusion.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Offline Resilience Parity</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-cyan-950 block">Multi-Party Custody &amp; Deterministic Code</strong><p class="text-slate-700 leading-relaxed">Auditable disbursement that no single official, vendor or operator can redirect alone.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Cryptographic Separation of Powers</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-cyan-950 block">Signed Commands &amp; Bus Isolation</strong><p class="text-slate-700 leading-relaxed">Signed, logged safety-critical commands let repair stay open without opening the control bus. Weigh manufacturer security objections on their evidence.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Diagnostic Attack Surface</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Disabling Professions</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-cyan-950 block">Shared Patching &amp; Provenance Registries</strong><p class="text-slate-700 leading-relaxed">Municipal CERT consortia defending open AI weights against poisoning.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Diagnostic Attack Surface</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-cyan-950 block">Federated, Non-Custodial Protocols</strong><p class="text-slate-700 leading-relaxed">No central point whose failure, DDoS or surveillance takes everyone down.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Weaponized Interdependence / Geo-Economic Chokepoint</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-cyan-950 block">Portability Bundle</strong><p class="text-slate-700 leading-relaxed">Data, identity and payment links exportable on published standards, so people and cities can leave a provider without losing their livelihood.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Digital Serf-Exit Protocol</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-cyan-950 block">Override &amp; Provenance Logs for AI</strong><p class="text-slate-700 leading-relaxed">Every AI-assisted decision records the model, version and inputs, and names the person who can reverse it.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Human Path Guarantee</span></div></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/40 overflow-hidden">
+            <div class="bg-emerald-700 text-white px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold tracking-wide">FOUNDATION — PHYSICAL &amp; CIVIL INFRASTRUCTURE LAYER</h3>
+              <span class="text-[11px] bg-emerald-900/70 px-2 py-0.5 rounded font-medium">Civil Eng. Audit · Hardware &amp; Ecology</span>
+            </div>
+            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-xl p-3 border border-emerald-100 shadow-xs flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-700">In force / observed</span></div><strong class="text-emerald-950 block">Islandable Microgrids &amp; Storage</strong><p class="text-slate-700 leading-relaxed">Keeping rails, clinics and nodes live during grid failure. In operation: Adjuntas microgrids run by ACESA (Board 1).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Offline Resilience Parity</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Vernacular Domain</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-emerald-950 block">Diverse Fiber &amp; Domestic IXPs</strong><p class="text-slate-700 leading-relaxed">Ending boomerang routing and single-cable exposure. IXmaps researchers estimated about 25% of Canadian domestic traffic crossed the US (<a href="https://www.internetsociety.org/publications/ietf-journal-november-2014/experts-say-economics-and-politics-hamper-efficient-routing-internet-data" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">IXmaps / IETF Journal, 2014</a>); re-measure before citing.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Boomerang Routing</span><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Digital Sovereignty</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">Revised</span></div><strong class="text-emerald-950 block">Water Disclosure &amp; Closed-Loop Cooling</strong><p class="text-slate-700 leading-relaxed">Metered, published water and power use where drought and data-centre growth coincide. Whether data centres drive local shortages is contested; the disclosure gap is not.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Watershed Rent</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span></div><strong class="text-emerald-950 block">Edge-Caching &amp; Hardware Redundancy</strong><p class="text-slate-700 leading-relaxed">Local resilience for rural health clinics and payment continuity.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Offline Resilience Parity</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-emerald-950 block">Diverse Emergency-Comms Paths</strong><p class="text-slate-700 leading-relaxed">Generators, batteries and copper or radio fallbacks protected from the hazard itself. In Nashville, backup power failed after firefighting water froze (<a href="https://www.apcointl.org/psc/nashville-christmas-bombing-lessons-learned/" target="_blank" rel="noopener" class="underline decoration-dotted hover:text-slate-900">APCO</a>).</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Pre-Stack Readiness</span></div></div>
+              <div class="card-dashed rounded-xl p-3 flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold text-slate-500">Proposal</span><span class="ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">New in v2.1</span></div><strong class="text-emerald-950 block">Physical Records &amp; Stock</strong><p class="text-slate-700 leading-relaxed">Paper records, offline copies and stock positioned where they will be needed when screens go dark.</p><div class="flex flex-wrap gap-1 pt-1 mt-auto"><span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium">Offline Resilience Parity</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Readiness Matrix (revised scale) -->
+        <div class="mt-8 pt-6 border-t border-slate-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Illustrative Pre-Stack Readiness Matrix</h3>
+              <p class="text-xs text-slate-600 max-w-3xl"><em>Assessor's judgment, not a finding.</em> Levels: Absent &rarr; Drafted (on paper) &rarr; Adopted (in force, funded or signed) &rarr; Tested (exercised in a drill or real event, with a report). Click a cell to stress-test; any real change should cite evidence.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-400">Tested: <span id="countTested">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300">Adopted: <span id="countAdopted">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-300">Drafted: <span id="countDrafted">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-300">Absent: <span id="countAbsent">0</span></span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-300">Unknown: <span id="countUnknown">0</span></span>
+            </div>
+          </div>
+
+          <div class="board-scroll overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full min-w-[720px] text-left text-xs">
+              <thead class="bg-slate-100 text-slate-700 uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 font-bold">Mechanism (Board 2)</th>
+                  <th class="px-4 py-3 font-bold text-center">Legal</th>
+                  <th class="px-4 py-3 font-bold text-center">Procedural</th>
+                  <th class="px-4 py-3 font-bold text-center">Technical</th>
+                  <th class="px-4 py-3 font-bold text-center">Physical</th>
+                </tr>
+              </thead>
+              <tbody id="readinessMatrixBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">No cell is marked Tested because no drill or event report has been cited. To score a real programme, use the 26-indicator scorecard in the <a class="underline" href="https://github.com/specialtyconsultants/convivial-crisis-windows" target="_blank" rel="noopener">ccw SDK</a> (<code>ccw assess</code>).</p>
+        </div>
+
+        <!-- Revision notes -->
+        <details class="mt-6 rounded-xl border border-amber-200 bg-amber-50/60 p-4 text-xs text-slate-700">
+          <summary class="cursor-pointer font-bold text-amber-900 uppercase tracking-wider text-[11px]">What changed in v2.1 and why</summary>
+          <ul class="mt-3 space-y-2 leading-relaxed list-disc pl-5">
+            <li><strong class="text-slate-900">Readiness now means tested.</strong> The matrix uses five levels (Unknown, Absent, Drafted, Adopted, Tested). v2.0's “Pre-Built” became Adopted and “Partial” became Drafted; no cell is marked Tested because no drill report was cited.</li>
+<li><strong class="text-slate-900">Every card says whether it is in force or a proposal.</strong> v2.0 drew every card solid, against the suite's own legend. Proposals are now dashed, and in-force cards name an example and a source.</li>
+<li><strong class="text-slate-900">Seven missing pre-stack items added.</strong> Objective-trigger statutes with sunsets, a human path guarantee, data-broker limits, a trained local cadre, consent-based registries, an agentic-tool drill rule, diverse emergency-comms paths (plus portability, override logs and physical stock).</li>
+<li><strong class="text-slate-900">Querétaro claim corrected.</strong> “Preventing Querétaro-style aquifer depletion” implied data centres caused the depletion, which local officials and firms dispute. The board now cites the documented gap: data centres in industrial parks are exempt from environmental-impact reports.</li>
+<li><strong class="text-slate-900">Cryptography no longer oversold.</strong> Zero-knowledge proofs and differential privacy protect data inside the vault; shadow-profile leakage happens outside it. A legal card (data-broker limits) now carries that load.</li>
+<li><strong class="text-slate-900">Repair framed on evidence.</strong> “Preventing ransomware on open right-to-repair” implied repair causes ransomware. Signed commands are now presented as what lets repair stay open safely.</li>
+<li><strong class="text-slate-900">Real municipal models added.</strong> Cincinnati's railway trust (statutory firewall and recurring O&amp;M) and Indianapolis's public-charitable-trust utilities (fiduciary charter), each sourced.</li>
+<li><strong class="text-slate-900">Checked and kept.</strong> USMCA Art. 19.4(2) does exclude subsidies and grants; the US declined to renew USMCA on 1 July 2026, triggering annual reviews. The boomerang-routing figure is dated (2014–15 IXmaps research) and is now labelled as such.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BOARD 5: INTERACTIVE GLOSSARY                                       -->
+      <!-- =================================================================== -->
+      <section id="board-5" class="board-section hidden bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7">
+        <div class="pb-5 border-b border-slate-200">
+          <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-slate-900 text-white mb-2">BOARD 5</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">5 · Interactive Glossary (IR · Economics · Illich · New Terms)</h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-4xl">
+            Unified vocabulary bridging International Relations, Political Economy, Ivan Illich's convivial theory, and emerging terms coined or synthesized in this peer-reviewed revision.
+          </p>
+        </div>
+
+        <!-- Search + Category Filter Pills -->
+        <div class="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="glossarySearch" type="text" placeholder="Search terms, definitions, or countries..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+          <div id="glossaryFilters" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Glossary Card Grid -->
+        <div id="glossaryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6"></div>
+        <p id="glossaryEmpty" class="hidden text-center text-sm text-slate-500 py-10">No glossary entries match your current search.</p>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="bg-white/90 border border-slate-200 rounded-xl px-5 py-3.5 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <strong class="text-slate-800">Factual Snapshot Date: December 2026.</strong>
+          Solid cards represent observed / in-force statutes, rulings, and precedents; hollow dashed boxes mark proposals, hypotheses, or pairings to test.
+        </div>
+        <div class="text-slate-500 whitespace-nowrap">v2.1 · Single-file responsive whiteboard suite</div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS
+    // =========================================================================
+
+    const arrowSvg = `
+      <div class="flex items-center justify-center text-slate-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="12" x2="20" y2="12"></line>
+          <polyline points="14 6 20 12 14 18"></polyline>
+        </svg>
+      </div>`;
+
+    const board1Data = [
+      {
+        trigger: "1. Grid failure",
+        before: "Casa Pueblo installs solar panels (1999, 18 yrs pre-storm)",
+        window: "Hurricane Maria (2017) knocks out 80% of Puerto Rico's grid; Casa Pueblo powers neighbors' respirators",
+        after: "14 merchants form ACESA, nonprofit utility running Adjuntas microgrids",
+        afterType: "held",
+        afterLabel: "HELD",
+        paired: "Edge Compute & Offline Resilience Nodes"
+      },
+      {
+        trigger: "2. Food / supply shock",
+        before: "Land, seed, know-how, zoning allowing shared plots & open schematics",
+        window: "WWII Victory Gardens (~20M gardens); farm equipment repair bottlenecks",
+        after: "Post-war shared plots gave way to private suburban yards",
+        afterType: "faded",
+        afterLabel: "FADED",
+        paired: "Right to Repair (FTC–Deere 2026)"
+      },
+      {
+        trigger: "3. School closures / knowledge lock-in",
+        before: "Illich's learning webs: skill exchanges, peer matching, open reference libraries",
+        window: "2020: homeschooling households double (5.4% → 11%; 5× Black families) [Own row · zero overlap]",
+        after: "Did learning networks outlast school reopening?",
+        afterType: "unknown",
+        afterLabel: "UNKNOWN",
+        paired: "Collective Licensing (Anthropic $1.5B, 2026)"
+      },
+      {
+        trigger: "4. Privatization / resource extraction",
+        before: "Neighborhood water committees already run local systems; legal trusts pre-established",
+        window: "Cochabamba (2000) water privatization reversed after protests & strike (cf. Querétaro aquifer stress)",
+        after: "By 2019 water commons lost ground to formal institutions (O&M deficit)",
+        afterType: "faded",
+        afterLabel: "FADED",
+        paired: "Data Co-ops (MIDATA, Switzerland)"
+      },
+      {
+        trigger: "5. Network gap / censorship",
+        before: "Mesh radios, open network license, volunteers (from 2004)",
+        window: "Commercial providers skip rural Catalonia; or platform news bans (Canada 2025 election)",
+        after: "Guifi.net >37,000 nodes; access framed as human right",
+        afterType: "held",
+        afterLabel: "HELD",
+        paired: "Public AI Utility (Apertus; CA $700M fund)"
+      },
+      {
+        trigger: "6. Financial / bank shock",
+        before: "Public instant-payment rails designed by central bank prior to crisis",
+        window: "Bank failures, fee extraction, or currency instability",
+        after: "Brazil Pix: 55.2% of 79.7B payments (H1 2026); faces USTR 25% tariff",
+        afterType: "contested",
+        afterLabel: "HELD / CONTESTED",
+        paired: "Public Payment Rails (Pix / Pix–TIPS link)"
+      },
+      {
+        trigger: "7. AI displacement / concentration",
+        before: "Open public model Apertus, MIDATA, FTC–Deere settlement",
+        window: "Possible AI-driven job loss or acute platform concentration",
+        after: "Sovereign AI fund, co-ops, public AI utilities (unproven at scale)",
+        afterType: "hypothesis",
+        afterLabel: "HYPOTHESIS",
+        paired: "Sovereign AI Fund ($7T proposal)",
+        windowDashed: true
+      }
+    ];
+
+    const board2Data = [
+      {
+        asset: "Health data",
+        holder: "Data co-op — In force: MIDATA (Switzerland, since 2015); member-governed, surplus reinvested",
+        gain: "Healthcare & medical research: pooled consented patient data; members choose studies.",
+        cyber: "Shadow-profile leakage & re-ID risk on exports.",
+        hhs: "Micro-consent fatigue drops low-income participation.",
+        civil: "Ongoing curation & clinical data pipeline O&M."
+      },
+      {
+        asset: "Compute & models",
+        holder: "Public AI utility — In force: Apertus (EPFL/ETH/CSCS open model, 8B/70B; v1.5)",
+        gain: "Universities, startups, local gov, non-English markets: adapt/inspect weights without platform rent.",
+        cyber: "Municipalities must patch weights & block data poisoning.",
+        hhs: "Access parity for non-English & under-resourced clinics.",
+        civil: "High power/cooling demand; needs islandable grid & refresh budget."
+      },
+      {
+        asset: "Creative work (training)",
+        holder: "Collective licensing — Precedent: Anthropic $1.5B settlement (~$3,000/book; final approval Jul 21, 2026)",
+        gain: "Publishing, music, journalism: per-work royalties akin to streaming label pools.",
+        cyber: "Provenance watermarking & scraping enforcement.",
+        hhs: "Counteracts info-ecosystem collapse / trusted health comms.",
+        civil: "Requires permanent registry & royalty-distribution O&M."
+      },
+      {
+        asset: "App distribution",
+        holder: "Interoperability rules — In force: EU Digital Markets Act (5% alt-store fee vs 26% in-app)",
+        gain: "App devs, game studios, small retailers (caveat: Apple-funded study claims big devs kept savings).",
+        cyber: "Third-party store vetting & signing hygiene.",
+        hhs: "Accessible assistive/medical apps outside walled gardens.",
+        civil: "Continuous regulatory enforcement & compliance staff."
+      },
+      {
+        asset: "Machine software",
+        holder: "Right to repair — In force: FTC–Deere settlement (2026), open repair/diagnostic tools",
+        gain: "Farmers & independent mechanics: fix tractors locally without dealer lock-in.",
+        cyber: "Vehicle CAN/control buses need cryptographic signing against ransomware.",
+        hhs: "Protects rural livelihoods & food supply stability.",
+        civil: "Sustains physical agricultural equipment lifecycle."
+      },
+      {
+        asset: "AI company profits",
+        proposal: true,
+        holder: "Sovereign AI fund — Proposed: Sanders bill (50% big AI equity; ~$1,000/yr per person; $7T scale)",
+        gain: "Local economies & households: universal dividend spent locally (Alaska 1982 model).",
+        cyber: "Multi-party crypto custody & deterministic disbursement code.",
+        hhs: "Shock absorber against structural job displacement.",
+        civil: "Statutory firewall protecting principal from political raids."
+      },
+      {
+        asset: "Payments",
+        holder: "Public payment rails — In force: Brazil Pix (Central Bank, 2020; free for individuals)",
+        gain: "Small merchants, street vendors, unbanked: zero 2–5% card fees; 55.2% of 79.7B H1 2026 txns (~44B).",
+        cyber: "Single point of failure (DDoS/surveillance); needs offline crypto tokens.",
+        hhs: "Cashless shift risks excluding unhoused/elderly without offline cards.",
+        civil: "Dependent on grid, telecom, and banking settlement uptime."
+      }
+    ];
+
+    const countriesData = [
+      {
+        name: "Canada",
+        accent: "border-t-4 border-t-rose-600",
+        tag: "USMCA Ch. 19 · Boomerang Routing",
+        global: "USMCA Chapter 19 bars forced data localization & mandatory source-code disclosure; US declined renewal July 1, 2026 → annual joint review leverage (Art. 34.7.4). Repeal of Digital Services Tax (Royal Assent Mar 26, 2026) under trade pressure. Infrastructure dependency (“boomerang routing”): >80% of non-US international traffic & >25% of purely domestic traffic traverses US infrastructure (2 transatlantic cables, 0 trans-Pacific), losing domestic constitutional protections / exposing data to NSA Upstream collection (sources: CIGI / IXmaps).",
+        domestic: "Near-total US platform dominance (Facebook 82%, YouTube 73%, Instagram 63% adult reach; Netflix 70% vs Crave 23%). Meta's Online News Act (Bill C-18) news ban suppressed neutral reporting & fact-checks during the 2025 federal election while non-news hyper-partisan outlets bypassed restrictions. Apple, Amazon & Spotify court challenges against CRTC's 5% streaming fund contribution.",
+        counter: "$700M AI Compute Access Fund expansion (Nov 26, 2026) targeting sovereign compute (subsidies carved out under USMCA Art. 19.4.2). Bill C-34 (Safe Social Media Act) in House Heritage Committee review (Nov–Dec 2026)."
+      },
+      {
+        name: "Mexico",
+        accent: "border-t-4 border-t-amber-600",
+        tag: "Querétaro Drought · 2025 Labor Reform",
+        global: "USMCA Ch. 19 locks free cross-border data flows across >$250B/yr North American digital trade while annual review cycle creates bargaining asymmetry. Nearshoring positions Mexico as a low-cost physical host for foreign hyperscale compute without domestic ownership of cloud IP or foundation models.",
+        domestic: "Acute physical-layer extraction in Querétaro (“data center hub”): 17 of 18 municipalities in drought; local farmers report ~50% yield declines over 10 yrs (1.6°C hotter, 40% less rainfall in 2022 corridor). ~20 permits issued in Colón/El Marqués (max ~250 MW vs Querétaro capital's ~2 GW load); industry forecasts 100 centers by 2030. Zero dedicated national water/energy data-center legislation. Algorithmic subordination & opaque pricing in gig delivery/ride-hailing.",
+        counter: "Digital Platform Workers Labor Reform (signed Dec 24, 2024; effective June 22, 2025) grants employee rights, IMSS social security, severance, profit-sharing, National Housing Fund, data privacy & deactivation appeals (earning ≥1 CDMX min wage net, $8,364 MXN 2025 baseline; vehicle exclusion factors up to 60%). Below-threshold workers still get IMSS occupational-risk cover. Penalties: 250–25,000 UMAs. Aug 2026: President Sheinbaum states Mexico “should not be a data center for other places” due to water/energy strain."
+      },
+      {
+        name: "Brazil",
+        accent: "border-t-4 border-t-emerald-600",
+        tag: "Pix Rail · USTR 25% Tariff",
+        global: "Weaponized trade retaliation against public digital infrastructure — USTR Section 301 final action (July 15, 2026) imposes 25% tariff (HTSUS 9903.05.01, eff. July 22, 2026) citing digital trade rules among 6 complaints (alongside IP, preferential tariffs, anti-corruption, ethanol, deforestation; exempting beef, coffee, OJ, aircraft, pharma). External cloud hosting reliance exposes public-sector data to extraterritorial rules.",
+        domestic: "Foreign platform monopolies resist democratic court orders, amplify far-right radicalization & disinformation, widen structural inequality, and bypass national accountability. High concentration of ad/app tolls extracted out of local commerce (historically 2–5% card fees).",
+        counter: "Pix public payment rail (Central Bank, 2020) carries 55.2% of 79.7B payments in H1 2026 (~44B txns, +19.4% YoY; 9.5M Pix Automático; Pix–TIPS Europe link reported Dec 2026). Marco Civil Decree 12,975 (May 20, 2026) + STF Article 19 ruling presuming platform liability for unlawful paid ads (appeals noted Jun 2026). Pending AI bill PL 2338/2023."
+      }
+    ];
+
+    const matrixMechanisms = [
+      { name: "Health Data Co-op (MIDATA)", basis: "Swiss co-op in force since 2015; consent tiers and O&M not assessed here.", states: ["adopted", "drafted", "drafted", "unknown"] },
+      { name: "Public AI Utility (Apertus)", basis: "Open model released; no islandable power or refresh budget identified.", states: ["drafted", "drafted", "adopted", "absent"] },
+      { name: "Collective Licensing ($1.5B)", basis: "Settlement precedent, not a standing registry or distribution body.", states: ["drafted", "absent", "drafted", "unknown"] },
+      { name: "Interoperability Rules (DMA)", basis: "EU law in force; enforcement capacity varies by member state.", states: ["adopted", "drafted", "drafted", "unknown"] },
+      { name: "Right to Repair (FTC–Deere)", basis: "Settlement in force; signed-command standards not yet specified.", states: ["adopted", "drafted", "absent", "adopted"] },
+      { name: "Sovereign AI Fund (proposal)", basis: "Proposal only; nothing adopted in any layer.", states: ["absent", "absent", "absent", "unknown"] },
+      { name: "Public Payment Rails (Pix)", basis: "Central-bank rail in force; offline mode and islandable settlement not confirmed.", states: ["adopted", "adopted", "drafted", "drafted"] }
+    ];
+
+    const glossaryData = [
+      // IR & TRADE (10)
+      { term: "Digital Sovereignty", cat: "IR & Trade", origin: "IR / Policy", def: "State capacity to govern data, infrastructure, and digital norms within its territorial borders.", where: "Boards 3, 4" },
+      { term: "Weaponized Interdependence / Geo-Economic Chokepoint", cat: "IR & Trade", origin: "Farrell & Newman (2019)", def: "Leveraging central hubs in global networks—payments, cables, trade—to coerce rivals; e.g., USTR tariff threat.", where: "Boards 2, 3" },
+      { term: "Section 301 Action", cat: "IR & Trade", origin: "US Trade Act of 1974", def: "Authority to impose retaliatory tariffs on foreign practices deemed unfair; e.g., 25% tariff on Brazil eff. July 22, 2026.", where: "Boards 2, 3" },
+      { term: "Data Localization", cat: "IR & Trade", origin: "Trade Law", def: "Laws requiring data to be stored or processed domestically; barred by default under USMCA Ch. 19.", where: "Boards 3, 4" },
+      { term: "Boomerang Routing", cat: "IR & Trade", origin: "CIGI / IXmaps", def: "Domestic internet traffic routed through a foreign country's cables/IXPs, losing home constitutional protections (>25% of domestic Canadian traffic via US).", where: "Board 3 (CA)" },
+      { term: "Extraterritorial Jurisdiction", cat: "IR & Trade", origin: "International Law", def: "Application of one state's laws or surveillance authorities to data or firms residing abroad.", where: "Board 3" },
+      { term: "USMCA Chapter 19 & Article 34.7.4", cat: "IR & Trade", origin: "North American Trade", def: "Digital trade chapter protecting free data flow & source code; Art. 34.7.4 triggers annual joint review after US non-renewal July 1, 2026.", where: "Board 3 (CA/MX)" },
+      { term: "Digital Colonialism", cat: "IR & Trade", origin: "Kwet / Pol-Econ", def: "Structural extraction of data, rents, and physical energy/water from Global South nations by foreign core tech powers.", where: "Board 3" },
+      { term: "Plurilateral Interoperability Link", cat: "IR & Trade", origin: "Monetary Diplomacy", def: "Bilateral/regional tying of sovereign public rails—e.g., Brazil Pix–Europe TIPS link—reducing isolation and tariff vulnerability.", where: "Boards 3, 4" },
+      { term: "Regulatory Retaliation", cat: "IR & Trade", origin: "Geo-Economics", def: "Cross-sector economic or trade penalties imposed to reverse sovereign digital laws; e.g., tariffs or treaty non-renewal.", where: "Boards 2, 3" },
+
+      // ECONOMICS & POL-ECON (10)
+      { term: "Technofeudalism", cat: "Economics & Pol-Econ", origin: "Durand 2020; Varoufakis 2024", def: "Hypothesis that digital platforms supersede competitive markets with quasi-feudal fiefdoms extracting rent rather than profit.", where: "Boards 2, 3" },
+      { term: "Cloud Capital", cat: "Economics & Pol-Econ", origin: "Varoufakis", def: "Algorithmic/networked capital assets—platforms, recommender engines, data flywheels—that command users and suppliers.", where: "Board 2" },
+      { term: "Cloud Rent", cat: "Economics & Pol-Econ", origin: "Varoufakis", def: "Ongoing tribute/toll paid for access to digital ecosystems—26% app fees, 2–5% card fees, ad auctions, data surrender—instead of value-added profit.", where: "Boards 2, 3" },
+      { term: "Rentier Capitalism", cat: "Economics & Pol-Econ", origin: "Global South / Marxist Critique", def: "Critique framing Big Tech dominance as hyper-concentrated capitalist accumulation via structural dependence rather than medieval feudalism.", where: "Board 3" },
+      { term: "Extra-Economic Coercion", cat: "Economics & Pol-Econ", origin: "Historical Materialism", def: "Direct political/legal/military compulsion characteristic of historical feudalism, contrasted with wage/market dependence under capitalism.", where: "Board 3" },
+      { term: "Monopsony / Platform Gatekeeping", cat: "Economics & Pol-Econ", origin: "Industrial Org.", def: "Single buyer or intermediary controlling access between producers/workers and end consumers.", where: "Boards 2, 3" },
+      { term: "Network Effects & Lock-In", cat: "Economics & Pol-Econ", origin: "Economics", def: "Value rises with user count, raising switching costs until rivals become unviable even with superior design.", where: "Boards 1, 2" },
+      { term: "Sovereign Wealth Fund / Universal Dividend", cat: "Economics & Pol-Econ", origin: "Public Finance", def: "Publicly owned equity pool paying unconditional annual household returns; Alaska 1982 model vs. proposed $7T AI fund.", where: "Boards 1, 2" },
+      { term: "Operations & Maintenance (O&M) Deficit", cat: "Economics & Pol-Econ", origin: "Civil Eng. / Fiscal", def: "Chronic gap between one-off capital/settlement launch funds and recurring lifecycle budgets needed to sustain infrastructure.", where: "Boards 1, 2, 4" },
+      { term: "Algorithmic Management / Governmentality", cat: "Economics & Pol-Econ", origin: "Labor / STS", def: "Opaque software scoring, pricing, and discipline governing gig workers or civic behavior without transparent human appeal.", where: "Board 3 (MX)" },
+
+      // IVAN ILLICH (9)
+      { term: "Conviviality", cat: "Ivan Illich", origin: "Tools for Conviviality (1973)", def: "Society where tools remain subordinate to democratic human agency and creative autonomy.", where: "Board 1" },
+      { term: "Convivial Tool", cat: "Ivan Illich", origin: "Illich (1973)", def: "Instrument anyone can use, modify, repair, or ignore without coercive dependence on a distant technocracy; cf. Guifi.net, right to repair.", where: "Boards 1, 2" },
+      { term: "Radical Monopoly", cat: "Ivan Illich", origin: "Illich (1973)", def: "When a dominant industrial system crowds out non-industrial self-reliance—forcing everyone to buy cars, credentials, or proprietary apps simply to participate.", where: "Boards 2, 3" },
+      { term: "Counterproductivity / Second Watershed", cat: "Ivan Illich", origin: "Illich (1973)", def: "Threshold past which an institution's further growth degrades the very goal it was built to serve—e.g., traffic creating congestion, surveillance eroding trust.", where: "Board 1" },
+      { term: "Learning Webs", cat: "Ivan Illich", origin: "Deschooling Society (1971)", def: "Decentralized skill exchanges, peer-matching networks, reference services, and educators-at-large.", where: "Board 1 (Row 3)" },
+      { term: "Vernacular Domain", cat: "Ivan Illich", origin: "Illich (1981)", def: "Everyday unpaid, locally rooted life—care, mutual aid, shared food growing—outside commercialized market transactions.", where: "Board 1" },
+      { term: "Shadow Work", cat: "Ivan Illich", origin: "Illich (1981)", def: "Unpaid invisible labor required to keep industrial/digital systems functioning, such as endless troubleshooting, CAPTCHAs, or self-checkout compliance.", where: "Board 2" },
+      { term: "Disabling Professions", cat: "Ivan Illich", origin: "Illich (1977)", def: "Credentialed monopolies that strip citizens of the legal or practical right to heal, teach, or repair for themselves.", where: "Board 2" },
+      { term: "Manipulative vs. Convivial Institutions", cat: "Ivan Illich", origin: "Illich (1971)", def: "Top-down hierarchies that manufacture standardized clients/addiction vs. open frameworks enabling self-directed cooperation.", where: "Boards 1, 2" },
+
+      // NEW / SYNTHESIZED TERMS (14)
+      { term: "Pre-Stack Readiness", cat: "New / Synthesized", origin: "New / Framework Term", def: "Having legal charters, O&M budgets, cryptographic protocols, and physical backups operational before a crisis window opens.", where: "Board 4" },
+      { term: "Crisis-Window Capture", cat: "New / Synthesized", origin: "New / Framework Term", def: "When shocks either unlock lasting convivial commons or allow incumbents/states to entrench extraction while publics are disoriented.", where: "Board 1" },
+      { term: "Shock-Doctrine Symmetry", cat: "New / Synthesized", origin: "New / Framework Term", def: "Recognition that Klein's warning applies to well-meaning reformers too: acute trauma undermines authentic informed consent.", where: "Board 1 (Guardrail)" },
+      { term: "Consent Fatigue / Participatory Burnout", cat: "New / Synthesized", origin: "New / Framework Term", def: "Equity-skewed attrition when granular per-study approvals or unpaid civic volunteerism exhaust time-poor households.", where: "Boards 2, 4" },
+      { term: "Shadow-Profile Leakage", cat: "New / Synthesized", origin: "New / Framework Term", def: "Re-identification and cohort reconstruction by data brokers using external telemetry even when primary vaults sit inside data co-ops.", where: "Boards 2, 4" },
+      { term: "Cryptographic Separation of Powers", cat: "New / Synthesized", origin: "New / Framework Term", def: "Enforcing governance neutrality via multi-party custody, deterministic code rules, and audited ledgers alongside statutory law.", where: "Boards 2, 4" },
+      { term: "Offline Resilience Parity", cat: "New / Synthesized", origin: "New / Framework Term", def: "Engineering public payment/AI systems with offline tokens or physical fallbacks so unhoused, elderly, and grid-down citizens are never locked out.", where: "Boards 2, 4" },
+      { term: "Watershed Rent", cat: "New / Synthesized", origin: "New / Framework Term", def: "Ecological extraction cost—aquifer depletion, drought stress, grid overload—unpriced when foreign hyperscalers build compute in arid regions like Querétaro.", where: "Board 3 (MX)" },
+      { term: "Diagnostic Attack Surface", cat: "New / Synthesized", origin: "New / Framework Term", def: "Expanded cybersecurity risk created when safety-critical machine control buses are opened for right-to-repair without cryptographic signing.", where: "Boards 2, 4" },
+      { term: "Maintenance Commons", cat: "New / Synthesized", origin: "New / Framework Term", def: "Institutional design tying co-op membership to recurring utility and funded, rotating citizen juries to survive post-crisis apathy.", where: "Boards 2, 4" },
+      { term: "Digital Serf-Exit Protocol", cat: "New / Synthesized", origin: "New / Framework Term", def: "Interoperable data/identity/payment portability bundle allowing individuals or cities to leave proprietary fiefdoms without losing livelihoods.", where: "Board 4" },
+      { term: "Human Path Guarantee", cat: "New / Synthesized", origin: "New / Framework Term, after Illich (1973)", def: "Legal rule that no right, benefit, appeal or medical decision is reachable only through an automated or AI system; Illich's recovery of legal procedure applied to automation.", where: "Board 4" },
+      { term: "Objective-Trigger Statute", cat: "New / Synthesized", origin: "New / Framework Term", def: "Emergency law that switches on when a published indicator crosses a set line and expires on a fixed date, so authority is not improvised mid-crisis.", where: "Board 4" },
+      { term: "Readiness Level (Absent → Tested)", cat: "New / Synthesized", origin: "New / Framework Term", def: "Four-step scale for pre-stack items: absent, drafted, adopted (in force, funded or signed), tested (exercised in a drill or real event, with a report).", where: "Board 4" }
+    ];
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+
+    function renderBoard1() {
+      const container = document.getElementById("board1Rows");
+      container.innerHTML = board1Data.map(row => {
+        let afterClasses = "bg-emerald-50 border-emerald-300 text-emerald-950";
+        let badgeClasses = "bg-emerald-600 text-white";
+        if (row.afterType === "faded") {
+          afterClasses = "bg-orange-50 border-orange-300 text-orange-950";
+          badgeClasses = "bg-orange-600 text-white";
+        } else if (row.afterType === "unknown" || row.afterType === "hypothesis") {
+          afterClasses = "card-dashed text-slate-800";
+          badgeClasses = "bg-slate-700 text-white";
+        } else if (row.afterType === "contested") {
+          afterClasses = "bg-gradient-to-br from-emerald-50 to-amber-50 border-amber-400 text-slate-900";
+          badgeClasses = "bg-amber-600 text-white";
+        }
+
+        const windowClass = row.windowDashed
+          ? "card-dashed text-slate-800"
+          : "bg-slate-50 border border-slate-200 text-slate-800";
+
+        return `
+          <div class="grid grid-cols-[175px_24px_1fr_24px_1fr_24px_1fr_24px_210px] items-stretch gap-1">
+            <div class="rounded-xl bg-slate-900 text-white p-3 text-xs font-bold flex items-center leading-snug shadow-xs">
+              ${row.trigger}
+            </div>
+            ${arrowSvg}
+            <div class="rounded-xl bg-white border border-slate-300 p-3 text-xs text-slate-800 leading-snug shadow-xs flex items-center">
+              ${row.before}
+            </div>
+            ${arrowSvg}
+            <div class="rounded-xl ${windowClass} p-3 text-xs leading-snug shadow-xs flex items-center">
+              ${row.window}
+            </div>
+            ${arrowSvg}
+            <div class="rounded-xl border ${afterClasses} p-3 text-xs leading-snug shadow-xs flex flex-col justify-center gap-1.5">
+              <span class="inline-block self-start px-1.5 py-0.5 rounded text-[9px] font-bold tracking-wider ${badgeClasses}">${row.afterLabel}</span>
+              <span>${row.after}</span>
+            </div>
+            ${arrowSvg}
+            <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-xs font-semibold text-indigo-900 leading-snug flex items-center shadow-xs">
+              ${row.paired}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderBoard2(auditFilter = "all") {
+      const container = document.getElementById("board2Rows");
+      const showStrip = auditFilter !== "hide";
+
+      document.querySelectorAll(".audit-header-col").forEach(el => {
+        el.style.display = showStrip ? "block" : "none";
+      });
+
+      const gridCols = showStrip
+        ? "grid-cols-[160px_24px_260px_24px_1fr_310px]"
+        : "grid-cols-[160px_24px_260px_24px_1fr]";
+
+      container.innerHTML = board2Data.map(row => {
+        const holderStyle = row.proposal
+          ? "card-dashed text-slate-900"
+          : "bg-slate-50 border border-slate-300 text-slate-900";
+
+        const badge = row.proposal
+          ? `<span class="inline-block mb-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-700 text-white uppercase">Proposal</span>`
+          : "";
+
+        let auditHtml = "";
+        if (showStrip) {
+          const itemClass = (type, activeBg) => {
+            const dim = auditFilter !== "all" && auditFilter !== type ? "opacity-30" : "";
+            return `px-2 py-1 rounded border text-[11px] leading-tight ${activeBg} ${dim}`;
+          };
+          auditHtml = `
+            <div class="pl-2 flex flex-col gap-1 justify-center">
+              <div class="${itemClass("cyber", "bg-cyan-50 border-cyan-200 text-cyan-950")}"><strong>Cyber:</strong> ${row.cyber}</div>
+              <div class="${itemClass("hhs", "bg-violet-50 border-violet-200 text-violet-950")}"><strong>HHS:</strong> ${row.hhs}</div>
+              <div class="${itemClass("civil", "bg-amber-50 border-amber-200 text-amber-950")}"><strong>Civil:</strong> ${row.civil}</div>
+            </div>`;
+        }
+
+        return `
+          <div class="grid ${gridCols} items-stretch gap-1">
+            <div class="rounded-xl bg-slate-900 text-white p-3 text-xs font-bold flex items-center leading-snug shadow-xs">
+              ${row.asset}
+            </div>
+            ${arrowSvg}
+            <div class="rounded-xl ${holderStyle} p-3 text-xs leading-snug shadow-xs flex flex-col justify-center">
+              ${badge}
+              <span>${row.holder}</span>
+            </div>
+            ${arrowSvg}
+            <div class="rounded-xl bg-white border border-slate-200 p-3 text-xs text-slate-800 leading-snug shadow-xs flex items-center">
+              ${row.gain}
+            </div>
+            ${auditHtml}
+          </div>`;
+      }).join("");
+    }
+
+    function renderCountries(filter = "all") {
+      const container = document.getElementById("countryColumns");
+      const showBlock = (type) => filter === "all" || filter === type;
+
+      container.innerHTML = countriesData.map(c => `
+        <article class="rounded-2xl border border-slate-200 bg-slate-50/70 shadow-xs overflow-hidden flex flex-col ${c.accent}">
+          <div class="p-4 bg-white border-b border-slate-200">
+            <h3 class="text-xl font-extrabold text-slate-900">${c.name}</h3>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-600">${c.tag}</span>
+          </div>
+          <div class="p-4 space-y-3 text-xs leading-relaxed flex-1">
+            ${showBlock("global") ? `
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+              <div class="font-bold text-rose-900 uppercase tracking-wider text-[10px] mb-1">Global / External Deleterious Effects</div>
+              <p class="text-slate-800">${c.global}</p>
+            </div>` : ""}
+            ${showBlock("domestic") ? `
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
+              <div class="font-bold text-amber-900 uppercase tracking-wider text-[10px] mb-1">Domestic Deleterious Effects</div>
+              <p class="text-slate-800">${c.domestic}</p>
+            </div>` : ""}
+            ${showBlock("counter") ? `
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+              <div class="font-bold text-emerald-900 uppercase tracking-wider text-[10px] mb-1">2026 Counter-Moves &amp; Friction</div>
+              <p class="text-slate-800">${c.counter}</p>
+            </div>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    const stateMeta = {
+      tested: { label: "Tested", cls: "bg-emerald-200 text-emerald-950 border-emerald-500" },
+      adopted: { label: "Adopted", cls: "bg-emerald-50 text-emerald-900 border-emerald-300" },
+      drafted: { label: "Drafted", cls: "bg-amber-100 text-amber-900 border-amber-300" },
+      absent: { label: "Absent", cls: "bg-rose-100 text-rose-900 border-rose-300" },
+      unknown: { label: "Unknown", cls: "bg-slate-100 text-slate-700 border-slate-300" }
+    };
+    const stateOrder = ["unknown", "absent", "drafted", "adopted", "tested"];
+    const countIds = { tested: "countTested", adopted: "countAdopted", drafted: "countDrafted", absent: "countAbsent", unknown: "countUnknown" };
+
+    function renderReadinessMatrix() {
+      const tbody = document.getElementById("readinessMatrixBody");
+      const counts = { tested: 0, adopted: 0, drafted: 0, absent: 0, unknown: 0 };
+
+      tbody.innerHTML = matrixMechanisms.map((row, rIdx) => {
+        const cells = row.states.map((st, cIdx) => {
+          counts[st]++;
+          const m = stateMeta[st];
+          return `
+            <td class="px-3 py-2.5 text-center">
+              <button data-r="${rIdx}" data-c="${cIdx}" aria-label="${row.name}: ${m.label}. Click to change." class="matrix-cell w-full max-w-[120px] px-2.5 py-1.5 rounded-lg border text-[11px] font-bold transition hover:opacity-85 ${m.cls}">
+                ${m.label}
+              </button>
+            </td>`;
+        }).join("");
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-2.5">
+              <div class="font-semibold text-slate-900">${row.name}</div>
+              <div class="text-[10.5px] text-slate-500 leading-snug mt-0.5">${row.basis}</div>
+            </td>
+            ${cells}
+          </tr>`;
+      }).join("");
+
+      Object.keys(counts).forEach(k => { document.getElementById(countIds[k]).textContent = counts[k]; });
+
+      tbody.querySelectorAll(".matrix-cell").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const r = Number(btn.dataset.r);
+          const c = Number(btn.dataset.c);
+          const current = matrixMechanisms[r].states[c];
+          matrixMechanisms[r].states[c] = stateOrder[(stateOrder.indexOf(current) + 1) % stateOrder.length];
+          renderReadinessMatrix();
+        });
+      });
+    }
+
+    let activeGlossaryCat = "All";
+
+    function renderGlossaryFilters() {
+      const cats = ["All", "IR & Trade", "Economics & Pol-Econ", "Ivan Illich", "New / Synthesized"];
+      const container = document.getElementById("glossaryFilters");
+      container.innerHTML = cats.map(cat => {
+        const count = cat === "All" ? glossaryData.length : glossaryData.filter(g => g.cat === cat).length;
+        const active = cat === activeGlossaryCat;
+        return `
+          <button data-cat="${cat}" class="glos-pill px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+            active
+              ? "bg-slate-900 text-white border-slate-900"
+              : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"
+          }">
+            ${cat} <span class="opacity-70">(${count})</span>
+          </button>`;
+      }).join("");
+
+      container.querySelectorAll(".glos-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeGlossaryCat = btn.dataset.cat;
+          renderGlossaryFilters();
+          renderGlossary();
+        });
+      });
+    }
+
+    function renderGlossary() {
+      const query = document.getElementById("glossarySearch").value.trim().toLowerCase();
+      const filtered = glossaryData.filter(g => {
+        const matchesCat = activeGlossaryCat === "All" || g.cat === activeGlossaryCat;
+        const matchesQuery = !query || (
+          g.term.toLowerCase().includes(query) ||
+          g.def.toLowerCase().includes(query) ||
+          g.origin.toLowerCase().includes(query) ||
+          g.where.toLowerCase().includes(query)
+        );
+        return matchesCat && matchesQuery;
+      });
+
+      const borderMap = {
+        "IR & Trade": "border-l-indigo-500",
+        "Economics & Pol-Econ": "border-l-emerald-500",
+        "Ivan Illich": "border-l-amber-500",
+        "New / Synthesized": "border-l-rose-500"
+      };
+      const tagMap = {
+        "IR & Trade": "bg-indigo-50 text-indigo-800 border-indigo-200",
+        "Economics & Pol-Econ": "bg-emerald-50 text-emerald-800 border-emerald-200",
+        "Ivan Illich": "bg-amber-50 text-amber-800 border-amber-200",
+        "New / Synthesized": "bg-rose-50 text-rose-800 border-rose-200"
+      };
+
+      const grid = document.getElementById("glossaryGrid");
+      const empty = document.getElementById("glossaryEmpty");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(g => `
+        <article class="rounded-xl bg-white border border-slate-200 border-l-4 ${borderMap[g.cat]} p-4 shadow-xs flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${tagMap[g.cat]}">${g.cat}</span>
+              <span class="text-[10px] font-medium text-slate-500 text-right">${g.origin}</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900 leading-snug">${g.term}</h4>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${g.def}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span class="text-slate-500 font-medium">Where seen:</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${g.where}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // NAVIGATION, ZOOM, VIEW ALL & LOCALSTORAGE
+    // =========================================================================
+    let isViewAll = false;
+
+    function selectBoard(boardNum) {
+      isViewAll = false;
+      document.getElementById("viewAllLabel").textContent = "View All";
+      document.querySelectorAll(".board-section").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== `board-${boardNum}`);
+      });
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.board === String(boardNum);
+        btn.classList.toggle("bg-slate-900", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("shadow-sm", active);
+        btn.classList.toggle("text-slate-700", !active);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderBoard1();
+      renderBoard2("all");
+      renderCountries("all");
+      renderReadinessMatrix();
+      renderGlossaryFilters();
+      renderGlossary();
+
+      // Board Tab Switching
+      document.querySelectorAll(".nav-tab, .nav-tab-inline").forEach(btn => {
+        btn.addEventListener("click", () => selectBoard(btn.dataset.board));
+      });
+
+      // View All toggle
+      document.getElementById("toggleViewAllBtn").addEventListener("click", () => {
+        isViewAll = !isViewAll;
+        document.getElementById("viewAllLabel").textContent = isViewAll ? "Single View" : "View All";
+        document.querySelectorAll(".board-section").forEach(sec => {
+          if (isViewAll) sec.classList.remove("hidden");
+        });
+        if (!isViewAll) selectBoard(1);
+      });
+
+      // Zoom controls
+      document.querySelectorAll(".zoom-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const z = Number(btn.dataset.zoom);
+          document.getElementById("zoomStage").style.transform = `scale(${z})`;
+          document.querySelectorAll(".zoom-btn").forEach(b => {
+            const active = b === btn;
+            b.classList.toggle("bg-white", active);
+            b.classList.toggle("text-slate-900", active);
+            b.classList.toggle("shadow-xs", active);
+            b.classList.toggle("text-slate-600", !active);
+          });
+        });
+      });
+
+      // Board 2 Audit filter pills
+      document.querySelectorAll(".audit-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.audit;
+          document.querySelectorAll(".audit-pill").forEach(b => {
+            const active = b === btn;
+            b.classList.toggle("bg-slate-900", active);
+            b.classList.toggle("text-white", active);
+            b.classList.toggle("shadow-xs", active);
+          });
+          renderBoard2(filter);
+        });
+      });
+
+      // Board 3 Country filter pills
+      document.querySelectorAll(".country-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.countryFilter;
+          document.querySelectorAll(".country-pill").forEach(b => {
+            const active = b === btn;
+            b.classList.toggle("bg-slate-900", active);
+            b.classList.toggle("text-white", active);
+          });
+          renderCountries(filter);
+        });
+      });
+
+      // Board 2 Hint toggles
+      document.querySelectorAll(".hint-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.hint);
+          const isHidden = target.classList.toggle("hidden");
+          btn.textContent = isHidden
+            ? "+ Show 3-PhD architectural hypothesis"
+            : "− Hide 3-PhD hypothesis";
+        });
+      });
+
+      // LocalStorage scratchpad persistence
+      try {
+        const q1 = document.getElementById("q1Input");
+        const q2 = document.getElementById("q2Input");
+        q1.value = localStorage.getItem("ccw_q1") || "";
+        q2.value = localStorage.getItem("ccw_q2") || "";
+        [q1, q2].forEach((el, idx) => {
+          el.addEventListener("input", () => {
+            localStorage.setItem(idx === 0 ? "ccw_q1" : "ccw_q2", el.value);
+          });
+        });
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+
+      // Glossary search
+      document.getElementById("glossarySearch").addEventListener("input", renderGlossary);
+    });
+  </script>
+</body>
+</html>

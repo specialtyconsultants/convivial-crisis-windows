@@ -2,7 +2,7 @@
 
 Generated from `ccw/data/glossary.json` by `ccw docs`. Edit the JSON, not this file.
 
-Window 4 glossary of the v2.0 whiteboard suite (specialtyconsultants.co/diplomacy), plus the core Illich and repository terms the methodology depends on. Definitions of site terms are transcribed from the site; 'examples_to_verify' marks factual examples that still need a dated source before they are presented as findings. The first row of the site glossary was not visible when this file was made: compare against the site and add any missing terms (CLAUDE.md §5).
+Synced with the whiteboard suite v2.1 glossary (suite/whiteboard-suite.html, Board 5), plus the core Illich and repository terms the methodology depends on. Site definitions are transcribed as written; 'notes' and 'examples_to_verify' mark what still needs a dated source before it is presented as a finding.
 
 ## Illich terms
 
@@ -59,6 +59,28 @@ Top-down hierarchies that manufacture standardized clients/addiction vs. open fr
 **Ask:** Does the institution make clients of people, or give them a framework they use on their own initiative?
 
 **Used in stages:** S1, S4
+
+### Convivial Tool
+
+*Illich (1973)* · family: `illich` · seen: Boards 1, 2
+
+Instrument anyone can use, modify, repair, or ignore without coercive dependence on a distant technocracy; cf. Guifi.net, right to repair.
+
+**Ask:** Can anyone use, modify, repair or ignore this tool without depending on a distant technocracy?
+
+**Used in stages:** S4
+
+### Counterproductivity / Second Watershed
+
+*Illich (1973)* · family: `illich` · seen: Board 1
+
+Threshold past which an institution's further growth degrades the very goal it was built to serve—e.g., traffic creating congestion, surveillance eroding trust.
+
+**Ask:** Is further growth of this institution now degrading the goal it serves?
+
+**Used in stages:** S4, S7
+
+**Note:** Same idea as the repository's 'Two watersheds'.
 
 ## Synthesized terms
 
@@ -183,6 +205,248 @@ Interoperable data/identity/payment portability bundle allowing individuals or c
 **Ask:** Can a person, city or country take its data, identity and payment links elsewhere without losing its livelihood?
 
 **Used in stages:** S4, S8
+
+### Human Path Guarantee
+
+*New / Framework Term, after Illich (1973)* · family: `synthesized` · seen: Board 4
+
+Legal rule that no right, benefit, appeal or medical decision is reachable only through an automated or AI system; Illich's recovery of legal procedure applied to automation.
+
+**Ask:** Is every right, benefit and appeal reachable without an automated system?
+
+**Used in stages:** S4, S5
+
+### Objective-Trigger Statute
+
+*New / Framework Term* · family: `synthesized` · seen: Board 4
+
+Emergency law that switches on when a published indicator crosses a set line and expires on a fixed date, so authority is not improvised mid-crisis.
+
+**Ask:** Which published indicator switches this power on, and when does it expire?
+
+**Used in stages:** S5, S6
+
+### Readiness Level (Absent → Tested)
+
+*New / Framework Term* · family: `synthesized` · seen: Board 4
+
+Four-step scale for pre-stack items: absent, drafted, adopted (in force, funded or signed), tested (exercised in a drill or real event, with a report).
+
+**Ask:** Has this item been exercised in a drill or a real event, with a report?
+
+**Used in stages:** S3, S5
+
+## Ir-trade terms
+
+International relations and trade terms from the whiteboard suite (Board 5).
+
+### Digital Sovereignty
+
+*IR / Policy* · family: `ir-trade` · seen: Boards 3, 4
+
+State capacity to govern data, infrastructure, and digital norms within its territorial borders.
+
+**Ask:** Which data, infrastructure and digital rules can this jurisdiction actually govern, and which sit under someone else's law?
+
+**Used in stages:** S1, S4
+
+### Weaponized Interdependence / Geo-Economic Chokepoint
+
+*Farrell & Newman (2019)* · family: `ir-trade` · seen: Boards 2, 3
+
+Leveraging central hubs in global networks—payments, cables, trade—to coerce rivals; e.g., USTR tariff threat.
+
+**Ask:** Which network hub could another state use to watch or cut off this system?
+
+**Used in stages:** S2, S3
+
+### Section 301 Action
+
+*US Trade Act of 1974* · family: `ir-trade` · seen: Boards 2, 3
+
+Authority to impose retaliatory tariffs on foreign practices deemed unfair; e.g., 25% tariff on Brazil eff. July 22, 2026.
+
+**Ask:** Could this measure trigger a trade-retaliation case, and is a response prepared?
+
+**Used in stages:** S2
+
+### Data Localization
+
+*Trade Law* · family: `ir-trade` · seen: Boards 3, 4
+
+Laws requiring data to be stored or processed domestically; barred by default under USMCA Ch. 19.
+
+**Ask:** Does a treaty limit where this data may be stored or processed?
+
+**Used in stages:** S3, S4
+
+### Boomerang Routing
+
+*CIGI / IXmaps* · family: `ir-trade` · seen: Board 3 (CA)
+
+Domestic internet traffic routed through a foreign country's cables/IXPs, losing home constitutional protections (>25% of domestic Canadian traffic via US).
+
+**Ask:** Does domestic traffic leave the country on its way between two domestic points?
+
+**Used in stages:** S3
+
+**Note:** The 25% figure is a 2014–15 IXmaps estimate; the site's CIGI attribution is unconfirmed. Re-measure before citing.
+
+### Extraterritorial Jurisdiction
+
+*International Law* · family: `ir-trade` · seen: Board 3
+
+Application of one state's laws or surveillance authorities to data or firms residing abroad.
+
+**Ask:** Which foreign laws reach this data or provider?
+
+**Used in stages:** S3
+
+### USMCA Chapter 19 & Article 34.7.4
+
+*North American Trade* · family: `ir-trade` · seen: Board 3 (CA/MX)
+
+Digital trade chapter protecting free data flow & source code; Art. 34.7.4 triggers annual joint review after US non-renewal July 1, 2026.
+
+**Ask:** Which digital-trade commitments constrain the design, and what changes at the next annual review?
+
+**Used in stages:** S2, S5
+
+### Digital Colonialism
+
+*Kwet / Pol-Econ* · family: `ir-trade` · seen: Board 3
+
+Structural extraction of data, rents, and physical energy/water from Global South nations by foreign core tech powers.
+
+**Ask:** Which data, rent, water or energy leaves the region without returning value?
+
+**Used in stages:** S2
+
+### Plurilateral Interoperability Link
+
+*Monetary Diplomacy* · family: `ir-trade` · seen: Boards 3, 4
+
+Bilateral/regional tying of sovereign public rails—e.g., Brazil Pix–Europe TIPS link—reducing isolation and tariff vulnerability.
+
+**Ask:** Can each partner run its own rail and still connect on a published standard?
+
+**Used in stages:** S4, S5
+
+### Regulatory Retaliation
+
+*Geo-Economics* · family: `ir-trade` · seen: Boards 2, 3
+
+Cross-sector economic or trade penalties imposed to reverse sovereign digital laws; e.g., tariffs or treaty non-renewal.
+
+**Ask:** What penalty might follow this law, and which coalition would absorb it?
+
+**Used in stages:** S2, S6
+
+## Economics terms
+
+Economics and political-economy terms from the whiteboard suite (Board 5).
+
+### Technofeudalism
+
+*Durand 2020; Varoufakis 2024* · family: `economics` · seen: Boards 2, 3
+
+Hypothesis that digital platforms supersede competitive markets with quasi-feudal fiefdoms extracting rent rather than profit.
+
+**Ask:** Is value here earned by competing, or collected as rent for access?
+
+**Used in stages:** S2
+
+**Note:** Varoufakis's book was first published in 2023 (UK); the site cites 2024, the US edition.
+
+### Cloud Capital
+
+*Varoufakis* · family: `economics` · seen: Board 2
+
+Algorithmic/networked capital assets—platforms, recommender engines, data flywheels—that command users and suppliers.
+
+**Ask:** Who owns the platforms, models and data flywheels this sector depends on?
+
+**Used in stages:** S2
+
+### Cloud Rent
+
+*Varoufakis* · family: `economics` · seen: Boards 2, 3
+
+Ongoing tribute/toll paid for access to digital ecosystems—26% app fees, 2–5% card fees, ad auctions, data surrender—instead of value-added profit.
+
+**Ask:** What tolls (app fees, card fees, ad auctions, data surrender) does this sector pay for access?
+
+**Used in stages:** S2, S4
+
+### Rentier Capitalism
+
+*Global South / Marxist Critique* · family: `economics` · seen: Board 3
+
+Critique framing Big Tech dominance as hyper-concentrated capitalist accumulation via structural dependence rather than medieval feudalism.
+
+**Ask:** Does the rentier-capitalism reading change the remedy compared with the technofeudal one?
+
+**Used in stages:** S2
+
+### Extra-Economic Coercion
+
+*Historical Materialism* · family: `economics` · seen: Board 3
+
+Direct political/legal/military compulsion characteristic of historical feudalism, contrasted with wage/market dependence under capitalism.
+
+**Ask:** Is dependence enforced by markets, or by political or legal compulsion?
+
+**Used in stages:** S2
+
+### Monopsony / Platform Gatekeeping
+
+*Industrial Org.* · family: `economics` · seen: Boards 2, 3
+
+Single buyer or intermediary controlling access between producers/workers and end consumers.
+
+**Ask:** Is there a single buyer or intermediary between producers and the public?
+
+**Used in stages:** S2, S4
+
+### Network Effects & Lock-In
+
+*Economics* · family: `economics` · seen: Boards 1, 2
+
+Value rises with user count, raising switching costs until rivals become unviable even with superior design.
+
+**Ask:** What would it cost a user or a city to switch away today?
+
+**Used in stages:** S4, S8
+
+### Sovereign Wealth Fund / Universal Dividend
+
+*Public Finance* · family: `economics` · seen: Boards 1, 2
+
+Publicly owned equity pool paying unconditional annual household returns; Alaska 1982 model vs. proposed $7T AI fund.
+
+**Ask:** Is the principal protected by law, and is the payout formula fixed rather than discretionary?
+
+**Used in stages:** S4, S5
+
+### Operations & Maintenance (O&M) Deficit
+
+*Civil Eng. / Fiscal* · family: `economics` · seen: Boards 1, 2, 4
+
+Chronic gap between one-off capital/settlement launch funds and recurring lifecycle budgets needed to sustain infrastructure.
+
+**Ask:** Is there a recurring budget for upkeep, or only launch money?
+
+**Used in stages:** S3, S7
+
+### Algorithmic Management / Governmentality
+
+*Labor / STS* · family: `economics` · seen: Board 3 (MX)
+
+Opaque software scoring, pricing, and discipline governing gig workers or civic behavior without transparent human appeal.
+
+**Ask:** Can a worker or citizen appeal an algorithmic decision to a person?
+
+**Used in stages:** S4
 
 ## Repo terms
 
