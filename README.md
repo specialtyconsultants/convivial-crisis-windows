@@ -35,7 +35,7 @@ The translations of the summary and glossary are working translations. Please op
 | `data/board.json` | The whiteboard data the page was rendered from. |
 | `scripts/build_html.py` | Rebuilds the page: `python3 scripts/build_html.py data/board.json convivial.html` |
 | [`ccw/`](docs/SDK.md) | **The SDK.** A dependency-free Python toolkit for foreign ministries, domestic initiatives and courses: the Window 4 glossary as data, an eight-stage methodology adapted by profile, a pre-stack readiness scorecard, Illich's convivial tests, case files with the evidence rule enforced, and a policy for if, when and how to use agentic tools at each stage. |
-| [`docs/`](docs/METHODOLOGY.md) | [Methodology](docs/METHODOLOGY.md), [agentic tools](docs/AGENTIC_TOOLS.md), [use cases](docs/USE_CASES.md), [SDK guide](docs/SDK.md), and generated references ([glossary](docs/GLOSSARY.md), [stage reference](docs/METHODOLOGY_REFERENCE.md)). |
+| [`docs/`](docs/METHODOLOGY.md) | [Methodology](docs/METHODOLOGY.md), [agentic tools](docs/AGENTIC_TOOLS.md), [use cases](docs/USE_CASES.md), [government AI category audit](docs/GOV_AI_CATEGORY_AUDIT.md), [SDK guide](docs/SDK.md), and generated references ([glossary](docs/GLOSSARY.md), [stage reference](docs/METHODOLOGY_REFERENCE.md)). |
 | [`curriculum/`](curriculum/three-hour-course.md) | A three-hour course built on the methodology, drafted for co-development with partner ministries and IR programmes. |
 | `cases/diplomatic/` | The Brazil, India, South Africa and diplomatic-tier boards as validated case files (`ccw import-diplomatic`). |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How partners add case packs, profiles, terms, translations and course adaptations. |
