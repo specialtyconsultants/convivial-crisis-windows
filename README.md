@@ -105,6 +105,15 @@ Open `convivial.html` in any browser. To publish it, turn on GitHub Pages for th
 
 The figures describe wars, currencies and budgets that change monthly, and each one is dated. Hollow boxes are proposals or open questions, not findings. All three countries are treated with the same template and the same standard of evidence.
 
+## Licence
+
+Copyright 2026 Specialty Consultants.
+
+- **Code and pages** (the `ccw` Python code, tests, scripts and HTML pages): [Apache License 2.0](LICENSE).
+- **Documentation and content** (every Markdown file, including `docs/` and `curriculum/`; the case files in `cases/`; the SDK's content data in `ccw/data/`; and `data/board.json`): [Creative Commons Attribution 4.0](LICENSE-docs).
+
+Quoted passages, cited figures (IMF, central banks and other sources) and Natural Earth map outlines stay under their owners' terms. To reuse the material, credit "Convivial Crisis Windows" by Specialty Consultants, CC BY 4.0, with a link to this repository.
+
 ## Credits
 
-Drafted with Claude (Anthropic). No license has been chosen yet, so all rights are reserved until one is added.
+Drafted with Claude (Anthropic).
