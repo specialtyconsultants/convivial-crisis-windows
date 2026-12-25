@@ -1,6 +1,6 @@
 # Review of Board 4 (Pre-Stack Requirements), whiteboard suite v2.0 → v2.1
 
-**Files:** `suite/whiteboard-suite-v2.0.html` (as received) and `suite/whiteboard-suite.html` (revised). Only Board 4, its readiness matrix, three glossary entries and the version labels changed; Boards 1, 2, 3 and 5 are otherwise untouched.
+**Files:** `suite/whiteboard-suite-v2.0.html` (as received), `suite/whiteboard-suite.html` (revised) and `suite/build_v2_1.py`, which rebuilds the revision from the original. Board 4, its readiness matrix and three glossary entries changed, and the review labels were corrected suite-wide; Boards 1, 2, 3 and 5 are otherwise untouched.
 
 ## Verdict
 
@@ -25,6 +25,7 @@ The four-layer stack (physical → technical → procedural → legal) is the ri
 | 8 | Drills card had no evidence of what failure looks like | Cites the Dec 2020 Nashville bombing of an AT&T facility, which disrupted 911 service across a multistate region, and Metro Nashville 911's later backups | [APCO](https://www.apcointl.org/psc/nashville-christmas-bombing-lessons-learned/), [WSMV](https://www.wsmv.com/2025/12/20/nashville-911-center-adds-backup-systems-after-2020-christmas-day-bombing-knocked-out-service/?outputType=amp) |
 | 9 | "Pre-Ratified Emergency Consent" could read as consent obtained during an emergency | Renamed "Pre-Adopted Consent Tiers" | Shock-Doctrine Symmetry: consent is built in ordinary time |
 | 10 | No link between cards and the glossary | Each card carries chips naming its Board 5 terms; three new terms added to Board 5 | Keeps the boards and the glossary in one vocabulary |
+| 11 | "Peer-Reviewed" badge and "3-PhD Audit" labels, with no named reviewers | Relabelled suite-wide as a three-lens review (cybersecurity, health and human services, civil engineering); the footer states these are review perspectives, not named external reviewers | Ministries read "peer-reviewed" as external expert review |
 
 ## Checked and kept
 
@@ -34,9 +35,8 @@ The four-layer stack (physical → technical → procedural → legal) is the ri
 
 ## Questions for the author
 
-1. **"Peer-Reviewed" and "3-PhD Audit."** If three named reviewers did these reviews, name them (or their fields and institutions) in the footer. If the reviews were simulated with an AI model, relabel them as "three-lens review" before the suite goes to ministries. The label was left unchanged because only you know which applies.
-2. **Board 2 and 3 claims were not checked in this pass.** Examples: the Sanders bill figures, the collective-licensing approval date, the Pix–TIPS link "reported Dec 2026", the Canadian fund date and Bill C-34 status, and the Querétaro yield and permit figures. Each needs a dated source before the suite is shared widely.
-3. **Varoufakis date.** Board 5 cites *Technofeudalism* as 2024; it was first published in 2023 (the US edition followed in 2024).
+1. **Board 2 and 3 claims were not checked in this pass.** Examples: the Sanders bill figures, the collective-licensing approval date, the Pix–TIPS link "reported Dec 2026", the Canadian fund date and Bill C-34 status, and the Querétaro yield and permit figures. Each needs a dated source before the suite is shared widely.
+2. **Varoufakis date.** Board 5 cites *Technofeudalism* as 2024; it was first published in 2023 (the US edition followed in 2024).
 
 ## Keeping site and SDK aligned
 
