@@ -76,6 +76,16 @@ For the AI or digital component of your design, answer each requirement yes or n
 
 For each inject, list one agentic use you would want and run it through the policy. Expect most to come back at A1, because untested tools are not introduced mid-crisis.
 
+## Lab: red-team an AI expert panel (optional, 90 minutes)
+
+[The lab](lab-hyperinflation-preparedness/README.md) uses the project's [white paper on preparing for a US high-inflation or hyperinflation crisis](../docs/white-papers/hyperinflation-preparedness/WHITE_PAPER.md), drafted by an AI expert panel and revised after a red-team review. Teams take expert lenses and work through three parts:
+
+1. Find where the first draft's details break its own rules.
+2. Predict and check automation ceilings with `ccw agent-check`, including a task file with misleading flags.
+3. Adapt one of the paper's tools to their own city.
+
+It follows Module 3 or Module 4, or runs on its own; a 45-minute version and a semester version are included. The [facilitator notes](lab-hyperinflation-preparedness/facilitator-notes.md) hold the answer key.
+
 ## Assessment (optional)
 
 | Criterion | Evidence |

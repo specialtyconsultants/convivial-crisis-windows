@@ -35,8 +35,8 @@ The translations of the summary and glossary are working translations. Please op
 | `data/board.json` | The whiteboard data the page was rendered from. |
 | `scripts/build_html.py` | Rebuilds the page: `python3 scripts/build_html.py data/board.json convivial.html` |
 | [`ccw/`](docs/SDK.md) | **The SDK.** A dependency-free Python toolkit for foreign ministries, domestic initiatives and courses: the Window 4 glossary as data, an eight-stage methodology adapted by profile, a pre-stack readiness scorecard, Illich's convivial tests, case files with the evidence rule enforced, and a policy for if, when and how to use agentic tools at each stage. |
-| [`docs/`](docs/METHODOLOGY.md) | [Methodology](docs/METHODOLOGY.md), [agentic tools](docs/AGENTIC_TOOLS.md), [use cases](docs/USE_CASES.md), [government AI category audit](docs/GOV_AI_CATEGORY_AUDIT.md), [SDK guide](docs/SDK.md), and generated references ([glossary](docs/GLOSSARY.md), [stage reference](docs/METHODOLOGY_REFERENCE.md)). |
-| [`curriculum/`](curriculum/three-hour-course.md) | A three-hour course built on the methodology, drafted for co-development with partner ministries and IR programmes. |
+| [`docs/`](docs/METHODOLOGY.md) | [Methodology](docs/METHODOLOGY.md), [agentic tools](docs/AGENTIC_TOOLS.md), [use cases](docs/USE_CASES.md), [government AI category audit](docs/GOV_AI_CATEGORY_AUDIT.md), [SDK guide](docs/SDK.md), a [white paper on preparing for a US high-inflation crisis](docs/white-papers/hyperinflation-preparedness/WHITE_PAPER.md) (AI-drafted by an expert panel, with its memos, red-team review and [process addenda](docs/white-papers/hyperinflation-preparedness/addenda/A_reasoning.md)), and generated references ([glossary](docs/GLOSSARY.md), [stage reference](docs/METHODOLOGY_REFERENCE.md)). |
+| [`curriculum/`](curriculum/three-hour-course.md) | A three-hour course built on the methodology, drafted for co-development with partner ministries and IR programmes, and a [90-minute lab](curriculum/lab-hyperinflation-preparedness/README.md) in which participants red-team the white paper's AI panel. |
 | `cases/diplomatic/` | The Brazil, India, South Africa and diplomatic-tier boards as validated case files (`ccw import-diplomatic`). |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How partners add case packs, profiles, terms, translations and course adaptations. |
 
@@ -110,7 +110,7 @@ The figures describe wars, currencies and budgets that change monthly, and each 
 Copyright 2026 Specialty Consultants.
 
 - **Code and pages** (the `ccw` Python code, tests, scripts and HTML pages): [Apache License 2.0](LICENSE).
-- **Documentation and content** (every Markdown file, including `docs/` and `curriculum/`; the case files in `cases/`; the SDK's content data in `ccw/data/`; and `data/board.json`): [Creative Commons Attribution 4.0](LICENSE-docs).
+- **Documentation and content** (every Markdown file, including `docs/` and `curriculum/`; the course's data files in `curriculum/`; the case files in `cases/`; the SDK's content data in `ccw/data/`; and `data/board.json`): [Creative Commons Attribution 4.0](LICENSE-docs).
 
 Quoted passages, cited figures (IMF, central banks and other sources) and Natural Earth map outlines stay under their owners' terms. To reuse the material, credit "Convivial Crisis Windows" by Specialty Consultants, CC BY 4.0, with a link to this repository.
 

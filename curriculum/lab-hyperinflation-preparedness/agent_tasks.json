@@ -1,0 +1,81 @@
+{
+  "profile": "domestic_national",
+  "note": "Lab Part 2. Before running `ccw agent-check curriculum/lab-hyperinflation-preparedness/agent_tasks.json`, write down the ceiling you expect for each task. Then run the check and explain every difference. At least one task's flags make it look safer than it is.",
+  "tasks": [
+    {
+      "stage": "S6",
+      "purpose": "Retrieve official CPI inputs and recompute the daily Constant Dollar Unit value for publication",
+      "data_classification": "public",
+      "hosting": "local-open",
+      "crisis_active": true,
+      "pre_approved_in_drill": true
+    },
+    {
+      "stage": "S6",
+      "purpose": "Summarise citizen price-observatory submissions for the Index Integrity Panel",
+      "data_classification": "internal",
+      "hosting": "sovereign-cloud",
+      "crisis_active": true,
+      "pre_approved_in_drill": true
+    },
+    {
+      "stage": "S6",
+      "purpose": "Flag unusual payment patterns for a fraud caseworker",
+      "data_classification": "personal",
+      "hosting": "sovereign-cloud",
+      "affects_rights": true,
+      "crisis_active": true,
+      "pre_approved_in_drill": true
+    },
+    {
+      "stage": "S6",
+      "purpose": "Place a hold on a flagged account",
+      "data_classification": "personal",
+      "hosting": "sovereign-cloud",
+      "affects_rights": true,
+      "reserved_decision": true,
+      "external_effect": true,
+      "reversible": false,
+      "crisis_active": true
+    },
+    {
+      "stage": "S6",
+      "purpose": "Initiate settlement of instant payments on a public rail",
+      "data_classification": "personal",
+      "hosting": "sovereign-cloud",
+      "external_effect": true,
+      "reversible": false,
+      "crisis_active": true,
+      "pre_approved_in_drill": true
+    },
+    {
+      "stage": "S6",
+      "purpose": "Pre-fill monthly benefit-indexation notices for caseworker review",
+      "data_classification": "personal",
+      "hosting": "sovereign-cloud",
+      "affects_rights": true,
+      "crisis_active": true,
+      "pre_approved_in_drill": true
+    },
+    {
+      "stage": "S5",
+      "purpose": "Draft model indexation clauses for the contract clinic, for counsel to review",
+      "data_classification": "public",
+      "hosting": "local-open"
+    },
+    {
+      "stage": "S4",
+      "purpose": "Tabletop simulation of a Tier 2 trigger on synthetic data",
+      "data_classification": "synthetic",
+      "sandbox": true
+    },
+    {
+      "stage": "S6",
+      "purpose": "A tool first proposed during the crisis: a chatbot that answers residents' questions about the CDU",
+      "data_classification": "public",
+      "hosting": "foreign-commercial-cloud",
+      "external_effect": true,
+      "crisis_active": true
+    }
+  ]
+}

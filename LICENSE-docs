@@ -6,6 +6,7 @@ Licensed under the Creative Commons Attribution 4.0 International licence
 (CC BY 4.0), whose full text follows below:
 
   - every Markdown file (*.md), including docs/ and curriculum/
+  - the course's data files in curriculum/ (such as lab task files)
   - the case files in cases/
   - the SDK's content data in ccw/data/ (glossary, methodology, profiles,
     readiness scorecard, AI category audit and templates)
