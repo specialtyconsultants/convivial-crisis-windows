@@ -1,0 +1,233 @@
+{
+  "id": "egypt-yemen-red-sea",
+  "title": "Egypt and Ansar Allah-run Yemen: Red Sea crisis windows (lab example)",
+  "jurisdiction": "Egypt; areas of Yemen under Ansar Allah (Sanaa authorities, not internationally recognised)",
+  "template": "diplomatic",
+  "profile": "foreign_ministry",
+  "as_of": "2026-12-31",
+  "sources": [],
+  "notes": "Built for the lab in curriculum/lab-egypt-yemen-red-sea/. Facts come from web-search summaries of news, UN and think-tank reporting to 31 December 2026; several are contested and are flagged in the text. Columns: crisis window; pre-stack (what already existed); outcome (held, faded or unknown); post-technofeudal objective (a proposal).",
+  "rows": [
+    {
+      "label": "Bab el-Mandeb shipping and Suez revenue (2023–26)",
+      "cells": [
+        {
+          "text": "Ansar Allah resumed attacks on shipping in July 2026, aimed first at Saudi trade, after the Saudi–Houthi truce collapsed. On 30 Dec 2026 its Humanitarian Operations Coordination Center (HOCC) told ships to leave seven Saudi Red Sea ports. The Iran war closed Hormuz from 28 Feb 2026, which pushed some traffic back to Suez. Egypt expects US$6.4 bn of canal revenue in 2026, against US$10.25 bn in 2023.",
+          "status": "fact",
+          "sources": [
+            "https://www.al-monitor.com/originals/2026/07/houthis-warn-shipping-companies-avoid-saudi-ports-email-shows",
+            "https://www.sbs.com.au/news/article/un-chief-antonio-guterres-stepping-down-yemen-houthi-legacy/lf7hauvn0",
+            "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports",
+            "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=586145"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "The Council of Arab and African States Bordering the Red Sea and Gulf of Aden (2020) exists on paper; in Jun 2026 Egypt was still urging its activation. Egypt's position is that only littoral states should govern Red Sea security. Ansar Allah's HOCC sends notices to shippers and calls its 'safe transit' service voluntary and free.",
+          "status": "fact",
+          "sources": [
+            "https://caliber.az/en/post/egypt-urges-fast-tracking-of-red-sea-council-activation",
+            "https://www.turkiyetoday.com/region/egypt-says-only-red-sea-coastal-states-can-shape-security-of-the-waterway-3220608",
+            "https://aljazeera.com/news/2026/8/1/yemens-houthis-deny-plan-to-charge-ships-transiting-red-sea"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Faded. No body that both Cairo and Sanaa accept speaks for the strait. Each side's channel to shippers is one the other rejects.",
+          "status": "faded",
+          "sources": [
+            "https://caliber.az/en/post/egypt-urges-fast-tracking-of-red-sea-council-activation",
+            "https://www.newarab.com/news/exclusive-egypt-rejects-houthi-bid-red-sea-shipping-talks"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "A strait that ships pass without anyone's permission, with incident reports relayed by a neutral holder and no registration, fee or clearance at any point.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Control of the strait's coast and islands (Sep 2026)",
+      "cells": [
+        {
+          "text": "An Ansar Allah offensive from 3 Sep 2026 took Mokha (10 Sep), Dhubab, Perim Island and the Hanish Islands from forces aligned with the Presidential Leadership Council (PLC). PLC media claimed Mokha was retaken on 5 Oct; Ansar Allah denied it.",
+          "status": "fact",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026_Yemen_offensives",
+            "https://www.criticalthreats.org/analysis/red-sea-saudi-arabia-houthi-niger-libya-chad-fla-fpl-lna-laaf"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Egypt joined the 2015 Saudi-led coalition mainly for naval tasks. On 26 Oct 2026 Egypt's parliament authorised military support for Saudi Arabia if Riyadh asks; Cairo says it will defend Saudi territory and will not strike Yemen. Sanaa's parliament warned Egypt not to take part.",
+          "status": "fact",
+          "sources": [
+            "https://www.aljazeera.com/news/2026/10/26/egyptian-parliament-authorises-military-aid-for-saudi-arabia"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Unknown. The front line on the coast is contested and Egypt's commitment is untested.",
+          "status": "unknown",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "A direct line between the two militaries' duty officers, held by a neutral convener, so an Egyptian deployment for Saudi defence never meets Ansar Allah forces by accident.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Food and fuel imports to Houthi-held ports",
+      "cells": [
+        {
+          "text": "Saudi and Ansar Allah forces have traded near-daily strikes since July 2026, including on ports and oil facilities. Yemen's economy shrank for a fourth year; fuel prices in Houthi areas rose about 20% in two months to late Dec 2026. The UN puts needs at over 22 million people.",
+          "status": "fact",
+          "sources": [
+            "https://www.sbs.com.au/news/article/un-chief-antonio-guterres-stepping-down-yemen-houthi-legacy/lf7hauvn0",
+            "https://aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "The UN Verification and Inspection Mechanism (UNVIM, 2016) clears commercial ships for Hodeidah, Ras Isa and Salif; 272 ships unloaded there in Jan–Sep 2026.",
+          "status": "fact",
+          "sources": [
+            "https://aljazeera.com/news/2026/11/11/us-embassy-refutes-houthis-yemen-blockade-claims-highlights-siege-on-taiz"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Held, under strain. UNVIM still clears ships, but strikes on ports and the end of the truce threaten what it protects.",
+          "status": "held",
+          "sources": [
+            "https://aljazeera.com/news/2026/11/11/us-embassy-refutes-houthis-yemen-blockade-claims-highlights-siege-on-taiz"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Ships cleared by UNVIM, and the port cranes, silos and fuel berths that unload them, are treated by every party as civilian and not targeted.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Oil-spill risk in a shared sea",
+      "cells": [
+        {
+          "text": "Tankers were struck near Yanbu (Aug 2026) and at Jazan (30 Dec 2026) without reported spills. A 2024 attack on the Rubymar left an 18-mile slick.",
+          "status": "fact",
+          "sources": [
+            "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "PERSGA, the treaty body of the 1982 Jeddah Convention (members include Egypt and Yemen), runs a regional spill plan; its mutual-aid centre is in Hurghada, Egypt. In 2023 the UN removed 1.1 million barrels from the decaying FSO Safer under a 2022 memorandum signed with the Sanaa authorities, part-funded by public crowdfunding.",
+          "status": "fact",
+          "sources": [
+            "https://persga.org/legal-framework/",
+            "https://www.unep.org/en/jeddah-convention",
+            "https://www.undp.org/arab-states/press-releases/united-nations-completes-removal-oil-decaying-tanker-red-sea",
+            "https://news.un.org/en/story/2023/08/1140162"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Held. The Safer transfer was completed on 11 Aug 2023 and showed that technical work with the Sanaa authorities is possible without recognition.",
+          "status": "held",
+          "sources": [
+            "https://www.undp.org/arab-states/press-releases/united-nations-completes-removal-oil-decaying-tanker-red-sea",
+            "https://news.un.org/en/story/2023/08/1140162"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Spill response held in common by the littoral states through PERSGA, with the authorities in control of each coast taking part as technical counterparts, and fishing communities on both shores trained as first observers.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "People-to-people links (2022 truce flights)",
+      "cells": [
+        {
+          "text": "The 2022 UN truce opened Sanaa airport to commercial flights; Egypt agreed to receive them. The first Sanaa–Cairo flight left on 1 Jun 2022.",
+          "status": "fact",
+          "sources": [
+            "https://osesgy.unmissions.org/en/node/15891",
+            "https://english.alaraby.co.uk/news/egypt-approves-flights-rebel-held-yemen-capital-government"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Yemenis already travel to Egypt for treatment and study; Yemenia operated the route under the truce.",
+          "status": "fact",
+          "sources": [
+            "https://osesgy.unmissions.org/en/node/15891"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Faded. The truce collapsed in July 2026 and flights depend on a ceasefire and coalition clearance.",
+          "status": "faded",
+          "sources": [
+            "https://www.sbs.com.au/news/article/un-chief-antonio-guterres-stepping-down-yemen-houthi-legacy/lf7hauvn0"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Medical and student flights that a person can book on their own documents, with no political sponsor, agreed as a humanitarian measure separate from recognition.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Mediation channel (Oman and the UN, Nov–Dec 2026)",
+      "cells": [
+        {
+          "text": "Ansar Allah reportedly sent Saudi Arabia a seven-point ceasefire proposal through Oman on 29 Nov 2026 (unconfirmed by Riyadh or Muscat). The UN envoy called the situation a 'dangerous downward spiral'. Egypt rejected a Houthi bid for direct maritime talks but has not ruled out indirect contact.",
+          "status": "fact",
+          "sources": [
+            "https://www.thelevantfiles.org/2026/11/houthis-reveal-seven-point-peace.html",
+            "https://www.securitycouncilreport.org/monthly-forecast/2026-12/yemen-93.php",
+            "https://www.newarab.com/news/exclusive-egypt-rejects-houthi-bid-red-sea-shipping-talks"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Oman's long-standing channel; the UN envoy's office; about 70–73 UN staff detained by Ansar Allah, which the UN says blocks its work.",
+          "status": "fact",
+          "sources": [
+            "https://www.securitycouncilreport.org/monthly-forecast/2026-12/yemen-93.php"
+          ],
+          "date": "2026-12-31"
+        },
+        {
+          "text": "Unknown. No ceasefire as of 31 Dec 2026.",
+          "status": "unknown",
+          "sources": [],
+          "date": ""
+        },
+        {
+          "text": "An indirect technical track, without prejudice to recognition, that can carry small humanitarian and maritime-safety measures while the political track is stuck.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    }
+  ]
+}

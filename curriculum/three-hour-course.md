@@ -86,6 +86,10 @@ For each inject, list one agentic use you would want and run it through the poli
 
 It follows Module 3 or Module 4, or runs on its own; a 45-minute version and a semester version are included. The [facilitator notes](lab-hyperinflation-preparedness/facilitator-notes.md) hold the answer key.
 
+## Lab example: a diplomatic window in the Red Sea (optional, 2 hours)
+
+[The lab](lab-egypt-yemen-red-sea/README.md) applies Module 1's reading of windows to a live case: Egypt and the Ansar Allah authorities in Sanaa, as of 31 December 2026. Six participants play three ministers from each side, with opposing positions between the delegations and inside each one. A neutral chair runs an indirect session in four rounds: positions, interests, instruments, and what the room can carry. Groups then map the gaps and common interests, and test each instrument for who would hold it. A [worked example](lab-egypt-yemen-red-sea/simulation.md), role cards, a sourced case file and facilitator notes are included. Use the `foreign_ministry` profile.
+
 ## Assessment (optional)
 
 | Criterion | Evidence |
