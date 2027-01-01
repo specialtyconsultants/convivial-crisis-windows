@@ -1,0 +1,329 @@
+{
+  "id": "holy-see-drc",
+  "title": "The Holy See and the DR Congo: crisis windows in a humanitarian pause (lab example)",
+  "jurisdiction": "Holy See; Democratic Republic of the Congo, including areas held by AFC/M23",
+  "template": "diplomatic",
+  "profile": "foreign_ministry",
+  "as_of": "2027-01-01",
+  "sources": [],
+  "notes": "Built for the lab in curriculum/lab-holy-see-drc/. Facts come from web-search summaries of news, UN, WHO and think-tank reporting to 1 January 2027; several are contested and are flagged in the text. Two rows (oil and cobalt) are policies taken during the crisis, not crises, and are labelled as such. Columns: crisis window; pre-stack (what already existed); outcome (held, faded or unknown); post-technofeudal objective (a proposal).",
+  "rows": [
+    {
+      "label": "Bundibugyo Ebola outbreak (May 2026 onward)",
+      "cells": [
+        {
+          "text": "The DRC declared an outbreak of Ebola disease caused by Bundibugyo virus in Ituri on 15 May 2026; WHO declared a public health emergency of international concern the next day. By 30 Dec 2026 the UN counted more than 14,000 confirmed cases and 7,184 deaths in eight provinces, with 297 health workers infected. No licensed vaccine or treatment exists for this virus. WHO lists late pay for field workers, transport, connectivity, insecurity, displacement and community resistance as constraints.",
+          "status": "fact",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026_Ebola_epidemic",
+            "https://news.un.org/en/story/2026/12/1169090",
+            "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
+            "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Catholic Relief Services says the Catholic Church runs 45% of the DRC's health centres (its own figure, no method given) and works with Caritas in seven dioceses. Safe-burial teams rose from 53 to 114; about 1,500 DRC Red Cross volunteers had carried out some 1,400 safe burials by the three-month mark. A vaccine trial opened in Bunia on 23 Oct 2026 and a treatment trial has enrolled more than 1,100 patients.",
+          "status": "fact",
+          "sources": [
+            "https://www.crs.org/news/crs-mobilizes-emergency-response-ebola-outbreak-spreads-eastern-democratic-republic-congo",
+            "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
+            "https://www.ifrc.org/article/three-months-ebola-outbreak-overcoming-local-resistance-red-cross-volunteers-stand-their",
+            "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON636"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Unknown. Transmission was still high in late 2026. Burial teams have been attacked, and AFC/M23 runs its own health response in areas it holds.",
+          "status": "unknown",
+          "sources": [
+            "https://news.un.org/en/story/2026/12/1169090",
+            "https://www.ifrc.org/article/drc-international-red-cross-and-red-crescent-movement-condemns-attacks-its-volunteers-and",
+            "https://www.usnews.com/news/world/articles/2026-08-20/congos-m23-rebels-introduce-new-movement-restrictions-over-ebola-concerns"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Burials with a faith leader and a named family witness present and the grave recorded where the family can find it; a published pay schedule with an appeal route for every health worker, state or church; no app or card as the only route to a burial team or care.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Displacement in the east (2025–26)",
+      "cells": [
+        {
+          "text": "UNHCR counted 5.23 million internally displaced people in the DRC on 31 Oct 2026; a Swedish government analysis in Sep 2026 gave 6.4 million plus 5.5 million returnees. About 1.2 million Congolese refugees and asylum-seekers were in neighbouring countries on 31 Mar 2026.",
+          "status": "fact",
+          "sources": [
+            "https://data.unhcr.org/en/country/cod",
+            "https://cdn.sida.se/app/uploads/2026/09/29113214/DRC-HCA-2026-September_FINAL.pdf",
+            "https://www.unhcr.org/sites/default/files/2026-04/update-eastern-drc-situation-regional-external-update-december-2025-march-2026.pdf"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "The Holy See is a party to the 1951 Refugee Convention. The 2026 humanitarian plan for the DRC existed but narrowed who counts as 'in need' because funding tightened.",
+          "status": "fact",
+          "sources": [
+            "https://www.unhcr.org/ie/media/states-parties-including-reservations-and-declarations-1951-refugee-convention",
+            "https://cdn.sida.se/app/uploads/2026/09/29113214/DRC-HCA-2026-September_FINAL.pdf"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Faded. Coverage narrowed as funding tightened; more than a fifth of the population faces acute food insecurity (IPC Phase 3 or worse).",
+          "status": "faded",
+          "sources": [
+            "https://cdn.sida.se/app/uploads/2026/09/29113214/DRC-HCA-2026-September_FINAL.pdf"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Parish records and two witnesses accepted as evidence by civil registrars, with the family keeping its own papers and no new card or database; no one returned against their will during a pause, by any party.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Kivu talks and the humanitarian pause (Nov 2025 – Dec 2026)",
+      "cells": [
+        {
+          "text": "The Doha framework between the DRC and AFC/M23 was reached on 15 Nov 2025 and the DRC–Rwanda Washington Accords were signed on 4 Dec 2025; a UN report says M23 launched an offensive days later. In Apr 2026 the parties advanced a humanitarian-access protocol and agreed to release 311 and 166 detainees; in Aug 2026 they agreed a roadmap. On 31 Dec 2026 they announced a month-long humanitarian pause easing access and movement in North and South Kivu.",
+          "status": "fact",
+          "sources": [
+            "https://www.criticalthreats.org/analysis/deadlock-in-the-drc-rwanda-m23-fdlr-doha-africa-file",
+            "https://en.wikipedia.org/wiki/2025_DRC%E2%80%93Rwanda_peace_agreement",
+            "https://www.ecoi.net/en/file/local/2139071/n2605941.pdf",
+            "https://www.africanews.com/amp/2026/04/19/drc-government-afcm23-rebels-agree-to-ease-humanitarian-access/",
+            "https://aljazeera.com/news/2026/8/23/dr-congo-m23-rebels-agree-on-roadmap-for-peace-talks",
+            "https://aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "CENCO and the ECC launched a Social Pact for Peace in Jan 2025 and met AFC's coordinator in Goma in Feb 2025; parties allied with the ruling camp called it treason. The Pact won the Ecumenical Network for Central Africa's 2026 peace prize on 2 Dec 2026.",
+          "status": "fact",
+          "sources": [
+            "https://aciafrica.org/news/14253/catholic-bishops-in-dr-congo-meet-rebel-group-to-push-for-peace-amid-political-opposition",
+            "https://pillarcatholic.com/p/drc-bishops-face-backlash-over-peace",
+            "https://actualite.cd/2026/12/02/grands-lacs-la-cenco-et-lecc-recoivent-le-prix-de-la-paix-2026-de-lonz-pour-leur-pacte"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Unknown. By mid-2026 only the ceasefire-monitoring and prisoner-exchange protocols were substantively agreed; the pause's full terms and compliance were not yet known on 1 Jan 2027.",
+          "status": "unknown",
+          "sources": [
+            "https://www.criticalthreats.org/analysis/deadlock-in-the-drc-rwanda-m23-fdlr-doha-africa-file",
+            "https://aljazeera.com/news/2026/12/31/dr-congo-rebel-alliance-announce-humanitarian-pause-in-fighting"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Medical passage across the line without any armed authority's pass, stated as a principle for all parties and delivered through the Doha mediator; the Holy See's good offices kept to family tracing and detainee lists, alongside the ICRC.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Church–state relations and the national dialogue (2016–26)",
+      "cells": [
+        {
+          "text": "The president announced a national dialogue run by state institutions on national soil; the churches had proposed neutral mediation by a religious platform. In Oct 2026 he sent envoys to CENCO. In Nov 2026 he signed a referendum law that critics fear could open a third term, after the Constitutional Court found the proposed revision lawful; no date is set. The Catholic Church has said the country has other priorities.",
+          "status": "fact",
+          "sources": [
+            "https://www.africanewsrdc.net/actu/dialogue-cenco-ecc-mediation-neutre-avant-annonce-tshisekedi/",
+            "https://lesvolcansnews.net/a-lubumbashi-tshisekedi-envoie-nkinzo-et-biselele-aupres-de-la-cenco-pour-relancer-le-dialogue-national/",
+            "https://www.timeslive.co.za/news/africa/2026-11-11-drcs-felix-tshisekedi-signs-contested-referendum-law-amid-fears-over-third-term-bid/",
+            "https://www.brusselstimes.com/world/2249773/congos-constitutional-court-clears-the-way-for-tshisekedi-third-term",
+            "https://aljazeera.com/news/2026/8/25/drcs-constitutional-battle-the-fight-over-the-2028-vote"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "The Holy See–DRC Framework Agreement on matters of common interest was signed on 20 May 2016 and entered into force in Jan 2020; implementing agreements were signed in Jul 2022.",
+          "status": "fact",
+          "sources": [
+            "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2016/05/20/160520d.html",
+            "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2020/01/17/200117e.html",
+            "https://vaticannews.va/en/vatican-city/news/2022-07/cardinal-pietro-parolin-drc-church-state-agreements.html"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Unknown. The two designs for the dialogue were not reconciled by the end of 2026, and no referendum date had been set.",
+          "status": "unknown",
+          "sources": [
+            "https://lesvolcansnews.net/a-lubumbashi-tshisekedi-envoie-nkinzo-et-biselele-aupres-de-la-cenco-pour-relancer-le-dialogue-national/",
+            "https://www.timeslive.co.za/news/africa/2026-11-11-drcs-felix-tshisekedi-signs-contested-referendum-law-amid-fears-over-third-term-bid/"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "A two-way pledge for any window: no relief used for political or religious messaging, no Church status questions settled under emergency, and no consent-requiring land or resource change; the churches' consultation record published as an input to the dialogue, whoever convenes it.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Oil blocks, the Green Corridor and peatlands (2025–26; policy, not crisis)",
+      "cells": [
+        {
+          "text": "A policy decision taken during the war, not a crisis: in 2025 the DRC opened 52 oil blocks for bidding, about 124 million hectares of land and inland water. Campaigners say they overlap most of the country's peatland area and are home to about 39 million people.",
+          "status": "fact",
+          "sources": [
+            "https://www.downtoearth.org.in/africa/worlds-largest-carbon-sink-at-risk-52-new-oil-blocks-auctioned-in-dr-congo-threatening-124-million-hectares",
+            "https://earth-insight.org/report/drc-oil-expansion/"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Decree 25-01 of 15 Jan 2025 created the Kivu–Kinshasa Green Corridor as a community reserve: existing community rights stay until zoning after a public inquiry, and new projects need free, prior and informed consent. Indigenous organisations say they were not consulted; sources disagree on its area (544,270 km² in the decree summary, over 54,000 km² per Greenpeace Africa). The Holy See acceded to the UN climate convention and the Paris Agreement in 2022.",
+          "status": "fact",
+          "sources": [
+            "https://faolex.fao.org/en/documents/LEX-FAOC232221/decret-n-25-01-du-15-janvier-2025-portant-creation-de-l-aire-cod-2025",
+            "https://www.iccaconsortium.org/?p=50194",
+            "https://www.greenpeace.org/africa/fr/communiques-de-presse/56966/projet-du-corridor-vert-en-rdc-greenpeace-afrique-accueille-avec-prudence-la-plus-grande-reserve-forestiere-du-monde-et-appelle-a-une-approche-inclusive/",
+            "https://www.vaticannews.va/en/vatican-city/news/2022-10/climate-holy-see-agreement-paris-climate-un-ecology.html"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Unknown. We found no record of whether any of the 2025 blocks were awarded, or of zoning inside the corridor.",
+          "status": "unknown",
+          "sources": [
+            "https://www.downtoearth.org.in/africa/worlds-largest-carbon-sink-at-risk-52-new-oil-blocks-auctioned-in-dr-congo-threatening-124-million-hectares",
+            "https://faolex.fao.org/en/documents/LEX-FAOC232221/decret-n-25-01-du-15-janvier-2025-portant-creation-de-l-aire-cod-2025"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Consent held by communities in their own languages, with the clock stopped during any window; no new blocks in peatlands or the corridor, paired with a joint DRC–Holy See message to creditors proposing a debt swap priced by the DRC.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Cobalt quotas and the US partnership (2025–26; policy, not crisis)",
+      "cells": [
+        {
+          "text": "The DRC moved from a cobalt export ban to annual quotas of 96,600 tonnes from 2026, including a 10% strategic allocation; in Jun 2026 the regulator moved unused quotas into a state pool, and it warns that firms processing unauthorised artisanal material may lose theirs.",
+          "status": "fact",
+          "sources": [
+            "https://www.riotimesonline.com/dr-congo-cobalt-export-quotas-2026/",
+            "https://www.iea.org/policies/29138"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Under the DRC–US Strategic Partnership Agreement of 4 Dec 2025, the DRC notifies the United States of quota changes and gives it a right of first offer on minerals marketed for export to US persons; the deal has drawn scrutiny.",
+          "status": "fact",
+          "sources": [
+            "https://www.iea.org/policies/29541-drc-us-strategic-partnership-agreement",
+            "https://news.mongabay.com/2026/02/scrutiny-grows-over-drc-us-minerals-deal-even-as-other-african-nations-sign-up/"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Unknown. We found no assessment of the quota's effect on artisanal miners.",
+          "status": "unknown",
+          "sources": [
+            "https://www.riotimesonline.com/dr-congo-cobalt-export-quotas-2026/"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Diggers' cooperatives as the unit of authorisation, children out of the pits, and no single traceability platform as the only route to market.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Pathogen samples and sequence data (2026)",
+      "cells": [
+        {
+          "text": "Genomes from the 2026 outbreak are public. The WHO Pandemic Agreement's annex on pathogen access and benefit-sharing was not adopted in May 2026; it goes to the Assembly in May 2027 or to a special session.",
+          "status": "fact",
+          "sources": [
+            "https://nextstrain.org/blog/2026-09-02-bdbv-outbreak-narrative",
+            "https://www.who.int/news/item/01-05-2026-who-member-states-agree-to-extend-negotiations-on-pathogen-access-and-benefit-sharing-annex"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "The World Health Assembly adopted the Pandemic Agreement on 20 May 2025. It opens for signature only once the benefit-sharing annex is adopted, and enters into force after 60 ratifications.",
+          "status": "fact",
+          "sources": [
+            "https://www.who.int/news/item/20-05-2025-world-health-assembly-adopts-historic-pandemic-agreement-to-make-the-world-more-equitable-and-safer-from-future-pandemics",
+            "https://www.who.int/news/item/01-05-2026-who-member-states-agree-to-extend-negotiations-on-pathogen-access-and-benefit-sharing-annex"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Unknown. The benefit-sharing rules were still under negotiation at the end of 2026.",
+          "status": "unknown",
+          "sources": [
+            "https://www.who.int/news/item/01-05-2026-who-member-states-agree-to-extend-negotiations-on-pathogen-access-and-benefit-sharing-annex"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Samples in national custody, open sequence data with benefit-sharing commitments, and results returned to the communities whose patients gave them.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    },
+    {
+      "label": "Nyiragongo and Lake Kivu hazard monitoring under divided control",
+      "cells": [
+        {
+          "text": "M23 has held Goma since Jan 2025 and the airport has been shut since. The Goma Volcano Observatory says lack of money and recurring conflict hinder its work, and it now relies on satellite data to watch Nyiragongo and Nyamulagira.",
+          "status": "fact",
+          "sources": [
+            "https://bernama.com/en/world/news.php?id=2560650",
+            "https://meetingorganizer.copernicus.org/EGU26/EGU26-11182.html"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "The observatory existed before the war; funding gaps hampered it before the May 2021 eruption. The US Geological Survey lists lake gas (carbon dioxide and methane in Lake Kivu) among Goma's natural hazards.",
+          "status": "fact",
+          "sources": [
+            "https://www.thenewhumanitarian.org/news-feature/2021/11/22/funding-gaps-risky-business-monitoring-Congo-volcano-eruption",
+            "https://www.usgs.gov/publications/natural-hazards-goma-and-surrounding-villages-east-african-rift-system"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "Faded. Ground monitoring is curtailed and the observatory works mainly from satellite data.",
+          "status": "faded",
+          "sources": [
+            "https://meetingorganizer.copernicus.org/EGU26/EGU26-11182.html"
+          ],
+          "date": "2027-01-01"
+        },
+        {
+          "text": "One hazard warning that reaches everyone in Goma, whoever governs the city, with the observatory's upkeep funded as a maintenance commons.",
+          "status": "proposal",
+          "sources": [],
+          "date": ""
+        }
+      ]
+    }
+  ]
+}

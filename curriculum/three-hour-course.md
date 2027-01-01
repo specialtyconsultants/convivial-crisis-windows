@@ -76,6 +76,24 @@ For the AI or digital component of your design, answer each requirement yes or n
 
 For each inject, list one agentic use you would want and run it through the policy. Expect most to come back at A1, because untested tools are not introduced mid-crisis.
 
+## Lab: red-team an AI expert panel (optional, 90 minutes)
+
+[The lab](lab-hyperinflation-preparedness/README.md) uses the project's [white paper on preparing for a US high-inflation or hyperinflation crisis](../docs/white-papers/hyperinflation-preparedness/WHITE_PAPER.md), drafted by an AI expert panel and revised after a red-team review. Teams take expert lenses and work through three parts:
+
+1. Find where the first draft's details break its own rules.
+2. Predict and check automation ceilings with `ccw agent-check`, including a task file with misleading flags.
+3. Adapt one of the paper's tools to their own city.
+
+It follows Module 3 or Module 4, or runs on its own; a 45-minute version and a semester version are included. The [facilitator notes](lab-hyperinflation-preparedness/facilitator-notes.md) hold the answer key.
+
+## Lab example: a diplomatic window in the Red Sea (optional, 2 hours)
+
+[The lab](lab-egypt-yemen-red-sea/README.md) applies Module 1's reading of windows to a live case: Egypt and the Ansar Allah authorities in Sanaa, as of 31 December 2026. Six participants play three ministers from each side, with opposing positions between the delegations and inside each one. A neutral chair runs an indirect session in four rounds: positions, interests, instruments, and what the room can carry. Groups then map the gaps and common interests, and test each instrument for who would hold it. A [worked example](lab-egypt-yemen-red-sea/simulation.md), role cards, a sourced case file and facilitator notes are included. Use the `foreign_ministry` profile.
+
+## Lab example: a multi-ministry window between the Holy See and the DR Congo (optional, 2½ hours)
+
+[The lab](lab-holy-see-drc/README.md) extends the Red Sea lab from three ministers a side to several ministries, as of 1 January 2027. Four delegates from Rome (the Secretariat of State, the development dicastery, the nuncio, and the Congolese bishops as observers) meet five from Kinshasa (Foreign Affairs, Health, Humanitarian Affairs, Hydrocarbons and Environment) during a month-long humanitarian pause in the east. They work through Ebola, displacement, de-escalation and the environment, then name the overlooked domains no ministry maps: the dead, names and papers, pathogen samples, rumours, the volcano, sacred objects. Groups apply the project's guardrail to both parties and find who already holds each vernacular domain. A [worked example](lab-holy-see-drc/simulation.md), role cards, a sourced case file and facilitator notes are included. Use the `foreign_ministry` profile.
+
 ## Assessment (optional)
 
 | Criterion | Evidence |
